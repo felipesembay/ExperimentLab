@@ -2,7 +2,32 @@
 
 Last update: 2026-12-04 · Agent: Codex
 
-## Current handoff — Phase 2 / T2.2 (2026-12-04)
+## GitHub publication and author correction (2026-12-04)
+
+Owner authorized committing/pushing T2.1–T2.2, correcting the initial commit's Git
+identity and removing Claude's coauthor trailer. GitHub authentication was already
+`felipesembay`; only the repository-local Git author configuration needed changing.
+
+- Repository-local author/committer: Felipe Sembay,
+  `34893464+felipesembay@users.noreply.github.com`. Global Git configuration unchanged.
+- Owner preference: commits under their GitHub identity, without AI coauthor trailers.
+- Initial commit `6a81634` rewritten as `266dd89`; its file tree is identical
+  (`git diff --exit-code` verified), original author timestamp preserved, Claude
+  trailer removed. Original retained only in local `refs/backup/pre-github-author-fix`.
+- Phase 2 published as `6a19278` (`feat(api): add API skeleton and PostgreSQL migrations`).
+  Staged file review and `git diff --cached --check` passed. No raw data or real
+  credentials added. Numerical code/test evidence unchanged from T2.2 below.
+- `git push --force-with-lease=refs/heads/main:6a816341826ab9d09558b6cb9e715a8d8cca9e5b origin main:main`
+  succeeded. Explicit lease protected against unexpected remote changes.
+- GitHub commit API verified both `author.login` and `committer.login` are
+  `felipesembay` on both commits. `main` messages contain no Co-Authored-By trailer.
+- GitHub Actions run 47261688222 on `6a19278`: success (engine job 1m15s; lint,
+  types, import contracts, unit/reference, fast MC, API/PostgreSQL coverage all passed).
+  https://github.com/felipesembay/ExperimentLab/actions/runs/47261688222
+- Only main was pushed; backup ref stays local. No deployment. Next development
+  task remains T2.3; the earlier no-push statements below describe prior sessions.
+
+## Implementation handoff — Phase 2 / T2.2 (2026-12-04)
 
 Owner explicitly authorized T2.2. Dependency T2.1 is DONE. Re-read continuity,
 TASKS, PROJECT_SPEC, architecture, relevant storage/queue/auth ADRs and AGENTS.

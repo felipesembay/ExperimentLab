@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: Se
 - 2026-12-03 — Phase 0 planning: specification, architecture, ADR-0001…0010, data catalog and dataset manifests, MVP statistical specifications, validation protocol, roadmap, backlog and agent continuity documents.
 
 ### Changed
+- 2026-12-04 — Published T2.1–T2.2 to GitHub. Corrected initial commit author/committer to Felipe Sembay and removed Claude coauthorship, preserving its file tree. Repository-local Git identity uses the owner's GitHub noreply address.
 - 2026-12-03 — ADR-0001…0010 accepted by owner. Practical-significance categories gain `significant_practical_uncertain`.
 
 ### Known issues

@@ -151,7 +151,9 @@ revisions 0001/0002, role bootstrap, locked-plan update trigger, append-only aud
 permissions/trigger, relational constraints and CI PostgreSQL service. Verified
 25 real database tests plus CLI upgrade/current/check/downgrade/re-upgrade.
 Full gate: 197 tests passed; API suite 39 passed (98.60 %); fast MC 9 passed.
-Operation details: docs/architecture/database.md. Next task: T2.3 repositories.
+Operation details: docs/architecture/database.md. Published to GitHub as `6a19278`
+on owner authorization (2026-12-04); authorship corrected to `felipesembay`, no AI
+coauthor trailer. Next task: T2.3 repositories.
 
 ---
 

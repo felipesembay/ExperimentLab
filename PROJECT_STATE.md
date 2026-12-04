@@ -40,7 +40,13 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - `ruff check`, `ruff format --check`, `mypy` (strict, 42 files), `lint-imports` (3 contracts kept) → clean.
 
 ## CI
-- GitHub Actions run 47257614844 on commit 6a81634: green (lint, types, imports, unit/reference + coverage, fast MC). All M1 criteria in ROADMAP met; Phase 2 subsequently authorized by owner. Phase 2 CI workflow changes are local and have not run remotely.
+- Phase 2 T2.1–T2.2 published to `main` as `6a19278` on owner authorization.
+- Initial commit corrected from `6a81634` to `266dd89` (same files, Felipe Sembay
+  author/committer, no Claude coauthor trailer). Repository-local Git identity now
+  maps to `felipesembay` with GitHub's private noreply email.
+- GitHub Actions run 47261688222 on `6a19278`: success (engine job 1m15s; lint,
+  types, import contracts, unit/reference, fast MC, API/PostgreSQL coverage all passed).
+- Original M1 CI run 47257614844 passed before the metadata-only history correction.
 
 ## Known issues / findings
 - **Validation failure recorded**: bootstrap BCa coverage for a skewed mean difference at n = 200/arm = 0.924–0.927 (< pre-registered 0.93). Passes at n = 1,000 (0.937). Bootstrap now warns for |skew| > 1 and n < 1,000. Welch remains the default.
@@ -76,3 +82,5 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
   `TEST_DATABASE_URL`; missing configuration fails explicitly (no skipped DB tests).
 - No core code changes, no upgrades to existing locked dependency versions, no commit,
   push, deployment or remote CI run. See docs/architecture/database.md.
+
+Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
