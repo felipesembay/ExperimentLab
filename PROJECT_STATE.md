@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-04 · Current phase: **2 — API skeleton and database schema complete (T2.1–T2.2)**
+Last update: 2026-12-04 · Current phase: **2 — API, schema and actor-scoped repositories complete (T2.1–T2.3)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton and PostgreSQL/Alembic schema implemented, repositories and frontend pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema and actor-scoped repositories implemented; authentication, worker and frontend pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -28,7 +28,8 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Phase 1 complete. Owner authorized Phase 2 on 2026-12-04.
 - T2.1 DONE: API skeleton with health/version, OpenAPI, settings, structured logs and problem responses.
 - T2.2 DONE: PostgreSQL schema, Alembic migrations, locked-plan update trigger and append-only audit role/trigger.
-- T2.3 TODO (next): synchronous SQLAlchemy repositories with mandatory actor scoping.
+- T2.3 DONE: synchronous SQLAlchemy repositories with mandatory actor, SQL ownership predicates, atomic parent checks and generic cross-user 404 errors.
+- T2.4 TODO (next): job queue/worker, timeouts, retries, restart and concurrency tests.
 
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
@@ -57,8 +58,8 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. T2.3: implement actor-scoped repositories; assert cross-user lookups return 404.
-2. T2.4 can follow the completed schema: queue and worker lifecycle per ADR-0005.
+1. T2.4: implement queue and worker lifecycle per ADR-0005 (timeouts, retries, restart/concurrency tests).
+2. T2.5 storage and T2.6 authentication follow in dependency order; authentication must supply trusted Actor contexts.
 3. Continue in dependency order; deployment T2.20 still requires explicit owner authorization.
 
 ## Previous verification (T2.1, 2026-12-04)
@@ -69,7 +70,7 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Upstream Starlette warns that its HTTPX TestClient support is deprecated. Tests
   pass; warning retained. No new remote CI run, commit, push or deployment.
 
-## Latest verification (T2.2, 2026-12-04)
+## Previous verification (T2.2, 2026-12-04)
 - `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
   lint/format clean (112 files), mypy strict clean (50 source files), 3 import
   contracts kept; 197 tests passed (25 real PostgreSQL tests); core coverage
@@ -84,3 +85,17 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
   push, deployment or remote CI run. See docs/architecture/database.md.
 
 Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
+
+## Latest verification (T2.3, 2026-12-04)
+- `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
+  ruff lint/format clean (116 files), strict mypy clean (52 source files), 3 import
+  contracts kept; 256 tests passed (18 MC deselected, core coverage rounded 99 %);
+  API/DB 98 passed; fast MC 9 passed (20.35 s).
+- After final audit filter support: same environment `make test-api` → 98 passed,
+  API coverage 97.06 % (repository module rounded 96 %); lint/types clean.
+- 59 new isolation tests cover all twelve resources under the runtime role,
+  cross-user mutations and references, public/anonymous access, soft deletion,
+  rollback and matching HTTP GET/PATCH/DELETE 404 responses for missing/foreign IDs.
+- No schema/migration, core, lockfile or dependency changes. Test PostgreSQL
+  container stopped/removed. T2.3 is local; no commit, push or deployment this turn.
+- Repository rules and integration boundaries: docs/architecture/repositories.md.

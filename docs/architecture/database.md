@@ -19,8 +19,9 @@ labels must agree.
 
 Composite foreign keys ensure a run's plan belongs to its experiment, its mapping
 belongs to its dataset version, and a decision refers to a run of the same
-experiment. Owner/query authorization belongs to T2.3/T2.6; the runtime database
-role is shared and does not provide row-level tenant isolation.
+experiment. Owner/query authorization is implemented by the [T2.3 repositories](repositories.md);
+authentication/session wiring remains T2.6. The runtime database role is shared
+and does not provide row-level tenant isolation.
 
 Fields made explicit beyond the abbreviated ER diagram:
 

@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Status: accepted architecture; T2.1 API and T2.2 database schema implemented · 2026-12-04 · Decisions: [ADRs](../decisions/)
+Status: accepted architecture; T2.1–T2.3 API, schema and actor-scoped repositories implemented · 2026-12-04 · Decisions: [ADRs](../decisions/)
 
 ## 1. Guiding structure
 
@@ -238,7 +238,9 @@ erDiagram
 T2.2 implementation, concrete columns/constraints, role bootstrap, lifecycle deletion
 semantics and migration/test commands: [database.md](database.md). The Alembic
 schema includes composite run/plan/mapping FKs and the ADR-0005 job lifecycle fields.
-Repositories will use synchronous SQLAlchemy 2/psycopg transactions (T2.3).
+Repositories use synchronous SQLAlchemy 2/psycopg transactions (T2.3).
+Ownership/public-access rules, transaction boundaries and integration tests:
+[repositories.md](repositories.md). Authentication/session wiring remains T2.6.
 
 ## 6. API contracts (v1, MVP)
 

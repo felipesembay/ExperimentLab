@@ -9,6 +9,8 @@ from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
+from experimentlab_api.repositories import ResourceNotFoundError
+
 
 class Problem(BaseModel):
     type: str = "about:blank"
@@ -54,3 +56,8 @@ def register_error_handlers(app: FastAPI) -> None:
 
     app.add_exception_handler(HTTPException, http_error)
     app.add_exception_handler(RequestValidationError, validation_error)
+
+    async def not_found(request: Request, exc: Exception) -> JSONResponse:
+        return problem_response(request, 404, "The request could not be completed.")
+
+    app.add_exception_handler(ResourceNotFoundError, not_found)

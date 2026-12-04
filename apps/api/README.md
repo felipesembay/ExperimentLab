@@ -3,6 +3,8 @@
 T2.1 provides the HTTP application shell. T2.2 adds PostgreSQL metadata, Alembic
 migrations, locked-plan protection and audit permissions. Repositories,
 authentication, uploads and analysis endpoints follow in the remaining Phase 2 tasks.
+T2.3 supplies [actor-scoped repositories](../../docs/architecture/repositories.md)
+for all twelve metadata resources; authentication wiring remains T2.6.
 
 From the repository root:
 

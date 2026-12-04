@@ -118,7 +118,7 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 |---|---|---|---|---|---|---|---|
 | T2.1 | API skeleton: FastAPI app, settings, structlog, problem+json errors, health/version | P0 | 6 | M1 | `uvicorn` runs; OpenAPI served | API smoke | DONE |
 | T2.2 | DB schema + Alembic migrations (ER in architecture §5), immutability trigger, audit role | P0 | 10 | T2.1 | upgrade/downgrade clean | migration tests | DONE |
-| T2.3 | Repositories (SQLAlchemy 2, async or sync per ADR note) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests | TODO |
+| T2.3 | Repositories (SQLAlchemy 2, synchronous) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests | DONE |
 | T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2 | jobs survive restart | concurrency tests | TODO |
 | T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit | TODO |
 | T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests | TODO |
@@ -153,7 +153,16 @@ permissions/trigger, relational constraints and CI PostgreSQL service. Verified
 Full gate: 197 tests passed; API suite 39 passed (98.60 %); fast MC 9 passed.
 Operation details: docs/architecture/database.md. Published to GitHub as `6a19278`
 on owner authorization (2026-12-04); authorship corrected to `felipesembay`, no AI
-coauthor trailer. Next task: T2.3 repositories.
+coauthor trailer.
+
+T2.3 completion (2026-12-04): actor-required synchronous repositories for all twelve
+resources. Reads/writes carry ownership predicates; parent references are checked
+atomically on insert; public dataset metadata is read-only; missing and foreign
+IDs map to the same RFC 9457 404. Field allowlists prevent ownership/relation
+reassignment; no repository commits. Evidence: 59 new isolation tests under the
+runtime role; full gate 256 passed + 9 fast MC; final API/DB gate 98 passed,
+97.06 % coverage. See HANDOFF.md and docs/architecture/repositories.md.
+Next task: T2.4 queue/worker. Authentication wiring remains T2.6.
 
 ---
 

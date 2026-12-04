@@ -2,6 +2,65 @@
 
 Last update: 2026-12-04 · Agent: Codex
 
+## Current handoff — Phase 2 / T2.3 (2026-12-04)
+
+Owner requested T2.3; dependency T2.2 is DONE. Re-read continuity, TASKS,
+PROJECT_SPEC, architecture/database docs and relevant ADRs. Started from a clean
+working tree after the previous GitHub publication. No commit or push this turn.
+
+### Delivered
+- `experimentlab_api.repositories`: immutable explicit `Actor`, repositories for
+  all twelve metadata resources, and a shared caller-owned transaction facade.
+- All SELECT/UPDATE/DELETE statements apply recursive ownership scope. INSERT
+  uses one INSERT-SELECT with active actor and scoped parent/composite-FK checks.
+  Automatic owner/creator/decision/audit identities; field allowlists reject
+  ownership, relationship and provenance identity reassignment.
+- Own profile only (never selects password hashes), bounded/paged filtered lists,
+  public dataset/version/mapping read-only access, private runs using public
+  inputs, no anonymous private access, no admin actor or global user lookup.
+- Soft-deleted/nonexistent actors lose private access; pre-existing inconsistent
+  cross-owner run references are hidden. Audit reads require active ownership of
+  the referenced entity; logical entity filters remain scoped.
+- `ResourceNotFoundError` mapped to generic RFC 9457 404; test-only HTTP adapters
+  prove missing/foreign GET/PATCH/DELETE match. No unauthenticated production
+  endpoints were added before T2.6.
+- Repositories do not commit/roll back; services own atomic use-case transactions.
+  Parent lifecycle deletes follow T2.2 cascades; locked-plan/audit DB protections
+  remain. Full workflows, JSON contracts, hashes and statistical rules remain
+  service responsibilities in T2.9/T2.10; job payloads require worker validation.
+- Docs: repositories.md plus linked database/architecture/READMEs, task/state,
+  roadmap/changelog. No core/statistical changes, dependency additions, lockfile
+  edits or schema migrations. Existing CI automatically discovers the new tests.
+
+### Verification evidence
+- Disposable Docker `postgres:16`, `experimentlab-t23-postgres`, random loopback
+  port 32769, no host volumes. Test fixtures create/drop UUID-named databases;
+  all isolation tests use `SET LOCAL ROLE experimentlab_app` with synthetic metadata.
+- Initial focused isolation run: 56 passed; final expanded suite includes 59 tests
+  (HTTP mutations and same-owner composite-reference mismatches added in review).
+- `TEST_DATABASE_URL=<disposable local admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → lint/format clean (116 files), mypy strict clean (52 source files), 3 import
+  contracts kept; 256 unit/reference/API/PostgreSQL tests passed (18 MC deselected,
+  core coverage rounded 99 %); API gate 98 passed; fast MC 9 passed (20.35 s).
+- After final scoped audit entity-filter support, same environment `make test-api`
+  → 98 passed, 97.06 % API coverage; repository module rounded 96 %. Lint/mypy
+  rerun clean. No statistical code changed, so full Monte Carlo rerun unnecessary.
+- First full gate stopped on formatting of the new Markdown Python example;
+  formatted the example and reran successfully. No ignored failures or skipped tests.
+- Existing upstream Starlette HTTPX deprecation warning retained.
+- `git diff --exit-code -- packages/core apps/api/src/experimentlab_api/db apps/api/migrations uv.lock apps/api/pyproject.toml`
+  → unchanged. `git diff --check` clean.
+- Disposable PostgreSQL container stopped/auto-removed after verification.
+
+### Next task and integration limits
+T2.4: PostgreSQL queue + worker (ADR-0005), transactional claims, timeouts,
+heartbeats, retries, restart/concurrency tests. T2.6 must derive Actor from trusted
+sessions; never use client-supplied owner IDs. User-facing services must use these
+repositories; the shared DB role has no RLS. Auth account bootstrap and public
+catalog ingestion are separate trusted paths, not repository admin bypasses.
+No new production endpoints, commits, pushes or deployment this turn. Preserve
+owner's existing GitHub author configuration and no-AI-coauthor preference.
+
 ## GitHub publication and author correction (2026-12-04)
 
 Owner authorized committing/pushing T2.1–T2.2, correcting the initial commit's Git
