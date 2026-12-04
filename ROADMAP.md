@@ -4,6 +4,10 @@ Last update: 2026-12-03 · Effort in focused engineering hours (estimates, ±30 
 
 Rule: a phase starts only after its predecessor's **exit criteria** are met and the owner approves.
 
+Progress (2026-12-04): M1 complete; owner authorized Phase 2. T2.1 API skeleton and
+T2.2 PostgreSQL schema/migrations are DONE; T2.3 actor-scoped repositories is next. Public deployment remains gated by
+explicit authorization at T2.20.
+
 ## Overview
 
 | Phase | Name | Key deliverables | Depends on | Effort (h) | Milestone |

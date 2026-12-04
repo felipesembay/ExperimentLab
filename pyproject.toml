@@ -3,19 +3,21 @@ name = "experimentlab-workspace"
 version = "0.0.0"
 description = "ExperimentLab monorepo workspace root (not published)."
 requires-python = ">=3.12,<3.13"
-dependencies = ["experimentlab"]
+dependencies = ["experimentlab", "experimentlab-api"]
 
 [tool.uv]
 package = false
 
 [tool.uv.workspace]
-members = ["packages/core"]
+members = ["packages/core", "apps/api"]
 
 [tool.uv.sources]
 experimentlab = { workspace = true }
+experimentlab-api = { workspace = true }
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28,<1",
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "hypothesis>=6.120",
@@ -40,7 +42,7 @@ pipelines = [
 line-length = 100
 extend-exclude = ["notebooks/*.ipynb"]
 target-version = "py312"
-src = ["packages/core/src"]
+src = ["packages/core/src", "apps/api/src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "NPY", "PD", "RUF", "PT", "C4"]
@@ -58,8 +60,8 @@ ignore = [
 [tool.mypy]
 python_version = "3.12"
 strict = true
-mypy_path = "packages/core/src"
-packages = ["experimentlab"]
+mypy_path = "packages/core/src:apps/api/src"
+packages = ["experimentlab", "experimentlab_api"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
@@ -67,7 +69,7 @@ module = ["statsmodels.*", "pyarrow.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["packages/core/tests"]
+testpaths = ["packages/core/tests", "apps/api/tests", "apps/api/tests_db"]
 addopts = "-ra --strict-markers"
 markers = [
     "mc: Monte Carlo validation test (slow).",

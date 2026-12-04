@@ -16,6 +16,20 @@ jobs:
   engine:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: experimentlab_migrator
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: experimentlab_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U experimentlab_migrator -d experimentlab_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://experimentlab_migrator:local-ci-only@localhost:5432/experimentlab_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -35,3 +49,5 @@ jobs:
         run: uv run pytest -m "not mc" --cov --cov-report=term --cov-fail-under=95
       - name: Monte Carlo fast subset
         run: uv run pytest -m "mc and fast"
+      - name: API tests (with coverage)
+        run: uv run pytest apps/api/tests apps/api/tests_db --cov=experimentlab_api --cov-fail-under=80

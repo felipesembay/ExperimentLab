@@ -15,7 +15,7 @@ Each task: **ID · Title** — Priority · Effort · Depends · Status · Epic /
 | T0.2 | Critical scope analysis & risks (docs/planning/phase0-analysis.md) | DONE |
 | T0.3 | MVP definition (PROJECT_SPEC §1.2) | DONE |
 | T0.4 | Architecture, data model, API contracts (docs/architecture/overview.md) | DONE |
-| T0.5 | ADRs 0001–0010 | REVIEW (awaiting owner approval) |
+| T0.5 | ADRs 0001–0010 | DONE (owner approved 2026-12-03) |
 | T0.6 | Data catalog + manifests (sources identified, not downloaded) | DONE |
 | T0.7 | Statistical specs for MVP + validation protocol | DONE |
 | T0.8 | Roadmap, backlog, continuity docs | DONE |
@@ -114,29 +114,44 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 
 ## Phase 2 — MVP web (≈179 h)
 
-| ID | Title | Pri | h | Depends | Acceptance (summary) | Tests |
-|---|---|---|---|---|---|---|
-| T2.1 | API skeleton: FastAPI app, settings, structlog, problem+json errors, health/version | P0 | 6 | M1 | `uvicorn` runs; OpenAPI served | API smoke |
-| T2.2 | DB schema + Alembic migrations (ER in architecture §5), immutability trigger, audit role | P0 | 10 | T2.1 | upgrade/downgrade clean | migration tests |
-| T2.3 | Repositories (SQLAlchemy 2, async or sync per ADR note) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests |
-| T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2 | jobs survive restart | concurrency tests |
-| T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit |
-| T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests |
-| T2.7 | Upload + validation + Parquet conversion + mapping endpoints | P0 | 10 | T2.5, T2.6 | limits enforced; formula injection safe | fuzz/edge cases |
-| T2.8 | Power endpoints | P1 | 4 | T2.1 | matches engine | API tests |
-| T2.9 | Analysis runs: quality + frequentist via jobs; confirmatory flag; provenance | P0 | 10 | T2.4, T2.7 | FR-TRK-01, FR-DQ-03 | integration |
-| T2.10 | Experiments, plan versions, lock, diff, audit, decisions (BR-01/02) | P0 | 10 | T2.3 | FR-DES-01…04 | integration |
-| T2.11 | History, compare, rerun, export JSON/CSV/MD | P1 | 8 | T2.9 | FR-TRK-02, FR-EXP-01 | reproducibility test |
-| T2.12 | Web scaffold: Next.js App Router, TS, Tailwind, shadcn/ui, next-intl, theme, layout (sidebar, breadcrumbs), OpenAPI TS types, TanStack Query | P0 | 10 | T2.1 | builds; i18n lint | Vitest |
-| T2.13 | Design system & visual identity (tokens, typography, states: loading/empty/error, educational tooltips) | P1 | 8 | T2.12 | WCAG AA contrast | axe |
-| T2.14 | Chart library (ECharts): CI plot, forest, power curve, conversion by variant, quality dashboard | P1 | 10 | T2.12 | units/legends/no truncated axes misuse | visual snapshot |
-| T2.15 | Pages: Overview, Data Catalog, Dataset Explorer, mapping UI | P1 | 10 | T2.7, T2.14 | | E2E |
-| T2.16 | Pages: Experiment Designer (pre-registration), Power Analysis | P0 | 12 | T2.8, T2.10 | | E2E |
-| T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E |
-| T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E |
-| T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI |
-| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed |
-| T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | |
+| ID | Title | Pri | h | Depends | Acceptance (summary) | Tests | Status |
+|---|---|---|---|---|---|---|---|
+| T2.1 | API skeleton: FastAPI app, settings, structlog, problem+json errors, health/version | P0 | 6 | M1 | `uvicorn` runs; OpenAPI served | API smoke | DONE |
+| T2.2 | DB schema + Alembic migrations (ER in architecture §5), immutability trigger, audit role | P0 | 10 | T2.1 | upgrade/downgrade clean | migration tests | DONE |
+| T2.3 | Repositories (SQLAlchemy 2, async or sync per ADR note) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests | TODO |
+| T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2 | jobs survive restart | concurrency tests | TODO |
+| T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit | TODO |
+| T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests | TODO |
+| T2.7 | Upload + validation + Parquet conversion + mapping endpoints | P0 | 10 | T2.5, T2.6 | limits enforced; formula injection safe | fuzz/edge cases | TODO |
+| T2.8 | Power endpoints | P1 | 4 | T2.1 | matches engine | API tests | TODO |
+| T2.9 | Analysis runs: quality + frequentist via jobs; confirmatory flag; provenance | P0 | 10 | T2.4, T2.7 | FR-TRK-01, FR-DQ-03 | integration | TODO |
+| T2.10 | Experiments, plan versions, lock, diff, audit, decisions (BR-01/02) | P0 | 10 | T2.3 | FR-DES-01…04 | integration | TODO |
+| T2.11 | History, compare, rerun, export JSON/CSV/MD | P1 | 8 | T2.9 | FR-TRK-02, FR-EXP-01 | reproducibility test | TODO |
+| T2.12 | Web scaffold: Next.js App Router, TS, Tailwind, shadcn/ui, next-intl, theme, layout (sidebar, breadcrumbs), OpenAPI TS types, TanStack Query | P0 | 10 | T2.1 | builds; i18n lint | Vitest | TODO |
+| T2.13 | Design system & visual identity (tokens, typography, states: loading/empty/error, educational tooltips) | P1 | 8 | T2.12 | WCAG AA contrast | axe | TODO |
+| T2.14 | Chart library (ECharts): CI plot, forest, power curve, conversion by variant, quality dashboard | P1 | 10 | T2.12 | units/legends/no truncated axes misuse | visual snapshot | TODO |
+| T2.15 | Pages: Overview, Data Catalog, Dataset Explorer, mapping UI | P1 | 10 | T2.7, T2.14 | | E2E | TODO |
+| T2.16 | Pages: Experiment Designer (pre-registration), Power Analysis | P0 | 12 | T2.8, T2.10 | | E2E | TODO |
+| T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E | TODO |
+| T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E | TODO |
+| T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI | TODO |
+| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | TODO |
+| T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | | TODO |
+
+Phase 2 start authorized by the owner on 2026-12-04, following the completed M1.
+
+T2.1 completion (2026-12-04): installable `apps/api` workspace member, validated
+settings, JSON request logs, request IDs, RFC 9457 errors, health/version,
+OpenAPI/Swagger, Makefile commands and API coverage gate in CI. Acceptance verified
+with 9 API tests (97.96 % API coverage) and a real uvicorn HTTP smoke. Full local
+gate evidence: HANDOFF.md.
+
+T2.2 completion (2026-12-04): twelve-table PostgreSQL schema, frozen Alembic
+revisions 0001/0002, role bootstrap, locked-plan update trigger, append-only audit
+permissions/trigger, relational constraints and CI PostgreSQL service. Verified
+25 real database tests plus CLI upgrade/current/check/downgrade/re-upgrade.
+Full gate: 197 tests passed; API suite 39 passed (98.60 %); fast MC 9 passed.
+Operation details: docs/architecture/database.md. Next task: T2.3 repositories.
 
 ---
 

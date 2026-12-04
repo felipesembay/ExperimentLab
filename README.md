@@ -2,7 +2,7 @@
 
 **End-to-end A/B testing and causal inference platform** — design experiments, check whether they are valid, analyse them with frequentist, Bayesian and sequential methods, estimate causal and heterogeneous effects, and turn the results into business decisions you can defend.
 
-> **Status: Phase 1 (statistical engine) implemented and validated; web app starts in Phase 2.** See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status: Phase 1 validated; Phase 2 API skeleton and PostgreSQL migrations implemented (T2.1–T2.2).** See [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Why
 Most A/B testing tools stop at a p-value. ExperimentLab is built around **statistical correctness first**:
@@ -40,6 +40,8 @@ Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is provisioned by uv.
 
 ```bash
 uv sync                                   # create env, install engine + dev tools
+# Tests now also require TEST_DATABASE_URL on a disposable PostgreSQL 16 cluster:
+# setup: docs/architecture/database.md
 make check                                # lint, types, import contracts, tests + coverage, fast Monte Carlo
 uv run pytest -m mc                       # full Monte Carlo validation (~3 min, 8 workers)
 
@@ -63,7 +65,20 @@ res = two_proportion_ztest(
 print(interpret(res, locale="pt-BR").interpretation.statistical)
 ```
 
-The full app (`docker compose up`) arrives in Phase 2.
+## Getting started (API)
+
+```bash
+uv sync --frozen
+make api                                  # http://127.0.0.1:8000/api/v1/docs
+# Configure TEST_DATABASE_URL as documented in docs/architecture/database.md first.
+make test-api                             # API + real PostgreSQL tests, coverage ≥ 80 %
+make test-db                              # migrations, constraints, roles and triggers
+```
+
+Health and version: `/api/v1/health`, `/api/v1/version`. Configuration and error/log
+contracts: [apps/api/README.md](apps/api/README.md). PostgreSQL setup and migrations:
+[database.md](docs/architecture/database.md). Repositories, frontend and full app
+(`docker compose up`) remain scheduled for later Phase 2 tasks.
 
 ## Validation
 Every method is checked against SciPy/statsmodels and by Monte Carlo simulation, with acceptance criteria fixed in advance ([protocol](docs/statistics/validation-protocol.md), [latest report](docs/reports/validation/)). Failures are recorded, not hidden: e.g. the BCa bootstrap under-covers for skewed means at n = 200 per arm (≈ 92.5 % for a nominal 95 %), so Welch's interval is the default and the bootstrap warns in that regime.

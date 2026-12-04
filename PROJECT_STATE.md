@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-04 · Current phase: **1 — Statistical engine complete (16/16); M1 awaiting owner review before Phase 2**
+Last update: 2026-12-04 · Current phase: **2 — API skeleton and database schema complete (T2.1–T2.2)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. No web app yet (Phase 2). Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton and PostgreSQL/Alembic schema implemented, repositories and frontend pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -25,7 +25,10 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 | T1.20 | References R01–R22 verified (DOI/ISBN/URL), R24–R31 added — `docs/references.md` |
 
 ## In progress / pending
-- None in Phase 1. Owner review of M1 pending.
+- Phase 1 complete. Owner authorized Phase 2 on 2026-12-04.
+- T2.1 DONE: API skeleton with health/version, OpenAPI, settings, structured logs and problem responses.
+- T2.2 DONE: PostgreSQL schema, Alembic migrations, locked-plan update trigger and append-only audit role/trigger.
+- T2.3 TODO (next): synchronous SQLAlchemy repositories with mandatory actor scoping.
 
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
@@ -36,6 +39,9 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - `uv run pytest -m mc` → 18 passed (193 s, 8 workers).
 - `ruff check`, `ruff format --check`, `mypy` (strict, 42 files), `lint-imports` (3 contracts kept) → clean.
 
+## CI
+- GitHub Actions run 47257614844 on commit 6a81634: green (lint, types, imports, unit/reference + coverage, fast MC). All M1 criteria in ROADMAP met; Phase 2 subsequently authorized by owner. Phase 2 CI workflow changes are local and have not run remotely.
+
 ## Known issues / findings
 - **Validation failure recorded**: bootstrap BCa coverage for a skewed mean difference at n = 200/arm = 0.924–0.927 (< pre-registered 0.93). Passes at n = 1,000 (0.937). Bootstrap now warns for |skew| > 1 and n < 1,000. Welch remains the default.
 - Original rare-event Wald test design was flawed (degenerate intervals); replaced, documented in validation-protocol §5.
@@ -45,5 +51,28 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. Owner review of Phase 1 (M1) → approval to start Phase 2 (T2.1 API skeleton + DB).
-2. At 4 h/week Phase 2 (≈179 h estimated) takes roughly 45 weeks; consider trimming MVP scope with the owner.
+1. T2.3: implement actor-scoped repositories; assert cross-user lookups return 404.
+2. T2.4 can follow the completed schema: queue and worker lifecycle per ADR-0005.
+3. Continue in dependency order; deployment T2.20 still requires explicit owner authorization.
+
+## Previous verification (T2.1, 2026-12-04)
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`: lint/format clean, strict mypy
+  (47 files), 3 import contracts kept; 167 unit/reference/API tests passed (core
+  coverage rounded to 99 %); API gate 9 passed (97.96 %); fast MC 9 passed.
+- Real uvicorn HTTP smoke: health + OpenAPI passed; temporary loopback server stopped.
+- Upstream Starlette warns that its HTTPX TestClient support is deprecated. Tests
+  pass; warning retained. No new remote CI run, commit, push or deployment.
+
+## Latest verification (T2.2, 2026-12-04)
+- `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
+  lint/format clean (112 files), mypy strict clean (50 source files), 3 import
+  contracts kept; 197 tests passed (25 real PostgreSQL tests); core coverage
+  rounded to 99 %; API suite 39 passed, coverage 98.60 %; fast MC 9 passed (23.13 s).
+- Alembic CLI upgrade/current/check/downgrade/re-upgrade passed on the disposable
+  database; offline upgrade and downgrade SQL generation passed.
+- Runtime role cannot update/delete/truncate audit; locked plan updates rejected
+  under owner and runtime roles. Metadata parity and lifecycle cascades verified.
+- PostgreSQL test container stopped/removed after verification. Tests now require
+  `TEST_DATABASE_URL`; missing configuration fails explicitly (no skipped DB tests).
+- No core code changes, no upgrades to existing locked dependency versions, no commit,
+  push, deployment or remote CI run. See docs/architecture/database.md.

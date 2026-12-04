@@ -9,6 +9,8 @@ source_modules = experimentlab
 forbidden_modules =
     fastapi
     sqlalchemy
+    psycopg
+    alembic
     starlette
     experimentlab_api
 
