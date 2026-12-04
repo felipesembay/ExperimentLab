@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "daily_eligible_traffic": {
+      "exclusiveMinimum": 0.0,
+      "title": "Daily Eligible Traffic",
+      "type": "number"
+    },
+    "days": {
+      "minimum": 1,
+      "title": "Days",
+      "type": "integer"
+    },
+    "exposure_fraction": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "title": "Exposure Fraction",
+      "type": "number"
+    },
+    "n_total": {
+      "minimum": 1,
+      "title": "N Total",
+      "type": "integer"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "weeks_rounded_days": {
+      "minimum": 7,
+      "title": "Weeks Rounded Days",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "n_total",
+    "daily_eligible_traffic",
+    "exposure_fraction",
+    "days",
+    "weeks_rounded_days"
+  ],
+  "title": "DurationResult",
+  "type": "object"
+}

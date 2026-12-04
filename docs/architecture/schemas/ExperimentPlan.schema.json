@@ -1,0 +1,352 @@
+{
+  "$defs": {
+    "Arm": {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Allocation",
+          "type": "number"
+        },
+        "is_control": {
+          "default": false,
+          "title": "Is Control",
+          "type": "boolean"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "allocation"
+      ],
+      "title": "Arm",
+      "type": "object"
+    },
+    "Direction": {
+      "enum": [
+        "increase",
+        "decrease"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "MDE": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/MDEType"
+        },
+        "value": {
+          "exclusiveMinimum": 0.0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "MDE",
+      "type": "object"
+    },
+    "MDEType": {
+      "enum": [
+        "absolute",
+        "relative"
+      ],
+      "title": "MDEType",
+      "type": "string"
+    },
+    "MetricSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction",
+          "default": "increase"
+        },
+        "is_guardrail": {
+          "default": false,
+          "title": "Is Guardrail",
+          "type": "boolean"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numerator"
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Guardrail: maximum acceptable harm (absolute).",
+          "title": "Tolerance"
+        },
+        "type": {
+          "$ref": "#/$defs/MetricType"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "type"
+      ],
+      "title": "MetricSpec",
+      "type": "object"
+    },
+    "MetricType": {
+      "enum": [
+        "binary",
+        "continuous",
+        "count",
+        "ratio"
+      ],
+      "title": "MetricType",
+      "type": "string"
+    },
+    "Sidedness": {
+      "enum": [
+        "two-sided",
+        "greater",
+        "less"
+      ],
+      "title": "Sidedness",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alpha": {
+      "default": 0.05,
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Alpha",
+      "type": "number"
+    },
+    "analysis_method": {
+      "title": "Analysis Method",
+      "type": "string"
+    },
+    "analysis_unit": {
+      "title": "Analysis Unit",
+      "type": "string"
+    },
+    "arms": {
+      "items": {
+        "$ref": "#/$defs/Arm"
+      },
+      "minItems": 2,
+      "title": "Arms",
+      "type": "array"
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Baseline"
+    },
+    "business_objective": {
+      "default": "",
+      "title": "Business Objective",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "exclusion_criteria": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclusion Criteria",
+      "type": "array"
+    },
+    "guardrail_metrics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MetricSpec"
+      },
+      "title": "Guardrail Metrics",
+      "type": "array"
+    },
+    "hypothesis_alternative": {
+      "title": "Hypothesis Alternative",
+      "type": "string"
+    },
+    "hypothesis_null": {
+      "title": "Hypothesis Null",
+      "type": "string"
+    },
+    "inclusion_criteria": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Inclusion Criteria",
+      "type": "array"
+    },
+    "mde": {
+      "$ref": "#/$defs/MDE"
+    },
+    "multiple_comparison_strategy": {
+      "default": "holm",
+      "title": "Multiple Comparison Strategy",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "planned_duration_days": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Planned Duration Days"
+    },
+    "power": {
+      "default": 0.8,
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Power",
+      "type": "number"
+    },
+    "primary_metric": {
+      "$ref": "#/$defs/MetricSpec"
+    },
+    "randomization_unit": {
+      "title": "Randomization Unit",
+      "type": "string"
+    },
+    "secondary_metrics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MetricSpec"
+      },
+      "title": "Secondary Metrics",
+      "type": "array"
+    },
+    "sidedness": {
+      "$ref": "#/$defs/Sidedness",
+      "default": "two-sided"
+    },
+    "start_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Date"
+    },
+    "stopping_rules": {
+      "default": "",
+      "title": "Stopping Rules",
+      "type": "string"
+    },
+    "target_population": {
+      "default": "",
+      "title": "Target Population",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "hypothesis_null",
+    "hypothesis_alternative",
+    "arms",
+    "randomization_unit",
+    "analysis_unit",
+    "primary_metric",
+    "mde",
+    "analysis_method"
+  ],
+  "title": "ExperimentPlan",
+  "type": "object"
+}

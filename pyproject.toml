@@ -1,0 +1,83 @@
+[project]
+name = "experimentlab-workspace"
+version = "0.0.0"
+description = "ExperimentLab monorepo workspace root (not published)."
+requires-python = ">=3.12,<3.13"
+dependencies = ["experimentlab"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/core"]
+
+[tool.uv.sources]
+experimentlab = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "hypothesis>=6.120",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pandas-stubs>=2.2",
+    "scipy-stubs>=1.14",
+    "import-linter>=2.1",
+    "pre-commit>=4.0",
+    "types-pyyaml>=6.0.12.20261122",
+]
+notebooks = [
+    "ipykernel>=7.4.0",
+    "jupytext>=1.19.7",
+    "nbclient>=0.11.0",
+]
+pipelines = [
+    "kagglehub>=1.0.3",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks/*.ipynb"]
+target-version = "py312"
+src = ["packages/core/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "NPY", "PD", "RUF", "PT", "C4"]
+ignore = [
+    "N803", "N806",   # math notation (n_C, X) is intentional in statistical code
+    "RUF001", "RUF002", "RUF003",  # unicode math symbols in docstrings/messages
+]
+
+[tool.ruff.lint.per-file-ignores]
+"packages/core/tests/**" = ["PLR2004"]
+"packages/core/src/experimentlab/interpretation/templates.py" = ["E501"]  # prose
+"notebooks/*.py" = ["E501"]  # markdown cells
+"scripts/validation_report.py" = ["E501"]  # table rows
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "packages/core/src"
+packages = ["experimentlab"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["statsmodels.*", "pyarrow.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["packages/core/tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "mc: Monte Carlo validation test (slow).",
+    "fast: Monte Carlo test included in the per-PR fast subset.",
+]
+
+[tool.coverage.run]
+source = ["experimentlab"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

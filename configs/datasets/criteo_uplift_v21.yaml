@@ -1,0 +1,27 @@
+id: criteo_uplift_v21
+name: Criteo Uplift Prediction Dataset v2.1
+phase: 5
+classification: experimental   # anonymized, sub-sampled incrementality test
+source_urls:
+  - https://ailab.criteo.com/criteo-uplift-prediction-dataset/
+  - https://huggingface.co/datasets/criteo/criteo-uplift
+paper: "Diemert et al., arXiv:2111.10106"
+license: CC-BY-NC-SA-4.0      # text shown on official page; applicability to confirm
+license_verified: false
+row_count: 13979592           # TFDS listing; confirm against download
+experimental_unit: user
+randomization_unit: user
+treatment:
+  column: treatment
+  control_value: 0
+  arms: [0, 1]
+  expected_allocation: {0: 0.15, 1: 0.85}   # approx., per source description; confirm exact
+outcomes:
+  - {column: visit, type: binary}
+  - {column: conversion, type: binary, note: rare}
+covariates: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+post_treatment_columns: [exposure]
+known_limitations:
+  - Features anonymized/projected; no semantic interpretation.
+  - Sub-sampled; results do not recover original campaign incrementality.
+  - Non-commercial use only.

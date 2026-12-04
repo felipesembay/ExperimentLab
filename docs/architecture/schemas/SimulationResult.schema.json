@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "MonteCarloEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "estimate": {
+          "title": "Estimate",
+          "type": "number"
+        },
+        "lower_band": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Band"
+        },
+        "mc_standard_error": {
+          "minimum": 0.0,
+          "title": "Mc Standard Error",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "upper_band": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Band"
+        }
+      },
+      "required": [
+        "name",
+        "estimate",
+        "mc_standard_error"
+      ],
+      "title": "MonteCarloEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "estimates": {
+      "items": {
+        "$ref": "#/$defs/MonteCarloEstimate"
+      },
+      "title": "Estimates",
+      "type": "array"
+    },
+    "notes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "parameters": {
+      "additionalProperties": true,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "replications": {
+      "minimum": 1,
+      "title": "Replications",
+      "type": "integer"
+    },
+    "scenario": {
+      "title": "Scenario",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "synthetic": {
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "scenario",
+    "replications",
+    "seed",
+    "parameters",
+    "estimates"
+  ],
+  "title": "SimulationResult",
+  "type": "object"
+}

@@ -1,0 +1,53 @@
+# Data (never commit raw or processed datasets)
+data/
+!data/.gitkeep
+*.csv
+*.parquet
+*.xlsx
+*.zip
+*.gz
+!tests/fixtures/**/*.csv
+
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.import_linter_cache/
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# ML tracking
+mlruns/
+mlartifacts/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store

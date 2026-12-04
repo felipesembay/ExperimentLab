@@ -1,0 +1,37 @@
+[importlinter]
+root_package = experimentlab
+include_external_packages = True
+
+[importlinter:contract:no-web-db]
+name = Engine must not depend on web/DB frameworks
+type = forbidden
+source_modules = experimentlab
+forbidden_modules =
+    fastapi
+    sqlalchemy
+    starlette
+    experimentlab_api
+
+[importlinter:contract:contracts-leaf]
+name = contracts is a leaf layer
+type = forbidden
+source_modules = experimentlab.contracts
+forbidden_modules =
+    experimentlab.stats
+    experimentlab.power
+    experimentlab.quality
+    experimentlab.simulation
+    experimentlab.interpretation
+    experimentlab.datasets
+
+[importlinter:contract:core-layers]
+name = Core analysis modules do not depend on simulation, interpretation or datasets
+type = forbidden
+source_modules =
+    experimentlab.stats
+    experimentlab.power
+    experimentlab.quality
+forbidden_modules =
+    experimentlab.simulation
+    experimentlab.interpretation
+    experimentlab.datasets

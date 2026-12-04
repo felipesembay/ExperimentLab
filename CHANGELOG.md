@@ -1,0 +1,16 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: SemVer once code exists.
+
+## [Unreleased]
+
+### Added
+- 2026-12-04 — MIT license. Verified bibliography (R01–R22) and primary sources for implemented methods (R24–R31).
+- 2026-12-03 — Phase 1 statistical engine `experimentlab` 0.1.0: result contracts (JSON Schemas), power analysis, binary/continuous tests, bootstrap/permutation, multiplicity corrections, data-quality suite (DQ-01…DQ-12, SRM, SMD), simulation & Monte Carlo validation, EN/pt-BR deterministic interpretations, dataset manifests and bronze→silver ingestion, notebooks for Marketing A/B and Cookie Cats, validation report.
+- 2026-12-03 — Phase 0 planning: specification, architecture, ADR-0001…0010, data catalog and dataset manifests, MVP statistical specifications, validation protocol, roadmap, backlog and agent continuity documents.
+
+### Changed
+- 2026-12-03 — ADR-0001…0010 accepted by owner. Practical-significance categories gain `significant_practical_uncertain`.
+
+### Known issues
+- Bootstrap BCa under-covers for skewed mean differences at n = 200/arm (0.924–0.927 vs 0.95 nominal); documented in docs/statistics/validation-protocol.md §5.

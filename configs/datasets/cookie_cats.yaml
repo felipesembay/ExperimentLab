@@ -1,0 +1,33 @@
+id: cookie_cats
+name: Cookie Cats (mobile game gate position)
+phase: 1
+classification: experimental
+source_urls:
+  - https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing
+source:
+  type: kaggle
+  ref: yufengsui/mobile-games-ab-testing
+  file: cookie_cats.csv
+  version: 1
+license: Unknown              # Kaggle metadata licenseName "Unknown", checked 2026-12-03
+license_verified: true        # verified that the license is unknown
+redistribution_allowed: false # local analysis only; publish aggregates, never raw rows
+row_count: 90189              # raw rows, ingestion 2026-12-03 (cookie_cats.ingested.json)
+sha256: 9f53027065840672e77303281289988371d4a6b67c7dcd3bd4e6306a2a263dc8  # raw CSV
+experimental_unit: player
+randomization_unit: player
+treatment:
+  column: version
+  control_value: gate_30
+  arms: [gate_30, gate_40]
+  expected_allocation: null   # 50/50 plausible but undocumented
+outcomes:
+  - {column: retention_1, type: binary}
+  - {column: retention_7, type: binary}
+  - {column: sum_gamerounds, type: count, note: heavy-tailed}
+covariates: []
+randomization_evidence: "Described as A/B test by source; procedure not documented."
+known_limitations:
+  - No timestamps or pre-experiment covariates (CUPED not possible on real data).
+  - sum_gamerounds observation window to confirm from source description.
+  - License unknown; raw data must not be redistributed.

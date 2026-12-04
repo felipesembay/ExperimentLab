@@ -1,0 +1,22 @@
+id: landing_page_ab_data
+name: Landing page experiment (ab_data.csv)
+phase: 3
+classification: experimental   # with known assignment defects
+source_urls: []               # canonical source + license to be identified (Udacity course material; many re-uploads)
+license: null
+license_verified: false
+ingestion_blocked_until_license_verified: true
+row_count: null               # 294,478 reported consistently; verify
+experimental_unit: user
+randomization_unit: user
+treatment:
+  column: group
+  control_value: control
+  arms: [control, treatment]
+  consistency_column: landing_page   # old_page / new_page must match group
+outcomes:
+  - {column: converted, type: binary}
+timestamp_column: timestamp
+known_limitations:
+  - Rows where group and landing_page disagree (reported).
+  - Duplicated user_id (reported).

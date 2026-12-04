@@ -1,0 +1,25 @@
+id: fast_food_campaign
+name: Fast Food Marketing Campaign
+phase: 3
+classification: experimental
+source_urls:
+  - https://www.kaggle.com/datasets/chebotinaa/fast-food-marketing-campaign-ab-test
+license: null
+license_verified: false
+row_count: null               # reported 548 (137 stores x 4 weeks)
+experimental_unit: store-week
+randomization_unit: store     # LocationID; nested in MarketID
+cluster_columns: [LocationID, MarketID]
+treatment:
+  column: Promotion
+  control_value: null         # no control arm; A/B/C comparison of promotions
+  arms: [1, 2, 3]
+outcomes:
+  - {column: SalesInThousands, type: continuous}
+covariates:
+  - {column: MarketSize, pre_treatment: true}
+  - {column: AgeOfStore, pre_treatment: true}
+time_column: week
+known_limitations:
+  - Repeated measures per store; observations are not independent.
+  - Few clusters; requires small-sample cluster corrections.

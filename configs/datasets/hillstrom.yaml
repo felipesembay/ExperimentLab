@@ -1,0 +1,29 @@
+id: hillstrom
+name: Hillstrom MineThatData E-Mail Analytics Challenge (2008)
+phase: 5
+classification: experimental
+source_urls:
+  - http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv
+license: null                 # original blog terms; do not redistribute
+license_verified: false
+row_count: null               # reported 64,000
+experimental_unit: customer
+randomization_unit: customer
+treatment:
+  column: segment
+  control_value: No E-Mail
+  arms: [No E-Mail, Mens E-Mail, Womens E-Mail]
+  expected_allocation: {No E-Mail: 0.3333, Mens E-Mail: 0.3333, Womens E-Mail: 0.3334}  # per challenge description; verify
+outcomes:
+  - {column: visit, type: binary}
+  - {column: conversion, type: binary}
+  - {column: spend, type: continuous, note: zero-inflated}
+covariates:
+  - {column: recency, pre_treatment: true}
+  - {column: history_segment, pre_treatment: true}
+  - {column: history, pre_treatment: true}
+  - {column: mens, pre_treatment: true}
+  - {column: womens, pre_treatment: true}
+  - {column: zip_code, pre_treatment: true}
+  - {column: newbie, pre_treatment: true}
+  - {column: channel, pre_treatment: true}

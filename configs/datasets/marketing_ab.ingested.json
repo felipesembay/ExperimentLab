@@ -1,0 +1,43 @@
+{
+  "dataset_id": "marketing_ab",
+  "obtained_at": "2026-12-04T02:26:45+00:00",
+  "source": {
+    "type": "kaggle",
+    "ref": "faviovaz/marketing-ab-testing",
+    "file": "marketing_AB.csv",
+    "version": 1
+  },
+  "license": "CC0-1.0",
+  "redistribution_allowed": true,
+  "bronze": {
+    "path": "bronze/marketing_ab/v1/marketing_AB.csv",
+    "sha256": "de6ce8def1a6559e9e5ab364fce07cfe2e84f02dd407c3586eea55743c7e17f2",
+    "bytes": 21980992,
+    "rows": 588101
+  },
+  "silver": {
+    "path": "silver/marketing_ab/v1.parquet",
+    "sha256": "00b7c08e347397415b6a583ef6d82f031850888cda25ac63ebc2c49a25d94c9b",
+    "rows": 588101,
+    "columns": {
+      "user_id": "int64",
+      "test_group": "str",
+      "converted": "int8",
+      "total_ads": "int64",
+      "most_ads_day": "str",
+      "most_ads_hour": "int64"
+    },
+    "renamed_from": {
+      "user_id": "user id",
+      "test_group": "test group",
+      "total_ads": "total ads",
+      "most_ads_day": "most ads day",
+      "most_ads_hour": "most ads hour"
+    },
+    "dropped_columns": [
+      "Unnamed: 0"
+    ]
+  },
+  "engine_version": "0.1.0",
+  "classification": "experimental"
+}

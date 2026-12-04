@@ -1,0 +1,34 @@
+id: marketing_ab
+name: Marketing A/B Testing
+phase: 1
+classification: experimental   # claimed by source; intended allocation undocumented
+source_urls:
+  - https://www.kaggle.com/datasets/faviovaz/marketing-ab-testing
+source:
+  type: kaggle
+  ref: faviovaz/marketing-ab-testing
+  file: marketing_AB.csv
+  version: 1
+drop_columns: ["Unnamed: 0"]  # pandas index artefact exported into the CSV
+license: CC0-1.0              # Kaggle metadata "CC0: Public Domain", checked 2026-12-03
+license_verified: true
+redistribution_allowed: true
+row_count: 588101             # raw rows, ingestion 2026-12-03 (marketing_ab.ingested.json)
+sha256: de6ce8def1a6559e9e5ab364fce07cfe2e84f02dd407c3586eea55743c7e17f2  # raw CSV
+experimental_unit: user
+randomization_unit: user      # assumed; not documented by source
+# Column names below are silver (snake_case) names.
+treatment:
+  column: test_group
+  control_value: psa
+  arms: [psa, ad]
+  expected_allocation: null   # unknown -> SRM = insufficient_information unless declared
+outcomes:
+  - {column: converted, type: binary}
+covariates: []
+post_treatment_columns: [total_ads, most_ads_day, most_ads_hour]
+randomization_evidence: "Not documented by source."
+known_limitations:
+  - Intended allocation not documented (~96/4 observed per community reports).
+  - total_ads / most_ads_* describe exposure during the campaign (post-treatment).
+  - No revenue; financial impact requires explicit user assumptions.

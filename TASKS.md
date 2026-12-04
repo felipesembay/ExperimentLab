@@ -1,0 +1,155 @@
+# Tasks
+
+Status values: `TODO` · `IN_PROGRESS` · `BLOCKED` · `REVIEW` · `DONE`. Priority: P0 (critical path) · P1 (required for milestone) · P2 (nice to have).
+Phases 1–2 are detailed; Phases 3–9 are epic-level and get detailed at phase start. Effort in hours.
+
+Each task: **ID · Title** — Priority · Effort · Depends · Status · Epic / User story · Acceptance · Files · Tests.
+
+---
+
+## Phase 0 — Discovery & architecture
+
+| ID | Title | Status |
+|---|---|---|
+| T0.1 | Environment analysis | DONE |
+| T0.2 | Critical scope analysis & risks (docs/planning/phase0-analysis.md) | DONE |
+| T0.3 | MVP definition (PROJECT_SPEC §1.2) | DONE |
+| T0.4 | Architecture, data model, API contracts (docs/architecture/overview.md) | DONE |
+| T0.5 | ADRs 0001–0010 | REVIEW (awaiting owner approval) |
+| T0.6 | Data catalog + manifests (sources identified, not downloaded) | DONE |
+| T0.7 | Statistical specs for MVP + validation protocol | DONE |
+| T0.8 | Roadmap, backlog, continuity docs | DONE |
+
+---
+
+## Phase 1 — Statistical engine (≈112 h) — 16/16 tasks DONE (2026-12-04)
+
+### T1.1 · Repository & tooling bootstrap
+P0 · 6 h · Depends: M0 · DONE · E1 — *As a developer, I want a reproducible Python workspace so any agent can run tests identically.*
+- Acceptance: `uv sync` creates Python 3.12 env; `packages/core` installable as `experimentlab`; ruff, mypy --strict, pytest, hypothesis, import-linter configured; `pre-commit` hooks; GitHub Actions workflow (lint, types, unit, fast MC) — workflow file only, no push without approval.
+- Files: `pyproject.toml`, `.python-version`, `uv.lock`, `packages/core/pyproject.toml`, `packages/core/src/experimentlab/__init__.py`, `.pre-commit-config.yaml`, `.github/workflows/ci.yml`, `.importlinter`.
+- Tests: smoke import test; import-linter contracts pass.
+- Subtasks: workspace root · core package · lint/type config · CI workflow · Makefile/justfile with `test`, `test-mc`, `lint`.
+
+### T1.2 · Result contracts
+P0 · 6 h · Depends: T1.1 · DONE · E1
+- Acceptance: Pydantic v2 frozen models `AnalysisResult`, `PowerResult`, `QualityReport`, `CheckResult`, `SimulationResult`, `MetricSpec`, `ExperimentPlan` matching PROJECT_SPEC §6; `schema_version`; JSON Schema export script.
+- Files: `experimentlab/contracts/*.py`, `scripts/export_schemas.py`.
+- Tests: round-trip serialization; schema snapshot test.
+
+### T1.3 · Power analysis
+P0 · 10 h · Depends: T1.2 · DONE · E2 — *As a PM, I want sample size and duration for my MDE.*
+- Acceptance: all formulas in docs/statistics/power-analysis.md §1–5; solve for n/MDE/power; curves; warnings (rare events, few clusters).
+- Files: `experimentlab/power/{proportions,means,multi_arm,cluster,duration,curves}.py`.
+- Tests: vs statsmodels (rtol 1e-2), closed-form cases, property tests (monotonicity: n ↓ as MDE ↑; power ↑ with n), MC check of achieved power (fast + full).
+
+### T1.4 · Binary-metric tests
+P0 · 12 h · Depends: T1.2 · DONE · E3
+- Acceptance: z-test, χ², Fisher, logistic regression, RD/RR/OR with CIs (Wald, Newcombe), Cohen's h, lifts; each returns `AnalysisResult` with assumptions/diagnostics.
+- Files: `experimentlab/stats/{proportions,contingency,logistic,effect_sizes}.py`.
+- Tests: reference vs SciPy/statsmodels (rtol 1e-10); MC type I & coverage (z-test, Newcombe); rare-event documented under-coverage test for Wald.
+
+### T1.5 · Continuous-metric tests
+P0 · 10 h · Depends: T1.2 · DONE · E3
+- Acceptance: Welch, Student, Mann–Whitney (+ rank-biserial, Hodges–Lehmann), Cohen's d / Hedges' g, lifts with delta-method relative CI.
+- Files: `experimentlab/stats/{means,nonparametric}.py`.
+- Tests: reference vs SciPy; MC type I under heteroscedasticity (Welch passes, Student documented failure for unequal n & variances); skewed scenario.
+
+### T1.6 · Resampling: bootstrap & permutation
+P1 · 8 h · Depends: T1.5 · DONE · E3
+- Acceptance: percentile & BCa CI (stratified by arm), permutation test; seeded; vectorized; memory-bounded batches.
+- Tests: vs `scipy.stats.bootstrap` / `permutation_test` same seed; MC coverage skewed scenario (band per protocol).
+
+### T1.7 · Multiple comparisons
+P1 · 3 h · Depends: T1.2 · DONE · E3
+- Acceptance: Bonferroni, Holm, BH with adjusted p and decisions; family declaration.
+- Tests: vs `statsmodels multipletests` (exact); MC FWER/FDR control.
+
+### T1.8 · Simulation core
+P0 · 10 h · Depends: T1.2 · DONE · E5
+- Acceptance: generators (binary, normal, lognormal, count; allocation; effect; outliers; MCAR missing; clusters with ICC), Monte Carlo runner with SeedSequence, parallel via processes, results as `SimulationResult`; peeking simulation.
+- Files: `experimentlab/simulation/{generators,montecarlo,scenarios}.py`.
+- Tests: generator moments within tolerance; reproducibility (same seed → identical).
+
+### T1.9 · Data quality & SRM
+P0 · 10 h · Depends: T1.2 · DONE · E4
+- Acceptance: checks DQ-01…DQ-12 per docs/statistics/data-quality.md; severity → overall status rule; `insufficient_information` handling.
+- Files: `experimentlab/quality/{checks,srm,balance,report}.py`.
+- Tests: synthetic fixtures triggering each check; SRM vs `scipy.stats.chisquare`; SMD formula tests; property test: overall status monotone in severity.
+
+### T1.10 · Interpretation templates
+P1 · 6 h · Depends: T1.4, T1.5, T1.9 · DONE · E3
+- Acceptance: EN + pt-BR templates; practical-significance classification; follows interpretation-rules.md.
+- Tests: forbidden-phrase negative tests; snapshot tests per classification.
+
+### T1.11 · Validation suite & report
+P0 · 8 h · Depends: T1.3–T1.8 · DONE · E1
+- Acceptance: scenario grid (validation-protocol §3); pytest markers `mc`, `fast`; full run report (markdown) with seed, versions, hardware in `docs/reports/validation/`.
+- Tests: the suite itself; CI runs fast subset ≤ 60 s.
+
+### T1.12 · Dataset manifests loader & checksums
+P1 · 5 h · Depends: T1.2 · DONE · E6
+- Acceptance: loader reads `configs/datasets/*.yaml`; download via Kaggle API (token from env, never committed); sha256 recorded; bronze (raw) → silver Parquet; license field verified manually and recorded.
+- Files: `experimentlab/datasets/`, `pipelines/ingestion/ingest_public.py`.
+- Tests: manifest schema validation; checksum mismatch raises; no network in unit tests (fixtures).
+
+### T1.13 · Ingest Marketing A/B + Cookie Cats
+P1 · 3 h · Depends: T1.12 · DONE · E6 · (anonymous kagglehub download worked; no token needed)
+- Acceptance: both datasets in silver Parquet; manifests updated with sha256, rows, date, license; catalog updated.
+
+### T1.14 · Analysis notebooks (Marketing A/B, Cookie Cats)
+P1 · 8 h · Depends: T1.4–T1.10, T1.13 · DONE · E3
+- Acceptance: notebooks use only engine APIs; quality report first; results with CIs, effect sizes, multiplicity where relevant; limitations section; executed outputs committed (small) via jupytext pairing.
+- Files: `notebooks/01_marketing_ab.py/.ipynb`, `notebooks/02_cookie_cats.py/.ipynb`.
+
+### T1.15 · Method docs completion
+P1 · 4 h · Depends: T1.3–T1.10 · DONE
+- Acceptance: each implemented method has spec section updated with implementation notes and test links.
+
+### T1.20 · Reference verification
+P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/arXiv/OpenAlex/Open Library/HTTP; R24–R31 added for implemented methods)
+- Acceptance: R01–R22 checked (DOI/ISBN/URL); status updated in docs/references.md.
+
+---
+
+## Phase 2 — MVP web (≈179 h)
+
+| ID | Title | Pri | h | Depends | Acceptance (summary) | Tests |
+|---|---|---|---|---|---|---|
+| T2.1 | API skeleton: FastAPI app, settings, structlog, problem+json errors, health/version | P0 | 6 | M1 | `uvicorn` runs; OpenAPI served | API smoke |
+| T2.2 | DB schema + Alembic migrations (ER in architecture §5), immutability trigger, audit role | P0 | 10 | T2.1 | upgrade/downgrade clean | migration tests |
+| T2.3 | Repositories (SQLAlchemy 2, async or sync per ADR note) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests |
+| T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2 | jobs survive restart | concurrency tests |
+| T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit |
+| T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests |
+| T2.7 | Upload + validation + Parquet conversion + mapping endpoints | P0 | 10 | T2.5, T2.6 | limits enforced; formula injection safe | fuzz/edge cases |
+| T2.8 | Power endpoints | P1 | 4 | T2.1 | matches engine | API tests |
+| T2.9 | Analysis runs: quality + frequentist via jobs; confirmatory flag; provenance | P0 | 10 | T2.4, T2.7 | FR-TRK-01, FR-DQ-03 | integration |
+| T2.10 | Experiments, plan versions, lock, diff, audit, decisions (BR-01/02) | P0 | 10 | T2.3 | FR-DES-01…04 | integration |
+| T2.11 | History, compare, rerun, export JSON/CSV/MD | P1 | 8 | T2.9 | FR-TRK-02, FR-EXP-01 | reproducibility test |
+| T2.12 | Web scaffold: Next.js App Router, TS, Tailwind, shadcn/ui, next-intl, theme, layout (sidebar, breadcrumbs), OpenAPI TS types, TanStack Query | P0 | 10 | T2.1 | builds; i18n lint | Vitest |
+| T2.13 | Design system & visual identity (tokens, typography, states: loading/empty/error, educational tooltips) | P1 | 8 | T2.12 | WCAG AA contrast | axe |
+| T2.14 | Chart library (ECharts): CI plot, forest, power curve, conversion by variant, quality dashboard | P1 | 10 | T2.12 | units/legends/no truncated axes misuse | visual snapshot |
+| T2.15 | Pages: Overview, Data Catalog, Dataset Explorer, mapping UI | P1 | 10 | T2.7, T2.14 | | E2E |
+| T2.16 | Pages: Experiment Designer (pre-registration), Power Analysis | P0 | 12 | T2.8, T2.10 | | E2E |
+| T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E |
+| T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E |
+| T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI |
+| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed |
+| T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | |
+
+---
+
+## Phases 3–9 — epic-level (detailed at phase start)
+
+| ID | Epic | Content | Est. h |
+|---|---|---|---|
+| T3.x | E3/E11/E12/E13/E5 | A/B/n family + post-hoc; TOST/non-inferiority; cluster-robust (CR2, wild cluster bootstrap); delta method ratio metrics; Bayesian (conjugate + PyMC, diagnostics, ROPE, expected loss, prior sensitivity); sequential (OBF/Pocock via Lan–DeMets, mSPRT, confidence sequences, MC validation); CUPED/regression adjustment with pre-treatment guard; advanced simulation; Fast Food & ab_data (after license check); Excel/JSON ingestion | 150 |
+| T4.0 | E14 | Dependency spike EconML/DoWhy compatibility matrix | 4 |
+| T4.x | E14 | Estimands, PSM, IPW, AIPW, DML; overlap/balance/sensitivity diagnostics; synthetic confounded benchmarks; Causal Inference page | 91 |
+| T5.0 | E15 | Dependency spike (CausalML, scikit-uplift test-only, GBMs, MLflow, Optuna) | 4 |
+| T5.x | E15 | Hillstrom + Criteo modelling; meta-learners; causal forest; Qini/AUUC in-house; leakage-safe splits; Optuna; MLflow registry; model cards; Uplift & Model Registry pages | 111 |
+| T6.x | E16 | Criteo medallion in pandas/Polars/DuckDB/PySpark; Pandera; benchmarks; Databricks Free Edition notebooks; lineage | 75 |
+| T7.x | E17/E18 | Business impact with uncertainty; scenarios; HTML/PDF reports; AI analyst (provider adapter, structured outputs, prompt versioning, guardrails, eval set, factuality tests, cost tracking) | 85 |
+| T8.x | E19 | Assignment service, namespaces, mutual exclusion, flags, event ingestion, SDKs, privacy/retention, CineMatch integration | 100 |
+| T9.x | E10 | Hardening, OTel, perf, docs site, case study | 55 |
