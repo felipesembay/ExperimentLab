@@ -11,6 +11,8 @@ forbidden_modules =
     sqlalchemy
     psycopg
     alembic
+    boto3
+    botocore
     starlette
     experimentlab_api
 

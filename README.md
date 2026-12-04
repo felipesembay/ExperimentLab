@@ -2,7 +2,7 @@
 
 **End-to-end A/B testing and causal inference platform** — design experiments, check whether they are valid, analyse them with frequentist, Bayesian and sequential methods, estimate causal and heterogeneous effects, and turn the results into business decisions you can defend.
 
-> **Status: Phase 1 validated; Phase 2 API, PostgreSQL migrations and actor-scoped repositories implemented (T2.1–T2.3).** See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker and local/S3 storage implemented (T2.1–T2.5).** See [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Why
 Most A/B testing tools stop at a p-value. ExperimentLab is built around **statistical correctness first**:
@@ -77,7 +77,7 @@ make test-db                              # migrations, constraints, roles and t
 
 Health and version: `/api/v1/health`, `/api/v1/version`. Configuration and error/log
 contracts: [apps/api/README.md](apps/api/README.md). PostgreSQL setup and migrations:
-[database.md](docs/architecture/database.md). Repository ownership rules: [repositories.md](docs/architecture/repositories.md). Authentication, worker, frontend and full app
+[database.md](docs/architecture/database.md). Repository ownership rules: [repositories.md](docs/architecture/repositories.md). Queue/worker: [jobs.md](docs/architecture/jobs.md) (`make worker`). Object storage: [storage.md](docs/architecture/storage.md). Authentication, statistical handlers, frontend and full app
 (`docker compose up`) remain scheduled for later Phase 2 tasks.
 
 ## Validation

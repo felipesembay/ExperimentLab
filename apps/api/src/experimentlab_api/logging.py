@@ -8,7 +8,19 @@ import structlog
 from structlog.types import EventDict
 
 _SAFE_FIELDS = frozenset(
-    {"event", "level", "timestamp", "request_id", "method", "route", "status", "duration_ms"}
+    {
+        "event",
+        "level",
+        "timestamp",
+        "request_id",
+        "method",
+        "route",
+        "status",
+        "duration_ms",
+        "job_id",
+        "attempt",
+        "error_code",
+    }
 )
 
 

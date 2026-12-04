@@ -132,7 +132,9 @@ class _Repository:
         self._actor = actor
 
     def _columns(self) -> list[sa.Column[Any]]:
-        return [column for column in self.table.c if column.name != "password_hash"]
+        return [
+            column for column in self.table.c if column.name not in {"password_hash", "lease_token"}
+        ]
 
     def get(self, resource_id: UUID | int) -> Record:
         row = (
@@ -293,9 +295,8 @@ class PlanVersionsRepository(_Repository):
 class JobsRepository(_Repository):
     table = s.jobs
     create_fields = frozenset({"kind", "payload", "max_attempts", "run_after", "timeout_seconds"})
-    update_fields = frozenset(
-        {"status", "attempts", "run_after", "heartbeat_at", "started_at", "finished_at", "error"}
-    )
+    # Execution/lease transitions belong to JobQueue, not application CRUD.
+    update_fields = frozenset({"run_after"})
     actor_field = "owner_id"
     deletable = True
 

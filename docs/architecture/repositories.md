@@ -52,7 +52,7 @@ its retained identifiers intentionally have no FK. These filters preserve scope.
 | `column_mappings` | Visible version; owned version for writes | Append mapping |
 | `experiments` | Active owner | Create, update name/status, lifecycle deletion |
 | `plan_versions` | Owned experiment | Append version, update draft/lock fields (locked rows protected by DB) |
-| `jobs` | Active owner | Create, update execution fields, delete own |
+| `jobs` | Active owner | Create, update run-after, delete own; queue owns execution transitions |
 | `runs` | Active creator, own experiment/plan/job, visible dataset/mapping | Create, update execution/result fields |
 | `quality_reports` | Own run | Append report |
 | `artifacts` | Own run | Append metadata |

@@ -136,7 +136,7 @@ def test_cross_user_get_and_list_are_scoped(
         ("datasets", {"name": "synthetic changed"}),
         ("experiments", {"status": "archived"}),
         ("plan_versions", {"plan": {"synthetic": 2}}),
-        ("jobs", {"status": "running"}),
+        ("jobs", {"run_after": datetime(2026, 12, 4, tzinfo=UTC)}),
         ("runs", {"status": "running"}),
     ],
 )

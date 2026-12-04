@@ -2,7 +2,142 @@
 
 Last update: 2026-12-04 · Agent: Codex
 
-## Current handoff — Phase 2 / T2.3 (2026-12-04)
+## Current handoff — Phase 2 / T2.5 (2026-12-04)
+
+Owner requested T2.5; dependency T2.1 is DONE. Re-read continuity, TASKS,
+PROJECT_SPEC storage/data requirements, architecture, ADR-0004 and existing
+silver/checksum code. Preserved all pending T2.4 code/docs; no commits/pushes.
+
+### Delivered
+- `experimentlab_api.storage`: ObjectStorage protocol, frozen ParquetRef and
+  StoredObject metadata; explicit Classification with synthetic namespace/metadata.
+  Exact-byte SHA-256 identity; no caller-provided paths/keys/URLs are accepted.
+- Local adapter stages privately, validates bounded Parquet metadata, fsyncs and
+  publishes via exclusive hard link. Duplicate writes verify existing bytes;
+  corruption is not overwritten. Rejects symlinks/FIFO/nonregular objects.
+- S3 adapter uses conditional IfNoneMatch PutObject, Content-MD5 transport checksum,
+  classification/SHA metadata, bounded conflict/delete-race retries. No public ACL,
+  bucket creation, presigned URL or delete/GC API. ETag is not used as a digest.
+- Both read paths expose only seekable verified snapshots, with bounded streaming
+  and cleanup. Oversized/truncated/corrupt data and permission/network failures
+  stay explicit; no implicit local fallback. Metadata validation is not full data
+  page scanning or statistical/data-quality validation (T2.7/T2.9).
+- Storage settings/factory select local by default and lazily import the S3 SDK;
+  incomplete explicit S3 config fails. Credential settings are secret; no data is
+  logged. Authorization is by repositories before obtaining a storage reference.
+- Docs/ADR/README/.env configuration and task/state/changelog/roadmap updated.
+  No new HTTP endpoints, core algorithms or schema migrations.
+
+### Dependencies and verified compatibility
+- Optional API extra `experimentlab-api[s3]`: boto3 >= 1.44.18, < 2 (tested SDK
+  feature floor). Dev selects this extra for SDK/Stubber contracts. Local runtime
+  works without it; imports of boto3/botocore are forbidden in core via import-linter.
+- SDK dependency python-dateutil < 3 required replacing workspace 4.0.0 with
+  2.9.0.post0. Its tzdata dependency is replaced by six. New lock entries: boto3
+  1.44.18, botocore 1.44.18, jmespath 1.1.0, s3transfer 0.19.3, six 1.17.0.
+  Lock comparison confirms no other existing resolved versions changed; scientific
+  package versions/core source unchanged. No unsupported override used; regressions
+  below ran with the resolved SDK-compatible environment.
+
+### Verification evidence
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv sync`: dependencies installed after
+  approved network access; no AWS account/real credentials used. Narrowed SDK floor
+  to tested 1.44.18 and refreshed lock with `uv lock --offline` (same resolved versions).
+- `TEST_DATABASE_URL=<disposable local admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → ruff lint/format clean (131 files), mypy strict clean (61 source files), 3 import
+  contracts kept; 329 unit/reference/API/PostgreSQL tests passed (18 MC deselected,
+  core coverage rounded 99 %); API/DB 171 passed, 87.59 % coverage; fast MC 9 passed
+  (338 deselected, 21.34 s). No thresholds/seeds/tolerances changed.
+- Storage suite: 34 passed; after metadata-only SDK floor change, repeated
+  `uv run --frozen pytest apps/api/tests/test_storage.py -q` → 34 passed in 0.78 s.
+- Unit/contracts cover byte-identical round trips, concurrent local publication,
+  checksum failures, invalid/oversized streams, path/FIFO guards, snapshot stability,
+  S3 409/412 races, body closure, truncation, permission/connection failures, config
+  privacy and local operation with SDK imports blocked. Official Stubber uses
+  explicit synthetic credentials; no S3 provider/network call was made.
+- Disposable PostgreSQL 16 container experimentlab-t25-postgres (loopback port
+  32771, no volumes) used only for existing regression tests; stopped/auto-removed.
+- `git diff --check` clean. Core source unchanged, no new migration, raw dataset,
+  real credential, bucket provisioning, commit, push or deployment.
+
+### Next task and limits
+T2.6: auth/session/CSRF/rate limit/demo workspace per ADR-0008. T2.7 will consume
+this storage contract for validated conversion/uploads. Storage is a trusted
+internal adapter: services must authorize via repositories first; a hash is not
+an access capability. Orphan/refcount retention/account deletion needs lifecycle
+services; no PostgreSQL/object-store distributed transaction is claimed.
+S3 vendor interoperability, private bucket policy and provisioning remain T2.20
+checks with owner authorization. Metadata-only Parquet validation and Linux local
+filesystem assumptions are documented in docs/architecture/storage.md. Preserve
+GitHub author/no-AI-coauthor preference; no new publication authorized here.
+
+## Previous handoff — Phase 2 / T2.4 (2026-12-04)
+
+Owner requested T2.4. T2.2/T2.3 prerequisites are DONE. Re-read continuity, TASKS,
+PROJECT_SPEC, ADR-0005, architecture/schema and repository rules. Preserved the
+existing T2.3 implementation and docs. No commits/pushes/deployment this turn.
+
+### Delivered
+- `jobs.queue`: JobQueue protocol and PostgreSQL adapter; actor-scoped enqueue,
+  optional atomic job/run insertion, short caller-owned transactions, ready claims
+  via SKIP LOCKED, owner lock + fresh count, READ COMMITTED enforcement and quota.
+- Alembic 0003: UUID lease token/expiration, recovery index and state consistency
+  constraint. Populated upgrades requeue prior manually running jobs/runs and
+  clear stale results/confirmation. Schema metadata and head assertions updated.
+- Fenced heartbeat/completion, hard deadline, bounded exponential retry, restart
+  recovery, fixed safe failure codes. Result and job completion commit atomically.
+  Standalone jobs persist status; results persist only for linked analysis runs.
+- `python -m experimentlab_api.worker [--once]`, `make worker`, validated env
+  settings, trusted handler registry, spawned calculations, bounded JSON IPC,
+  SIGINT/SIGTERM cleanup, POSIX process groups, Linux parent-death SIGKILL with PID
+  race check. Claim owner determines resource actor, never payload identity.
+- Logs include only safe job UUID/attempt/failure codes; child output/exception
+  messages are suppressed. Repository reads omit lease tokens. Generic job CRUD
+  now updates run-after only; lifecycle execution fields belong to JobQueue.
+- CLI registers only infrastructure `system.ping` (empty payload). No statistical
+  handler, upload/auth route or orchestration implementation claimed before T2.9.
+- Docs: jobs.md, database/repositories/overview, ADR-0005 implementation, READMEs,
+  .env.example, task/state/roadmap/changelog. No dependencies or lockfile changes.
+
+### Verification evidence
+- Disposable `postgres:16`, container experimentlab-t24-postgres, random loopback
+  port 32770, no host volumes. Queue fixtures use independently committed
+  connections and SET ROLE experimentlab_app; all experiment metadata synthetic.
+- Initial 25 migration tests passed. Focused queue suite ultimately 29 passed;
+  expanded cases cover concurrent row/owner locks, quotas, future run-after,
+  retry/deadline/lease limits, stale token/owner rejection, rollback, raw foreign
+  references, CLI and process lifetime/shutdown, plus actual supervisor SIGKILL
+  proving Linux kills its calculation before a new worker recovers the job.
+- One initial focused run failed because structlog referenced a closed pytest
+  capture sink between tests. Refreshing logging per fixture fixed test isolation;
+  reruns passed. No test skipped or tolerance relaxed. Ruff findings corrected.
+- `TEST_DATABASE_URL=<disposable local admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → ruff lint/format clean (123 files), strict mypy clean (55 source files), 3 import
+  contracts kept; 295 tests passed (18 MC deselected, core coverage rounded 99 %);
+  API/DB 137 passed in 11.24 s, coverage 84.89 % (unchanged required gate 80 %);
+  fast MC 9 passed (304 deselected, 19.89 s).
+- New tests: 29 queue/worker integration cases, 9 settings/policy cases, one legacy
+  populated lease migration regression. Existing repository job-update test now
+  checks run-after instead of bypassing queue execution state; still tests
+  cross-user denial and own mutation. No numerical tests changed.
+- Real spawned children and CLI execute code that parent-only coverage does not
+  fully trace; recorded coverage is not inflated. No thresholds/config relaxed.
+- `uv run --frozen alembic upgrade head --sql` and `downgrade head:base --sql`
+  passed; SQL under /tmp only. Tests perform real online upgrade/downgrade and
+  `alembic check` parity. Existing upstream Starlette HTTPX warning retained.
+- PostgreSQL test container stopped/auto-removed. Core, lockfile and dependency
+  manifests unchanged by T2.4. No raw dataset/secret added.
+
+### Next task and limits
+T2.5: local/S3-compatible content-addressed Parquet storage adapter. T2.6 auth
+must provide trusted actors; T2.9 adds statistical handlers, full result validation
+and analysis routes. Worker delivery is at least once: handlers must be
+idempotent and avoid unfenced external commits. Queue recovery is a trusted global
+background adapter, not HTTP/user CRUD. Parent-death protection is Linux-specific;
+handlers cannot create unmanaged descendants; OS/container must reap orphans.
+No new remote publication. Preserve GitHub identity/no-AI-coauthor preference.
+
+## Previous handoff — Phase 2 / T2.3 (2026-12-04)
 
 Owner requested T2.3; dependency T2.2 is DONE. Re-read continuity, TASKS,
 PROJECT_SPEC, architecture/database docs and relevant ADRs. Started from a clean

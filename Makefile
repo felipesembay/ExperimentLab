@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck imports test test-api test-db db-upgrade api test-mc-fast test-mc cov schemas check
+.PHONY: install lint format typecheck imports test test-api test-db db-upgrade api worker test-mc-fast test-mc cov schemas check
 
 install:
 	uv sync
@@ -31,6 +31,9 @@ db-upgrade:
 
 api:
 	uv run uvicorn experimentlab_api.main:create_app --factory --no-access-log
+
+worker:
+	uv run python -m experimentlab_api.worker
 
 test-mc-fast:
 	uv run pytest -m "mc and fast"

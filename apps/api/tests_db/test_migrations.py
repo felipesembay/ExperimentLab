@@ -83,7 +83,7 @@ def test_upgrade_downgrade_reupgrade_and_metadata_parity() -> None:
         )
         command.upgrade(config, "head")
         assert compare_metadata(MigrationContext.configure(db), s.metadata) == []
-        assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one() == "0002"
+        assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one() == "0003"
 
 
 @pytest.mark.parametrize("runtime", [False, True])
@@ -273,3 +273,31 @@ def test_bootstrap_rejects_preexisting_privileged_role(db: Connection) -> None:
     db.exec_driver_sql("ALTER ROLE experimentlab_app CREATEDB")
     with pytest.raises(DBAPIError, match="restricted NOLOGIN"), db.begin_nested():
         db.exec_driver_sql((ROOT / "apps/api/sql/bootstrap_roles.sql").read_text())
+
+
+def test_lease_migration_requeues_legacy_running_jobs_and_clears_stale_results() -> None:
+    with temporary_database() as engine, engine.begin() as db:
+        config = migration_config(db)
+        command.upgrade(config, "0002")
+        values = sample_graph(db)
+        run_id = insert_id(
+            db,
+            s.analysis_runs,
+            **values,
+            status="running",
+            result={"synthetic": True},
+            confirmatory=True,
+        )
+        db.execute(s.jobs.update().where(s.jobs.c.id == values["job_id"]).values(status="running"))
+        command.upgrade(config, "head")
+        job = db.execute(sa.select(s.jobs).where(s.jobs.c.id == values["job_id"])).mappings().one()
+        assert job["status"] == "queued"
+        assert job["lease_token"] is None
+        run = (
+            db.execute(sa.select(s.analysis_runs).where(s.analysis_runs.c.id == run_id))
+            .mappings()
+            .one()
+        )
+        assert run["status"] == "queued"
+        assert run["result"] is None
+        assert run["confirmatory"] is False

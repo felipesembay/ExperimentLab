@@ -183,6 +183,8 @@ jobs = sa.Table(
         "run_after", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
     ),
     sa.Column("heartbeat_at", sa.DateTime(timezone=True)),
+    sa.Column("lease_token", sa.Uuid),
+    sa.Column("lease_expires_at", sa.DateTime(timezone=True)),
     sa.Column("timeout_seconds", sa.Integer, nullable=False, server_default="300"),
     sa.Column("started_at", sa.DateTime(timezone=True)),
     sa.Column("finished_at", sa.DateTime(timezone=True)),
@@ -192,12 +194,20 @@ jobs = sa.Table(
     sa.CheckConstraint("attempts >= 0 AND max_attempts > 0", name="attempts"),
     sa.CheckConstraint("timeout_seconds > 0", name="timeout_positive"),
     sa.CheckConstraint("jsonb_typeof(payload) = 'object'", name="payload_object"),
+    sa.CheckConstraint(
+        "(status = 'running' AND lease_token IS NOT NULL AND lease_expires_at IS NOT NULL) "
+        "OR (status <> 'running' AND lease_token IS NULL AND lease_expires_at IS NULL)",
+        name="lease_state",
+    ),
 )
 sa.Index(
     "ix_jobs_claim",
     jobs.c.run_after,
     jobs.c.created_at,
     postgresql_where=sa.text("status = 'queued'"),
+)
+sa.Index(
+    "ix_jobs_recovery", jobs.c.lease_expires_at, postgresql_where=sa.text("status = 'running'")
 )
 
 analysis_runs = sa.Table(

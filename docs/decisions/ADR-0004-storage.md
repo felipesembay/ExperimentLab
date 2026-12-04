@@ -15,3 +15,9 @@ Postgres stores metadata, results (JSONB) and audit. Datasets stored as content-
 
 ## Consequences
 + Cheap, fast, reproducible via checksum. − Must implement minimal lineage (dataset_version.provenance JSON: parent version, transform, code SHA).
+
+## Implementation (T2.5, 2026-12-04)
+
+Backend-neutral Parquet references, atomic local publication, conditional S3 writes
+and verified read snapshots are implemented in the API storage adapters. The S3
+SDK is optional; no cloud resource is provisioned. [Contract, configuration and tests](../architecture/storage.md).

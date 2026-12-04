@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Status: accepted architecture; T2.1–T2.3 API, schema and actor-scoped repositories implemented · 2026-12-04 · Decisions: [ADRs](../decisions/)
+Status: accepted architecture; T2.1–T2.5 API, schema, repositories, queue/worker and storage implemented · 2026-12-04 · Decisions: [ADRs](../decisions/)
 
 ## 1. Guiding structure
 
@@ -12,6 +12,10 @@ Clean Architecture with four rings:
 4. **Frontend** (`apps/web`): Next.js; talks only to the public API.
 
 Import rules (enforced with `import-linter` in CI): engine imports nothing from api; api routers do not import engine directly (only via services).
+
+Queue/worker implementation (T2.4), transaction/lease semantics and operation:
+[jobs.md](jobs.md). Statistical handlers and analysis endpoints remain T2.9.
+Local/S3 storage contract (T2.5), configuration and verification: [storage.md](storage.md).
 
 ## 2. System architecture
 

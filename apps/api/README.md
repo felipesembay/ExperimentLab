@@ -1,10 +1,14 @@
 # ExperimentLab API
 
 T2.1 provides the HTTP application shell. T2.2 adds PostgreSQL metadata, Alembic
-migrations, locked-plan protection and audit permissions. Repositories,
-authentication, uploads and analysis endpoints follow in the remaining Phase 2 tasks.
+migrations, locked-plan protection and audit permissions. Authentication, uploads
+and analysis endpoints follow in the remaining Phase 2 tasks.
 T2.3 supplies [actor-scoped repositories](../../docs/architecture/repositories.md)
 for all twelve metadata resources; authentication wiring remains T2.6.
+T2.4 adds the [durable queue and worker](../../docs/architecture/jobs.md).
+Run `make worker` with runtime database credentials after applying migrations.
+T2.5 supplies [local/S3 Parquet storage](../../docs/architecture/storage.md); local
+is the default, and the S3 SDK is an optional API extra. Upload endpoints remain T2.7.
 
 From the repository root:
 

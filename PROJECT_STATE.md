@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-04 · Current phase: **2 — API, schema and actor-scoped repositories complete (T2.1–T2.3)**
+Last update: 2026-12-04 · Current phase: **2 — API, persistence, queue/worker and object storage complete (T2.1–T2.5)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema and actor-scoped repositories implemented; authentication, worker and frontend pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage implemented; authentication, uploads, statistical handlers and frontend pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -29,7 +29,9 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - T2.1 DONE: API skeleton with health/version, OpenAPI, settings, structured logs and problem responses.
 - T2.2 DONE: PostgreSQL schema, Alembic migrations, locked-plan update trigger and append-only audit role/trigger.
 - T2.3 DONE: synchronous SQLAlchemy repositories with mandatory actor, SQL ownership predicates, atomic parent checks and generic cross-user 404 errors.
-- T2.4 TODO (next): job queue/worker, timeouts, retries, restart and concurrency tests.
+- T2.4 DONE: durable JobQueue/worker with fenced leases, owner concurrency, heartbeat/deadline, bounded retry/recovery and real process tests.
+- T2.5 DONE: local/S3-compatible content-addressed Parquet storage, atomic/conditional writes, verified reads and optional SDK.
+- T2.6 TODO (next): authentication/sessions, CSRF, rate limiting and read-only demo workspace.
 
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
@@ -58,8 +60,8 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. T2.4: implement queue and worker lifecycle per ADR-0005 (timeouts, retries, restart/concurrency tests).
-2. T2.5 storage and T2.6 authentication follow in dependency order; authentication must supply trusted Actor contexts.
+1. T2.6: implement backend-owned authentication/sessions, CSRF, rate limiting and demo policy per ADR-0008.
+2. T2.7 upload/conversion/mapping follows T2.5/T2.6; T2.9 adds validated statistical handlers and endpoints.
 3. Continue in dependency order; deployment T2.20 still requires explicit owner authorization.
 
 ## Previous verification (T2.1, 2026-12-04)
@@ -86,7 +88,7 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 
 Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
 
-## Latest verification (T2.3, 2026-12-04)
+## Previous verification (T2.3, 2026-12-04)
 - `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
   ruff lint/format clean (116 files), strict mypy clean (52 source files), 3 import
   contracts kept; 256 tests passed (18 MC deselected, core coverage rounded 99 %);
@@ -99,3 +101,34 @@ Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
 - No schema/migration, core, lockfile or dependency changes. Test PostgreSQL
   container stopped/removed. T2.3 is local; no commit, push or deployment this turn.
 - Repository rules and integration boundaries: docs/architecture/repositories.md.
+
+## Previous verification (T2.4, 2026-12-04)
+- `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
+  lint/format clean (123 files), strict mypy clean (55 source files), 3 import
+  contracts kept; 295 tests passed (18 MC deselected; core coverage rounded 99 %);
+  API/DB suite 137 passed, coverage 84.89 % (gate remains 80 %); fast MC 9 passed
+  (19.89 s). Real child processes/CLI are tested, not all traced by parent coverage.
+- 29 queue/worker tests, 9 settings/policy tests and one additional populated
+  migration test; all prior migration/repository tests retained and passing.
+- Alembic upgrade/downgrade/re-upgrade metadata parity and offline SQL rendering
+  passed. Head is 0003. Runtime requires migration before worker startup.
+- PostgreSQL temporary container stopped/removed. No new dependencies, lockfile,
+  statistical engine or numerical tolerance changes. No commit, push or deployment.
+- Only `system.ping` is registered by the CLI; statistical handlers remain T2.9.
+  Operation, guarantees and at-least-once limitations: docs/architecture/jobs.md.
+
+## Latest verification (T2.5, 2026-12-04)
+- `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
+  lint/format clean (131 files), strict mypy clean (61 source files), 3 import
+  contracts kept; 329 tests passed (18 MC deselected, core coverage rounded 99 %);
+  API/DB 171 passed, coverage 87.59 % (gate 80 % unchanged); fast MC 9 passed (21.34 s).
+- `uv run --frozen pytest apps/api/tests/test_storage.py -q`: 34 passed, including
+  official SDK Stubber contracts without cloud/network calls. Local publication,
+  corrupted/missing/oversized/truncated objects, safe paths and SDK absence tested.
+- Optional boto3 1.44.18/botocore 1.44.18 extra added to API; dev includes it.
+  SDK requires python-dateutil < 3: lock now resolves 2.9.0.post0 instead of 4.0.0.
+  Other pre-existing locked package versions and core source unchanged. Full gate
+  above passed with this environment; see docs/architecture/storage.md.
+- PostgreSQL regression test container stopped/removed. No schema migration,
+  bucket, real data upload, commit, push or deployment this turn. Chosen S3 vendor
+  interoperability and bucket privacy remain deployment checks.

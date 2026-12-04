@@ -28,8 +28,9 @@ Fields made explicit beyond the abbreviated ER diagram:
 - `analysis_runs.mapping_id`, unique optional `job_id`, created/started/finished
   timestamps; dataset format fixed to Parquet; creation timestamps on metadata.
 - Job owner, max attempts, heartbeat and timeout fields from ADR-0005, plus a
-  partial queue index ordered by run-after/creation for queued jobs. No worker or
-  retry logic is implemented yet (T2.4).
+  partial queue index ordered by run-after/creation for queued jobs. T2.4 adds
+  token/expiration fencing, a running-lease index and a state/lease consistency
+  constraint in migration 0003. Worker/retry semantics: [jobs.md](jobs.md).
 - Draft plans may lack a content hash; locking requires one. Any update to a row
   already locked, including unlocking or changing its hash, is rejected by a
   trigger. Versions after the first require a nonblank change reason.

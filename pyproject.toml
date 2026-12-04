@@ -17,6 +17,7 @@ experimentlab-api = { workspace = true }
 
 [dependency-groups]
 dev = [
+    "experimentlab-api[s3]",  # SDK/Stubber tests; production local backend needs no S3 SDK
     "httpx>=0.28,<1",
     "pytest>=8.3",
     "pytest-cov>=6.0",
@@ -66,6 +67,10 @@ plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 module = ["statsmodels.*", "pyarrow.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

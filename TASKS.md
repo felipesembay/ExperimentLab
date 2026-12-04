@@ -119,8 +119,8 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 | T2.1 | API skeleton: FastAPI app, settings, structlog, problem+json errors, health/version | P0 | 6 | M1 | `uvicorn` runs; OpenAPI served | API smoke | DONE |
 | T2.2 | DB schema + Alembic migrations (ER in architecture §5), immutability trigger, audit role | P0 | 10 | T2.1 | upgrade/downgrade clean | migration tests | DONE |
 | T2.3 | Repositories (SQLAlchemy 2, synchronous) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests | DONE |
-| T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2 | jobs survive restart | concurrency tests | TODO |
-| T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit | TODO |
+| T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2, T2.3 | jobs survive restart | concurrency tests | DONE |
+| T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit | DONE |
 | T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests | TODO |
 | T2.7 | Upload + validation + Parquet conversion + mapping endpoints | P0 | 10 | T2.5, T2.6 | limits enforced; formula injection safe | fuzz/edge cases | TODO |
 | T2.8 | Power endpoints | P1 | 4 | T2.1 | matches engine | API tests | TODO |
@@ -162,7 +162,26 @@ IDs map to the same RFC 9457 404. Field allowlists prevent ownership/relation
 reassignment; no repository commits. Evidence: 59 new isolation tests under the
 runtime role; full gate 256 passed + 9 fast MC; final API/DB gate 98 passed,
 97.06 % coverage. See HANDOFF.md and docs/architecture/repositories.md.
-Next task: T2.4 queue/worker. Authentication wiring remains T2.6.
+Authentication wiring remains T2.6.
+
+T2.4 completion (2026-12-04): JobQueue protocol, PostgreSQL adapter, standalone
+worker, migration 0003 leases/fencing, per-owner limits, heartbeat/deadline,
+exponential retry/recovery and atomic run/job completion. Claimed jobs survive
+abrupt process exit; stale tokens cannot overwrite later attempts. Real timeout,
+SIGTERM and Linux parent-death cleanup verified. Gate: 295 tests passed, API/DB
+137 passed (84.89 % coverage, threshold unchanged at 80 %), fast MC 9 passed.
+New coverage: 29 queue/worker integration tests, 9 policy/settings tests and one
+populated lease-migration regression. See HANDOFF.md and docs/architecture/jobs.md.
+Statistical handlers/endpoints remain T2.9.
+
+T2.5 completion (2026-12-04): content-addressed Parquet protocol, local atomic
+no-overwrite publication, S3 conditional writes and verified read snapshots.
+Synthetic classification is explicit in keys/metadata; bounded streaming and
+corruption/error cleanup verified. SDK is an optional API extra. Evidence:
+34 new unit/SDK contract tests; full gate 329 passed, API/DB 171 passed (87.59 %),
+fast MC 9 passed. No cloud resources used; provider interoperability is a deployment
+check. Dependency resolution change documented in HANDOFF.md/storage.md.
+Next task: T2.6 authentication, sessions, CSRF, rate limiting and demo workspace.
 
 ---
 
