@@ -1,0 +1,46 @@
+<svg width="640" height="280" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 640 280">
+<rect width="640" height="280" x="0" y="0" fill="none"></rect>
+<path d="M81.1 252.5L624 252.5" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr8-cls-21"></path>
+<path d="M81.1 207.5L624 207.5" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr8-cls-21"></path>
+<path d="M81.1 163.5L624 163.5" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr8-cls-21"></path>
+<path d="M81.1 119.5L624 119.5" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr8-cls-21"></path>
+<path d="M81.1 74.5L624 74.5" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr8-cls-21"></path>
+<path d="M81.1 30.5L624 30.5" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr8-cls-21"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="-6" transform="matrix(0,-1,1,0,28,141)" fill="#a7abb1">Conversion rate (%)</text>
+<path d="M81.5 252L81.5 30" fill="none" pointer-events="visible" stroke="#a7abb1" stroke-linecap="round" class="zr8-cls-21"></path>
+<path d="M81.1 252.5L624 252.5" fill="none" pointer-events="visible" stroke="#a7abb1" stroke-linecap="round" class="zr8-cls-21"></path>
+<path d="M81.1 252.5L76.1 252.5" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr8-cls-21"></path>
+<path d="M81.1 207.5L76.1 207.5" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr8-cls-21"></path>
+<path d="M81.1 163.5L76.1 163.5" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr8-cls-21"></path>
+<path d="M81.1 119.5L76.1 119.5" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr8-cls-21"></path>
+<path d="M81.1 74.5L76.1 74.5" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr8-cls-21"></path>
+<path d="M81.1 30.5L76.1 30.5" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr8-cls-21"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" transform="translate(73.1 252)" fill="#a7abb1">0.0%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" transform="translate(73.1 207.6)" fill="#a7abb1">3.0%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" transform="translate(73.1 163.2)" fill="#a7abb1">6.0%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" transform="translate(73.1 118.8)" fill="#a7abb1">9.0%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" transform="translate(73.1 74.4)" fill="#a7abb1">12.0%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" transform="translate(73.1 30)" fill="#a7abb1">15.0%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" y="6" transform="translate(216.825 260)" fill="#fafafa">Control</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" y="6" transform="translate(488.275 260)" fill="#fafafa">Treatment</text>
+<path d="M191.8 74.4L241.8 74.4A3 3 0 0 1 244.8 77.4L244.8 252L188.8 252L188.8 77.4A3 3 0 0 1 191.8 74.4Z" fill="#56b4e9" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr8-cls-22"></path>
+<path d="M463.3 56.6L513.3 56.6A3 3 0 0 1 516.3 59.6L516.3 252L460.3 252L460.3 59.6A3 3 0 0 1 463.3 56.6Z" fill="#56b4e9" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr8-cls-22"></path>
+<path d="M216.8 83.7L216.8 64.8" fill="#000" stroke="#fafafa" stroke-width="1.5" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr8-cls-21"></path>
+<path d="M184.3 83.7L249.4 83.7" fill="#000" stroke="#fafafa" stroke-width="1.5" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr8-cls-21"></path>
+<path d="M184.3 64.8L249.4 64.8" fill="#000" stroke="#fafafa" stroke-width="1.5" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr8-cls-21"></path>
+<path d="M488.3 66.4L488.3 46.6" fill="#000" stroke="#fafafa" stroke-width="1.5" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr8-cls-21"></path>
+<path d="M455.7 66.4L520.8 66.4" fill="#000" stroke="#fafafa" stroke-width="1.5" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr8-cls-21"></path>
+<path d="M455.7 46.6L520.8 46.6" fill="#000" stroke="#fafafa" stroke-width="1.5" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr8-cls-21"></path>
+<style ><![CDATA[
+.zr8-cls-21:hover {
+pointer-events:none;
+}
+.zr8-cls-22:hover {
+cursor:pointer;
+fill:rgba(94,198,255,1);
+}
+
+]]>
+
+</style>
+</svg>

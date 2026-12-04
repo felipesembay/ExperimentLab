@@ -56,3 +56,15 @@ Implementation notes:
 - Mann–Whitney's Hodges–Lehmann CI is skipped above 25M pairwise differences (memory guard); the test itself is unaffected.
 - The bootstrap emits a warning for |skewness| > 1 with < 1,000 units per arm, based on the recorded validation failure.
 - Practical-significance category `significant_practical_uncertain` was added (see classification above).
+
+
+## HTTP/worker orchestration (T2.9)
+
+[Analysis runs](../architecture/analysis-runs.md) execute explicit engine methods
+after quality, retaining AnalysisResult and recorded inputs/build/seed. Declared
+primary/secondary/guardrail families use existing correction methods; raw and
+adjusted p-values are kept separate in data and deterministic interpretation.
+Pointwise intervals do not imply simultaneous practical claims. Unsupported/
+non-estimable metrics are reported as unavailable rather than invented results.
+No numerical method or acceptance tolerance changed. Full decision policy remains
+T2.10, with T2.9 already blocking invalid/non-confirmatory ship references.

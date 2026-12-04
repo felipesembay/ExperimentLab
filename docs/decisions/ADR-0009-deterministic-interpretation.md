@@ -10,3 +10,12 @@ Phase 1–2 interpretations come from **deterministic templates** in `experiment
 
 ## Consequences
 + Correct, auditable text from day one; i18n-friendly (templates per locale). − Less fluent prose until Phase 7.
+
+
+## T2.9 reporting extension (2026-12-04)
+
+The engine interpreter accepts a validated optional comparison-family context.
+Raw and adjusted p-values are narrated separately; rejection uses the declared
+family procedure, and pointwise intervals do not produce simultaneous practical
+claims. Both locale templates remain deterministic. This extends reporting only;
+frequentist/multiplicity formulas and validation tolerances are unchanged.

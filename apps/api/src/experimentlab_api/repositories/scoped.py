@@ -30,10 +30,13 @@ class Actor:
     """Trusted authentication context; None explicitly means public read-only."""
 
     user_id: UUID | None
+    read_only: bool = False
 
     def __post_init__(self) -> None:
         if self.user_id is not None and not isinstance(self.user_id, UUID):
             raise TypeError("Actor user_id must be a UUID or None")
+        if not isinstance(self.read_only, bool):
+            raise TypeError("Actor read_only must be a bool")
 
 
 # Only existing entities in this closed registry may be addressed by audit rows.
@@ -53,6 +56,9 @@ _AUDITED = {
 
 
 def _scope(table: sa.Table, actor: Actor, *, write: bool = False) -> ColumnElement[bool]:
+    if write and actor.read_only:
+        return sa.false()
+
     def owned(column: sa.Column[Any]) -> ColumnElement[bool]:
         return column.in_(
             sa.select(s.users.c.id).where(
@@ -150,6 +156,20 @@ class _Repository:
             raise ResourceNotFoundError()
         return dict(row)
 
+    def get_for_update(self, resource_id: UUID | int) -> Record:
+        row = (
+            self._db.execute(
+                sa.select(*self._columns())
+                .where(self.table.c.id == resource_id, _scope(self.table, self._actor, write=True))
+                .with_for_update()
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if row is None:
+            raise ResourceNotFoundError()
+        return dict(row)
+
     def list_page(
         self, *, limit: int = 50, offset: int = 0, filters: Mapping[str, UUID | str] | None = None
     ) -> list[Record]:
@@ -197,7 +217,7 @@ class _Repository:
         return checks
 
     def create(self, values: Mapping[str, Any]) -> Record:
-        if self._actor.user_id is None:
+        if self._actor.user_id is None or self._actor.read_only:
             raise ResourceNotFoundError()
         if not self.create_fields or set(values) - self.create_fields:
             raise ValueError("Unsupported create fields")
@@ -250,6 +270,15 @@ class _Repository:
 
 
 class UsersRepository(_Repository):
+    def lock_self(self) -> None:
+        row = self._db.execute(
+            sa.select(s.users.c.id)
+            .where(_scope(s.users, self._actor, write=True))
+            .with_for_update()
+        ).first()
+        if row is None:
+            raise ResourceNotFoundError()
+
     table = s.users
     update_fields = frozenset({"locale"})
     deletable = True
@@ -286,6 +315,29 @@ class ExperimentsRepository(_Repository):
 
 
 class PlanVersionsRepository(_Repository):
+    def by_number(self, experiment_id: UUID, number: int) -> Record:
+        rows = self.versions(experiment_id, number=number, limit=1)
+        if not rows:
+            raise ResourceNotFoundError()
+        return rows[0]
+
+    def versions(
+        self, experiment_id: UUID, *, number: int | None = None, limit: int = 50, offset: int = 0
+    ) -> list[Record]:
+        if not 1 <= limit <= 100 or offset < 0:
+            raise ValueError("Invalid pagination")
+        query = sa.select(*self._columns()).where(
+            s.plan_versions.c.experiment_id == experiment_id, _scope(self.table, self._actor)
+        )
+        if number is not None:
+            query = query.where(s.plan_versions.c.version == number)
+        return [
+            dict(row)
+            for row in self._db.execute(
+                query.order_by(s.plan_versions.c.version.desc()).limit(limit).offset(offset)
+            ).mappings()
+        ]
+
     table = s.plan_versions
     create_fields = frozenset({"experiment_id", "version", "plan", "change_reason"})
     update_fields = frozenset({"plan", "content_hash", "locked_at", "change_reason"})
@@ -293,6 +345,13 @@ class PlanVersionsRepository(_Repository):
 
 
 class JobsRepository(_Repository):
+    def count_pending(self) -> int:
+        return self._db.execute(
+            sa.select(sa.func.count())
+            .select_from(s.jobs)
+            .where(_scope(s.jobs, self._actor), s.jobs.c.status.in_(("queued", "running")))
+        ).scalar_one()
+
     table = s.jobs
     create_fields = frozenset({"kind", "payload", "max_attempts", "run_after", "timeout_seconds"})
     # Execution/lease transitions belong to JobQueue, not application CRUD.
@@ -302,6 +361,48 @@ class JobsRepository(_Repository):
 
 
 class RunsRepository(_Repository):
+    def history(
+        self,
+        *,
+        experiment_id: UUID | None = None,
+        status: str | None = None,
+        run_type: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> list[Record]:
+        if not 1 <= limit <= 100 or offset < 0:
+            raise ValueError("Invalid pagination")
+        query = sa.select(*self._columns()).where(_scope(self.table, self._actor))
+        for key, value in {
+            "experiment_id": experiment_id,
+            "status": status,
+            "run_type": run_type,
+        }.items():
+            if value is not None:
+                query = query.where(self.table.c[key] == value)
+        query = query.order_by(self.table.c.created_at.desc(), self.table.c.id.desc())
+        return [dict(row) for row in self._db.execute(query.limit(limit).offset(offset)).mappings()]
+
+    def has_reference(
+        self, *, plan_id: UUID | None = None, experiment_id: UUID | None = None
+    ) -> bool:
+        if (plan_id is None) == (experiment_id is None):
+            raise ValueError("Choose exactly one parent")
+        condition = (
+            s.analysis_runs.c.plan_version_id == plan_id
+            if plan_id is not None
+            else s.analysis_runs.c.experiment_id == experiment_id
+        )
+        return bool(
+            self._db.execute(
+                sa.select(
+                    sa.select(s.analysis_runs.c.id)
+                    .where(_scope(self.table, self._actor), condition)
+                    .exists()
+                )
+            ).scalar_one()
+        )
+
     table = s.analysis_runs
     create_fields = frozenset(
         {
@@ -340,12 +441,46 @@ class ArtifactsRepository(_Repository):
 
 class DecisionsRepository(_Repository):
     table = s.decisions
-    create_fields = frozenset({"experiment_id", "run_id", "decision", "rationale"})
+    create_fields = frozenset(
+        {"experiment_id", "run_id", "decision", "rationale", "policy_version", "evidence"}
+    )
     actor_field = "decided_by"
     owned_parents = (s.experiments, s.analysis_runs)
 
 
 class AuditRepository(_Repository):
+    def for_experiment(self, experiment_id: UUID, limit: int, offset: int) -> list[Record]:
+        if not 1 <= limit <= 100 or offset < 0:
+            raise ValueError("Invalid pagination")
+        related = []
+        for entity, parent in (
+            ("plan_version", s.plan_versions),
+            ("run", s.analysis_runs),
+            ("decision", s.decisions),
+        ):
+            related.append(
+                sa.and_(
+                    s.audit_log.c.entity == entity,
+                    s.audit_log.c.entity_id.in_(
+                        sa.select(parent.c.id).where(
+                            parent.c.experiment_id == experiment_id, _scope(parent, self._actor)
+                        )
+                    ),
+                )
+            )
+        condition = sa.or_(
+            sa.and_(s.audit_log.c.entity == "experiment", s.audit_log.c.entity_id == experiment_id),
+            *related,
+        )
+        query = (
+            sa.select(*self._columns())
+            .where(_scope(self.table, self._actor), condition)
+            .order_by(s.audit_log.c.id)
+            .limit(limit)
+            .offset(offset)
+        )
+        return [dict(row) for row in self._db.execute(query).mappings()]
+
     table = s.audit_log
     create_fields = frozenset({"entity", "entity_id", "action", "before", "after"})
     actor_field = "actor_id"

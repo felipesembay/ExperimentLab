@@ -1,0 +1,173 @@
+{
+  "Metadata": {
+    "title": "ExperimentLab",
+    "description": "Open-source platform for designing, validating and analysing A/B tests."
+  },
+  "Shell": {
+    "brand": "ExperimentLab",
+    "tagline": "Experimentation & causal inference",
+    "skipToContent": "Skip to main content",
+    "toggleSidebar": "Toggle navigation",
+    "sidebarTitle": "Navigation",
+    "sidebarDescription": "Main navigation of ExperimentLab.",
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbMore": "More"
+  },
+  "Nav": {
+    "groupPlatform": "Platform",
+    "status": "System status"
+  },
+  "Theme": {
+    "label": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Locale": {
+    "label": "Change language",
+    "en": "English",
+    "pt-BR": "Português (Brasil)"
+  },
+  "Status": {
+    "title": "System status",
+    "description": "Connection between this web app and the ExperimentLab API.",
+    "livenessNote": "Liveness only: this check does not confirm database or worker readiness.",
+    "healthHeading": "API liveness",
+    "healthy": "API reachable",
+    "versionHeading": "Versions",
+    "apiVersion": "API version",
+    "engineVersion": "Statistical engine version",
+    "gitSha": "Build commit",
+    "gitShaUnknown": "Not configured",
+    "loading": "Checking…"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or is not available yet.",
+    "backHome": "Go to system status"
+  },
+  "Errors": {
+    "problem": "The API answered with an error ({status}): {detail}",
+    "requestId": "Request ID: {requestId}",
+    "network": "The API could not be reached. Check that it is running and that the web app points to it.",
+    "unavailable": "The API did not answer (HTTP {status}). It may be stopped or unreachable from the web server.",
+    "invalidResponse": "The API answered with an unexpected response format.",
+    "retry": "Retry"
+  },
+  "States": {
+    "loading": "Loading…",
+    "empty": "Nothing here yet."
+  },
+  "Badges": {
+    "quality": {
+      "valid": "Valid",
+      "warning": "Warning",
+      "invalid": "Invalid",
+      "insufficient_information": "Insufficient information"
+    },
+    "check": {
+      "pass": "Pass",
+      "fail": "Fail",
+      "skipped": "Skipped"
+    },
+    "severity": {
+      "info": "Info",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "synthetic": "Synthetic data",
+    "exploratory": "Exploratory",
+    "confirmatory": "Confirmatory"
+  },
+  "Glossary": {
+    "pValue": {
+      "term": "p-value",
+      "definition": "Assuming no true difference and that the model assumptions hold, the p-value is how often a difference at least this large would appear across repeated experiments. It does not measure how large or important the effect is, nor how likely any hypothesis is."
+    },
+    "adjustedPValue": {
+      "term": "Adjusted p-value",
+      "definition": "A p-value corrected for testing several hypotheses in the same pre-declared family (for example with Holm). Decisions for that family use the adjusted value; the raw p-value keeps its single-test meaning."
+    },
+    "confidenceInterval": {
+      "term": "Confidence interval",
+      "definition": "A range produced by a procedure that, over many repeated experiments, contains the true effect at the stated rate (for example 95%). Effects inside it are compatible with the data. Always read it together with the point estimate."
+    },
+    "alpha": {
+      "term": "Significance level (α)",
+      "definition": "Chosen before the experiment: the false-positive rate you accept when there is no true difference. Common choice: 0.05."
+    },
+    "power": {
+      "term": "Statistical power",
+      "definition": "Planned before the experiment: the probability of detecting the minimum detectable effect if it is real, given α and the sample size. ExperimentLab never computes post-hoc power from observed results."
+    },
+    "mde": {
+      "term": "Minimum detectable effect (MDE)",
+      "definition": "The smallest effect the design is sized to detect with the planned power. It is also the threshold used to judge whether an effect is large enough to matter."
+    },
+    "practicalSignificance": {
+      "term": "Practical significance",
+      "definition": "Whether the effect is large enough to matter, judged by comparing the confidence interval with the MDE. It is separate from statistical significance."
+    },
+    "srm": {
+      "term": "Sample ratio mismatch (SRM)",
+      "definition": "Group sizes differ from the planned allocation by more than random assignment plausibly produces. It usually signals an assignment or logging problem that can invalidate the comparison."
+    },
+    "guardrail": {
+      "term": "Guardrail metric",
+      "definition": "A metric that must not worsen beyond a tolerance declared before the experiment, even when the primary metric improves."
+    },
+    "synthetic": {
+      "term": "Synthetic data",
+      "definition": "Generated by a simulation, not collected from real users. Results show how methods behave, not how a product performs."
+    },
+    "exploratory": {
+      "term": "Exploratory analysis",
+      "definition": "The analysis does not match a locked pre-registered plan. Use it to generate hypotheses, not to make confirmatory decisions."
+    }
+  },
+  "Hint": {
+    "about": "About: {term}"
+  },
+  "Charts": {
+    "showData": "Show data table",
+    "noData": "No estimates to plot.",
+    "interval": {
+      "noDifference": "No difference",
+      "mde": "MDE",
+      "estimate": "Estimate",
+      "interval": "{level}% CI",
+      "lower": "Lower bound",
+      "upper": "Upper bound",
+      "unbounded": "Unbounded",
+      "notEstimable": "Not estimable",
+      "comparison": "Comparison",
+      "summary": "{count, plural, one {# estimate} other {# estimates}} with {level}% confidence intervals on an axis of {axis}. The reference line marks no difference.",
+      "pointwise": "Intervals are pointwise: each covers its own comparison, not all comparisons jointly."
+    },
+    "power": {
+      "target": "Target power",
+      "design": "Planned design",
+      "power": "Power",
+      "summary": "Prospective power curve: {count} points, {axis} from {minX} to {maxX}, power from {minY} to {maxY}.",
+      "prospective": "Prospective power for the planned design. Never computed from observed results."
+    },
+    "rate": {
+      "variant": "Variant",
+      "rate": "Rate",
+      "interval": "{level}% CI",
+      "summary": "{count, plural, one {Rate for # variant} other {Rates for # variants}} on a {axis} axis starting at zero.",
+      "descriptive": "Observed rates (successes ÷ n). No interval was supplied for these bars."
+    },
+    "quality": {
+      "title": "Data quality checks",
+      "overall": "Overall status",
+      "check": "Check",
+      "status": "Status",
+      "severity": "Severity",
+      "message": "Message",
+      "summary": "{pass} passed, {fail} failed and {skipped} skipped checks. Overall status: {status}.",
+      "blocks": "This quality status blocks confirmatory conclusions.",
+      "engineLanguage": "Check names and messages come from the statistical engine and are in English."
+    }
+  }
+}

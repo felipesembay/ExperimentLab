@@ -36,3 +36,16 @@ days = ceil( n_total / (daily_eligible_traffic × exposure_fraction) ). Report a
 - Reference tests (`tests/reference/test_power_reference.py`): proportions vs `statsmodels.power_proportions_2indep` (rtol 1e-2; statsmodels adds the opposite-tail probability), means vs `TTestIndPower` (rtol 1e-10 for Student df), closed-form hand computation for proportions.
 - Monte Carlo: achieved power at designed n — z-test 0.7985, Welch 0.7995 (target 0.80, R = 4,000) — docs/reports/validation/.
 - One-sided tests assume the declared direction; `direction` changes the proportion variance (n differs for increase vs decrease).
+
+
+## 8. HTTP implementation (T2.8, 2026-12-04)
+
+[Power API](../architecture/power-api.md) exposes the existing engine methods for
+sample size, planned fixed-n power, inverse MDE, multi-arm sizing, DEFF inflation,
+duration and curves. No numerical implementation or validation tolerance changed.
+Typed envelopes retain method, assumptions/warnings, engine version and declared
+direction. Fixed-design power can saturate at 0/1, so its HTTP contract supports the
+closed interval; the unchanged sample-sizing PowerResult reports a target in (0,1).
+Curves compose scalar engine calls and retain options/per-point warnings. The
+HTTP support bounds and fractional modeled-count convention are explicit in the
+API document. No observed outcomes/p-values or retrospective power mode is accepted.

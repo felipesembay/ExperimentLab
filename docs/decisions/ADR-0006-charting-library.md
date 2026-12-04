@@ -13,5 +13,11 @@ Need CI/forest plots, posterior densities, power curves, Qini curves, sequential
 ## Decision
 Apache ECharts (via `echarts-for-react` or thin wrapper), with a shared `charts/` component library (ConfidenceIntervalPlot, ForestPlot, PowerCurve, DensityPlot…). Rules: zero-based axes for rates where differences would be exaggerated, explicit units, CI always shown with point estimates, colour-blind-safe palette.
 
+## Implementation (T2.14, 2026-12-04)
+ECharts 6 with a thin in-house host instead of `echarts-for-react` (one fewer
+dependency), SVG renderer, pure option builders with rule tests and SSR SVG
+snapshots. Colour-blind-safe palette: Okabe–Ito. See
+[charts.md](../architecture/charts.md).
+
 ## Consequences
 + Smaller bundles, consistent theming. − Custom series for some statistical plots (budgeted in Phase 2 task T2.14).

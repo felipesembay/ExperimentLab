@@ -121,15 +121,15 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 | T2.3 | Repositories (SQLAlchemy 2, synchronous) with actor scoping | P0 | 8 | T2.2 | every query owner-scoped | cross-user 404 tests | DONE |
 | T2.4 | Job queue + worker (ADR-0005), timeouts, retries | P0 | 8 | T2.2, T2.3 | jobs survive restart | concurrency tests | DONE |
 | T2.5 | Object storage adapter (local FS / S3-compatible) | P1 | 4 | T2.1 | content-addressed Parquet | unit | DONE |
-| T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests | TODO |
-| T2.7 | Upload + validation + Parquet conversion + mapping endpoints | P0 | 10 | T2.5, T2.6 | limits enforced; formula injection safe | fuzz/edge cases | TODO |
-| T2.8 | Power endpoints | P1 | 4 | T2.1 | matches engine | API tests | TODO |
-| T2.9 | Analysis runs: quality + frequentist via jobs; confirmatory flag; provenance | P0 | 10 | T2.4, T2.7 | FR-TRK-01, FR-DQ-03 | integration | TODO |
-| T2.10 | Experiments, plan versions, lock, diff, audit, decisions (BR-01/02) | P0 | 10 | T2.3 | FR-DES-01…04 | integration | TODO |
-| T2.11 | History, compare, rerun, export JSON/CSV/MD | P1 | 8 | T2.9 | FR-TRK-02, FR-EXP-01 | reproducibility test | TODO |
-| T2.12 | Web scaffold: Next.js App Router, TS, Tailwind, shadcn/ui, next-intl, theme, layout (sidebar, breadcrumbs), OpenAPI TS types, TanStack Query | P0 | 10 | T2.1 | builds; i18n lint | Vitest | TODO |
-| T2.13 | Design system & visual identity (tokens, typography, states: loading/empty/error, educational tooltips) | P1 | 8 | T2.12 | WCAG AA contrast | axe | TODO |
-| T2.14 | Chart library (ECharts): CI plot, forest, power curve, conversion by variant, quality dashboard | P1 | 10 | T2.12 | units/legends/no truncated axes misuse | visual snapshot | TODO |
+| T2.6 | Auth (ADR-0008), sessions, CSRF, rate limiting, demo workspace | P0 | 14 | T2.3, ADR-0008 | security checklist | security tests | DONE |
+| T2.7 | Upload + validation + Parquet conversion + mapping endpoints | P0 | 10 | T2.5, T2.6 | limits enforced; formula injection safe | fuzz/edge cases | DONE |
+| T2.8 | Power endpoints | P1 | 4 | T2.1 | matches engine | API tests | DONE |
+| T2.9 | Analysis runs: quality + frequentist via jobs; confirmatory flag; provenance | P0 | 10 | T2.4, T2.7 | FR-TRK-01, FR-DQ-03 | integration | DONE |
+| T2.10 | Experiments, plan versions, lock, diff, audit, decisions (BR-01/02) | P0 | 10 | T2.3 | FR-DES-01…04 | integration | DONE |
+| T2.11 | History, compare, rerun, export JSON/CSV/MD | P1 | 8 | T2.9 | FR-TRK-02, FR-EXP-01 | reproducibility test | DONE |
+| T2.12 | Web scaffold: Next.js App Router, TS, Tailwind, shadcn/ui, next-intl, theme, layout (sidebar, breadcrumbs), OpenAPI TS types, TanStack Query | P0 | 10 | T2.1 | builds; i18n lint | Vitest | DONE |
+| T2.13 | Design system & visual identity (tokens, typography, states: loading/empty/error, educational tooltips) | P1 | 8 | T2.12 | WCAG AA contrast | axe | DONE |
+| T2.14 | Chart library (ECharts): CI plot, forest, power curve, conversion by variant, quality dashboard | P1 | 10 | T2.12 | units/legends/no truncated axes misuse | visual snapshot | DONE |
 | T2.15 | Pages: Overview, Data Catalog, Dataset Explorer, mapping UI | P1 | 10 | T2.7, T2.14 | | E2E | TODO |
 | T2.16 | Pages: Experiment Designer (pre-registration), Power Analysis | P0 | 12 | T2.8, T2.10 | | E2E | TODO |
 | T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E | TODO |
@@ -162,7 +162,7 @@ IDs map to the same RFC 9457 404. Field allowlists prevent ownership/relation
 reassignment; no repository commits. Evidence: 59 new isolation tests under the
 runtime role; full gate 256 passed + 9 fast MC; final API/DB gate 98 passed,
 97.06 % coverage. See HANDOFF.md and docs/architecture/repositories.md.
-Authentication wiring remains T2.6.
+Authentication wiring completed in T2.6 below.
 
 T2.4 completion (2026-12-04): JobQueue protocol, PostgreSQL adapter, standalone
 worker, migration 0003 leases/fencing, per-owner limits, heartbeat/deadline,
@@ -181,7 +181,86 @@ corruption/error cleanup verified. SDK is an optional API extra. Evidence:
 34 new unit/SDK contract tests; full gate 329 passed, API/DB 171 passed (87.59 %),
 fast MC 9 passed. No cloud resources used; provider interoperability is a deployment
 check. Dependency resolution change documented in HANDOFF.md/storage.md.
-Next task: T2.6 authentication, sessions, CSRF, rate limiting and demo workspace.
+Next task at T2.5 completion was T2.6; now completed below.
+
+T2.6 completion (2026-12-04): backend-owned Argon2id credentials, opaque PostgreSQL
+sessions and shared rate limits (migration 0004), login rotation, expiry/revocation,
+CSRF/Origin/CORS checks, trusted HTTP actors and read-only demo owner policy.
+35 new security/migration/runtime-configuration tests use synthetic accounts and
+real PostgreSQL runtime grants. Final gate: 364 tests; API/DB206, 89.98 % coverage;
+fast MC 9 passed with unchanged production code. Full evidence: HANDOFF.md. HTTP contracts,
+settings and security checklist: docs/architecture/authentication.md. No frontend,
+upload/analysis routes, seed data or deployment. Same-site routing required for
+cookie transport; deferred email/reset and NFR-06 lifecycle work remain explicit
+M2 boundaries. Next task at T2.6 completion was T2.7, now completed below.
+
+T2.7 completion (2026-12-04): bounded authenticated multipart CSV/Parquet uploads,
+strict input/type/encoding/structural/decoded limits, clean zstd conversion and
+SHA-256 metadata registration with atomic audit. Authorized catalog/detail and
+display-only previews, immutable role-validated mappings, per-instance upload
+capacity and typed multipart/response OpenAPI. 76 new synthetic edge/property/HTTP
+tests; full gate 440 passed, API/DB 282 (91.75 % coverage), fast MC 9 passed. No rows
+cleaned away or statistical conclusions added. Exact evidence: HANDOFF.md;
+contracts/limits/display/storage lifecycle boundaries: docs/architecture/uploads.md.
+Public mapping writes remain denied; T2.21 seeds curated mappings. T2.8 follows below.
+
+T2.8 completion (2026-12-04): five typed prospective power POSTs (proportions/means
+n/power/MDE, multi-arm, curves, duration) backed by existing engine calls, optional
+cluster sizing, per-point assumptions/warnings and explicit effect direction.
+Anonymous demo calculations retain pre-auth Origin/CSRF/rate checks; no business
+persistence or workspace write. Strict request/design bounds and typed OpenAPI.
+74 new synthetic-design HTTP cases; full gate 514 passed, API/DB 356 (92.66 %),
+fast MC 9 passed; final API envelope/text consolidation 356 passed, 92.66 %.
+No core numerical, dependency, migration or tolerance changes. Full evidence:
+HANDOFF.md; contracts/limits/approximations: docs/architecture/power-api.md. T2.9 follows below.
+
+T2.9 completion (2026-12-04): owner-scoped run enqueue/poll, explicit quality-first
+frequentist jobs/CLI registry, immutable input/build/lock/seed provenance, typed
+AnalysisResult/QualityReport and declared correction families. Live fenced atomic
+job/run/report/audit publication; Alembic 0005 confirmation and unsafe-ship safety.
+Deterministic reporting keeps raw-tail interpretation separate from adjusted family
+decisions; numerical formulas/tolerances unchanged. 45 new tests; full gate 559,
+API/DB 394 (90.58 %), fast MC 9 passed. Evidence: HANDOFF.md; contracts/configuration/
+bounds: docs/architecture/analysis-runs.md. Complete experiment/plan/decision policy
+remains T2.10 (next); no early CRUD/UI/deployment or new dependencies.
+
+T2.10 completion (2026-12-04): scoped experiment lifecycle, concurrent plan versions,
+hashed immutable locks, reasoned draft edits/diff/audit, versioned deterministic
+recommendations/decisions and Alembic0006 ship guards. Referenced plans cannot be
+retroactively locked/edited; archived experiments reject new work. Full gate588
+non-MC passed, API425 passed (90.56%), fastMC9 passed. Evidence: HANDOFF.md;
+contracts/limits: docs/architecture/experiments.md, docs/statistics/decision-rules.md.
+
+T2.11 completion (2026-12-04): scoped newest-first history/filtering, bounded
+side-by-side comparisons, exact frozen-input replay with audited source link and
+JSON/CSV/Markdown result attachments. Real-worker deterministic/bootstrap/permutation
+replay is exact after removing execution IDs/timestamps. Spreadsheet/Markdown
+text protections and 1 MiB export cap tested. Full gate: 602 non-MC, API 437
+(91.07% coverage), fast MC 9 passed. See HANDOFF.md and
+docs/architecture/run-history.md. T2.12 web scaffold is next.
+
+T2.12 completion (2026-12-04): `apps/web` Next.js 16 App Router scaffold
+(TypeScript strict, Tailwind 4, shadcn/ui Radix, next-intl EN/pt-BR with locale
+root param and proxy negotiation, next-themes light/dark/system, sidebar +
+breadcrumbs + skip link, TanStack Query, same-origin `/api/v1` rewrite, typed
+client from generated OpenAPI types with RFC 9457 error classification). Only
+route: System status (real health/version). NFR-08 i18n lint (JSX text and
+literal accessible names) verified against a probe. `pnpm check`: lint, Prettier,
+typecheck, 32 Vitest tests, production build; real `next start` + uvicorn smoke in
+headless Chrome. CI web job and OpenAPI drift checks added. See
+docs/architecture/web.md and HANDOFF.md. Next: T2.13 design system.
+
+T2.13/T2.14 completion verified (2026-12-04): design tokens, self-hosted Geist,
+localized feedback/status/glossary components, WCAG AA token checks and component
+axe tests; ECharts CI/forest, power, variant-rate and quality charts with data-table
+alternatives and ten SVG snapshots. Reviewed Claude's implementation and fixed
+HTML escaping of custom tooltip labels/units with two regression tests.
+Web lint/format/typecheck and 198 Vitest tests (11 files) passed; production
+`pnpm --dir apps/web build` passed. Browser EN/pt-BR, light/dark and mobile smoke
+passed, with no JS errors or horizontal overflow; real-page axe light/dark clean.
+Backend `make check`: 602 non-MC, API437 (91.07%), fastMC9, OpenAPI drift clean.
+See HANDOFF.md, docs/architecture/design-system.md and charts.md.
+Next: T2.15 product pages; charts are components, not a separate product route.
 
 ---
 

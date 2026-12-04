@@ -209,3 +209,52 @@ def test_estimate_without_ci_and_alpha_override() -> None:
     li = interpret(lr.model_copy(update={"confidence_interval": None})).interpretation
     assert li is not None
     assert "Estimate of the" in li.statistical
+
+
+@pytest.mark.parametrize("locale", ["en", "pt-BR"])
+def test_family_decision_keeps_raw_tail_probability_separate(locale: str) -> None:
+    from experimentlab.contracts import PracticalSignificance
+    from experimentlab.stats import adjust_p_values
+
+    raw = two_proportion_ztest(
+        BinaryArm("control", 20, 100), BinaryArm("treatment", 33, 100), practical_threshold=0.01
+    )
+    assert 0 < raw.p_value < 0.05
+    family = adjust_p_values([raw.p_value, 0.8, 0.9], "holm")
+    assert family.adjusted_p_values[0] > 0.05
+    result = interpret(raw, locale=locale, multiplicity=family, comparison_index=0)
+    assert result.p_value == raw.p_value
+    assert result.practical_significance == PracticalSignificance.NOT_ASSESSED
+    text = result.interpretation.statistical
+    assert (
+        "not statistically significant"
+        if locale == "en"
+        else "não é estatisticamente significativa"
+    ) in text
+    assert ("adjusted p-value" if locale == "en" else "p-valor ajustado") in text
+    assert ("pointwise" if locale == "en" else "pontuais") in text
+    raw_share = f"{raw.p_value * 100:.2f}%".replace(".", "," if locale == "pt-BR" else ".")
+    assert raw_share in text
+
+
+@pytest.mark.parametrize(
+    "variant", ["no_family", "missing_index", "wrong_index", "wrong_p", "wrong_alpha"]
+)
+def test_inconsistent_family_context_is_rejected(variant: str) -> None:
+    from experimentlab.stats import adjust_p_values
+
+    raw = two_proportion_ztest(BinaryArm("control", 20, 100), BinaryArm("treatment", 33, 100))
+    family = adjust_p_values([raw.p_value, 0.8], "holm")
+    arguments = {"multiplicity": family, "comparison_index": 0}
+    if variant == "no_family":
+        arguments["multiplicity"] = None
+    elif variant == "missing_index":
+        arguments["comparison_index"] = None
+    elif variant == "wrong_index":
+        arguments["comparison_index"] = 20
+    elif variant == "wrong_p":
+        arguments["comparison_index"] = 1
+    else:
+        arguments["alpha"] = 0.1
+    with pytest.raises(ValueError, match=r"[Mm]ultiplicity|comparison_index"):
+        interpret(raw, **arguments)

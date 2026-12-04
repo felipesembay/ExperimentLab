@@ -274,6 +274,10 @@ class PostgresJobQueue:
             return False
         if not self._sync_run(db, claim.id, claim.owner_id, "succeeded", result=result):
             raise ResourceNotFoundError()
+        if claim.kind == "analysis.run":
+            from experimentlab_api.runs.publication import publish
+
+            publish(db, claim, result)
         db.execute(
             s.jobs.update()
             .where(self._fence(claim))

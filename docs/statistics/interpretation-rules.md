@@ -22,3 +22,20 @@ Financial translations are labelled **projections conditional on assumptions** (
 
 ## Implementation (T1.10, 2026-12-03)
 `experimentlab.interpretation.interpret(result, locale="en"|"pt-BR", quality=…, exploratory=…)`. Templates in `interpretation/templates.py`; locale-aware decimals; estimand phrases per method. Negative tests for forbidden phrasings across all MVP methods and both locales: `tests/unit/test_interpretation.py`.
+
+
+## Multiplicity-aware reporting (T2.9)
+
+When a declared comparison family is supplied, the raw p-value keeps its
+single-test tail-probability explanation. The adjusted p-value is displayed
+separately as the threshold used by the declared multiplicity procedure; it must
+not be substituted into the raw-tail explanation. Significance uses the adjusted
+value at the family's alpha. Pointwise confidence intervals are explicitly
+identified and do not establish a simultaneous practical-significance claim.
+
+`interpret(..., multiplicity=MultipleComparisonResult, comparison_index=i)` validates
+raw p/alpha/index correspondence and leaves AnalysisResult.p_value unchanged.
+For multi-test families, practical significance is not assessed from pointwise
+intervals. EN/pt-BR regression cases cover raw significance disappearing after
+Holm correction, correct raw-tail percentages and inconsistent context rejection.
+No numerical test, correction formula or validation tolerance changed.

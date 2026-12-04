@@ -55,6 +55,31 @@ users = sa.Table(
     sa.CheckConstraint("locale IN ('en', 'pt-BR')", name="locale"),
 )
 
+auth_sessions = sa.Table(
+    "auth_sessions",
+    metadata,
+    sa.Column("token_hash", sa.String(64), primary_key=True),
+    sa.Column("user_id", sa.Uuid, sa.ForeignKey("users.id", ondelete="CASCADE"), index=True),
+    created_at(),
+    sa.Column(
+        "last_seen_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
+    ),
+    sa.Column("expires_at", sa.DateTime(timezone=True), nullable=False, index=True),
+    sa.Column("idle_expires_at", sa.DateTime(timezone=True), nullable=False),
+    sha_check("token_hash"),
+    sa.CheckConstraint("expires_at > created_at AND idle_expires_at <= expires_at", name="expiry"),
+)
+
+auth_rate_limits = sa.Table(
+    "auth_rate_limits",
+    metadata,
+    sa.Column("key", sa.String(64), primary_key=True),
+    sa.Column("window_start", sa.DateTime(timezone=True), nullable=False, index=True),
+    sa.Column("hits", sa.Integer, nullable=False),
+    sha_check("key"),
+    sa.CheckConstraint("hits > 0", name="hits_positive"),
+)
+
 datasets = sa.Table(
     "datasets",
     metadata,
@@ -269,6 +294,13 @@ analysis_runs = sa.Table(
     sa.CheckConstraint("jsonb_typeof(params) = 'object'", name="params_object"),
     sa.CheckConstraint("jsonb_typeof(result) = 'object'", name="result_object"),
     sa.CheckConstraint("jsonb_typeof(warnings) = 'array'", name="warnings_array"),
+    sa.CheckConstraint(
+        "NOT confirmatory OR coalesce((status = 'succeeded' AND run_type = 'frequentist' "
+        "AND result IS NOT NULL "
+        "AND result->>'confirmatory' = 'true' "
+        "AND result->'quality'->>'overall_status' = 'valid'), false)",
+        name="confirmatory_safe",
+    ),
 )
 
 quality_reports = sa.Table(
@@ -324,6 +356,8 @@ decisions = sa.Table(
     sa.Column("run_id", sa.Uuid, nullable=False),
     sa.Column("decision", sa.Text, nullable=False),
     sa.Column("rationale", sa.Text, nullable=False),
+    sa.Column("policy_version", sa.Text, nullable=False, server_default="legacy-unverified"),
+    object_column("evidence"),
     sa.Column("decided_by", sa.Uuid, sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False),
     created_at(),
     sa.ForeignKeyConstraint(
@@ -336,6 +370,7 @@ decisions = sa.Table(
         name="decision",
     ),
     sa.CheckConstraint("length(btrim(rationale)) > 0", name="rationale_required"),
+    sa.CheckConstraint("jsonb_typeof(evidence) = 'object'", name="evidence_object"),
 )
 
 audit_log = sa.Table(

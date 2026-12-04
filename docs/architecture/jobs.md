@@ -52,7 +52,8 @@ transactions. Methods take a connection and never commit the outer transaction.
   inactive owner's claim.
 - `complete`: fences/locks the live attempt and persists the linked run's JSON
   result (≤ 1 MiB) and succeeded job atomically. Standalone results are discarded;
-  their durable output is job state. Confirmation remains false pending T2.9.
+  their durable output is job state. T2.9 analysis jobs validate/publish confirmation, quality reports and audit inside
+  this same live fenced transaction.
 - `fail`: only fixed `FailureCode` values may be stored. Retryable errors requeue
   with exponential delays 5, 10, 20… seconds, capped at 300. Attempt exhaustion,
   invalid payload/result/reference and unknown kind are terminal. Associated run
@@ -69,9 +70,10 @@ Policy delay overrides are programmatic; the CLI uses the documented defaults.
 ## Handlers and ownership boundary
 
 The trusted registry maps fixed kinds to module-level `Claim -> dict` callables.
-Payloads never choose import paths, shell commands or Python expressions. The sole
-CLI handler is `system.ping`: empty payload, infrastructure status, no statistical
-analysis. Statistical handlers, `AnalysisResult` validation and endpoints are T2.9.
+Payloads never choose import paths, shell commands or Python expressions. The CLI handlers are `system.ping` (empty infrastructure payload) and
+`analysis.run` (T2.9 quality/frequentist orchestration). See
+[analysis-runs.md](analysis-runs.md) for requests, build provenance, result contracts
+and publication validation.
 Handlers validate input IDs through repositories using the claim's owner, not
 payload identity. They compute without committing DB/external side effects;
 publication is the supervisor's fenced transaction.

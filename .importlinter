@@ -14,6 +14,8 @@ forbidden_modules =
     boto3
     botocore
     starlette
+    argon2
+    email_validator
     experimentlab_api
 
 [importlinter:contract:contracts-leaf]

@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-04 · Current phase: **2 — API, persistence, queue/worker and object storage complete (T2.1–T2.5)**
+Last update: 2026-12-04 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold, design system and charts complete (T2.12–T2.14)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage implemented; authentication, uploads, statistical handlers and frontend pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system and chart components implemented; product pages pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -25,13 +25,23 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 | T1.20 | References R01–R22 verified (DOI/ISBN/URL), R24–R31 added — `docs/references.md` |
 
 ## In progress / pending
+- Owner resumed development on 2026-12-04 after the explicit pause; T2.6 completed locally.
 - Phase 1 complete. Owner authorized Phase 2 on 2026-12-04.
 - T2.1 DONE: API skeleton with health/version, OpenAPI, settings, structured logs and problem responses.
 - T2.2 DONE: PostgreSQL schema, Alembic migrations, locked-plan update trigger and append-only audit role/trigger.
 - T2.3 DONE: synchronous SQLAlchemy repositories with mandatory actor, SQL ownership predicates, atomic parent checks and generic cross-user 404 errors.
 - T2.4 DONE: durable JobQueue/worker with fenced leases, owner concurrency, heartbeat/deadline, bounded retry/recovery and real process tests.
 - T2.5 DONE: local/S3-compatible content-addressed Parquet storage, atomic/conditional writes, verified reads and optional SDK.
-- T2.6 TODO (next): authentication/sessions, CSRF, rate limiting and read-only demo workspace.
+- T2.6 DONE: Argon2id credentials, PostgreSQL opaque sessions and rate limits, CSRF/Origin/CORS, trusted actors and read-only demo workspace.
+- T2.7 DONE: bounded authenticated CSV/Parquet uploads, transactional registration/audit, authorized previews/catalog and immutable validated mappings.
+- T2.8 DONE: typed prospective power sizing/inverse/curve/duration endpoints; engine-backed multi-arm/cluster options with guarded demo computation.
+- T2.9 DONE: quality/frequentist jobs, owner-scoped enqueue/poll, immutable input/build provenance, validated fenced report/audit publication and confirmation safety.
+- T2.10 DONE: experiment lifecycle, hashed plan locks/version reasons/diffs/audit, deterministic evidence-based decisions and independent SQL ship guards (Alembic 0006).
+- T2.11 DONE: newest-first scoped history/filtering, side-by-side comparison, exact durable replay and JSON/CSV/Markdown result attachments.
+- T2.12 DONE: `apps/web` Next.js 16 scaffold — EN/pt-BR routing, theme, sidebar/breadcrumbs, same-origin API rewrite, OpenAPI-generated types, TanStack Query, i18n lint, Vitest, CI web job. Only route: System status (docs/architecture/web.md).
+
+- T2.13 DONE: light/dark design tokens, self-hosted Geist, localized states/badges/glossary, WCAG AA token checks and axe component verification.
+- T2.14 DONE: ECharts CI/forest, prospective power, conversion and quality components, accessible tables and ten SVG snapshots; custom tooltip text escaped.
 
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
@@ -60,9 +70,9 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. T2.6: implement backend-owned authentication/sessions, CSRF, rate limiting and demo policy per ADR-0008.
-2. T2.7 upload/conversion/mapping follows T2.5/T2.6; T2.9 adds validated statistical handlers and endpoints.
-3. Continue in dependency order; deployment T2.20 still requires explicit owner authorization.
+1. T2.15: Overview, Data Catalog, Dataset Explorer and mapping UI; T2.16 is also unblocked.
+2. Continue in dependency order; deployment T2.20 still requires explicit owner authorization.
+3. Before T2.19/T2.20: decide how the API sees client IPs behind the Next `/api/v1` rewrite (trusted-proxy forwarding or edge routing), see docs/architecture/web.md.
 
 ## Previous verification (T2.1, 2026-12-04)
 - `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`: lint/format clean, strict mypy
@@ -117,7 +127,7 @@ Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
 - Only `system.ping` is registered by the CLI; statistical handlers remain T2.9.
   Operation, guarantees and at-least-once limitations: docs/architecture/jobs.md.
 
-## Latest verification (T2.5, 2026-12-04)
+## Previous verification (T2.5, 2026-12-04)
 - `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
   lint/format clean (131 files), strict mypy clean (61 source files), 3 import
   contracts kept; 329 tests passed (18 MC deselected, core coverage rounded 99 %);
@@ -132,3 +142,128 @@ Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
 - PostgreSQL regression test container stopped/removed. No schema migration,
   bucket, real data upload, commit, push or deployment this turn. Chosen S3 vendor
   interoperability and bucket privacy remain deployment checks.
+
+
+## Previous verification (T2.6, 2026-12-04)
+- Dependencies T2.3/accepted ADR-0008 DONE; resumed on owner's request.
+- `TEST_DATABASE_URL=<disposable PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  passed with all production changes: lint/format, strict mypy, 3 import contracts,
+  362 tests, API/DB204 (89.61 % coverage), fast MC 9 (21.19 s).
+- After two final environment-driven factory/lifecycle tests, same environment
+  `make lint typecheck imports cov test-api` → clean; 364 tests passed, core 99 %;
+  API/DB206 passed, 89.98 % coverage. Auth suite35 passed, using synthetic accounts
+  and runtime grants. No changed core code/thresholds/tolerances or skipped tests.
+- Alembic0004 adds session/rate tables. API uses Argon2id, digest-only opaque
+  sessions, rotation/logout/all/expiry, CSRF/Origin/CORS, persistent rate limits,
+  trusted actors and read-only demo policy. See docs/architecture/authentication.md.
+- API adds argon2-cffi/email-validator; four new lock packages, no existing version
+  changes. Core imports of auth libraries are forbidden. Disposable PG stopped.
+- Same-site browser/API transport needed for cookies; deployment/proxy/TLS checks
+  remain T2.20. Email verification/reset/OAuth deferred; NFR-06 deletion/retention
+  and object lifecycle remain M2 work, not claimed complete by authentication.
+- No seed data, real credentials, commit, push, cloud provisioning or deployment.
+
+
+## Previous verification (T2.7, 2026-12-04)
+- Dependencies T2.5/T2.6 DONE; authenticated uploads, catalog/detail, display-only
+  previews and immutable mapping endpoints implemented. Typed OpenAPI contracts.
+- `TEST_DATABASE_URL=<disposable local PostgreSQL16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → lint/format clean (145 files), mypy strict clean (70 files), 3 import contracts
+  kept; 440 tests passed (18 MC deselected, core 99 %); API/DB 282 passed, 91.75 %
+  coverage; fast MC 9 passed (20.12 s). T2.7 adds 76 synthetic unit/property/HTTP cases.
+- Input limits: bytes/rows/columns/cells/decoded size/string size and per-instance
+  upload capacity, independent of Content-Length. Checksum zstd storage; atomic
+  metadata/audit; cross-user denied before object access. No row cleaning or
+  statistical inference. Preview escaping/truncation/JSON representations never
+  mutate stored analysis values. See docs/architecture/uploads.md/HANDOFF.md.
+- API adds python-multipart 0.0.34, tested minimum; no existing locked versions or
+  core source/tolerances changed. No new migration. Disposable PG stopped/removed.
+- Native-parser OS memory/deadlines/disk quotas remain deployment checks; shared
+  object GC/deletion/retention remain NFR-06 lifecycle work. Public mappings are
+  read-only and curated seeding remains T2.21. Profiling/analysis remain T2.9.
+- No real data, cloud calls, commit, push or deployment.
+
+
+## Previous verification (T2.8, 2026-12-04)
+- T2.1 prerequisite DONE. Prospective power POSTs implement n/power/MDE for binary
+  and continuous designs, multi-arm correction/allocation, cluster sizing, duration
+  and bounded curves. Engine results/assumptions/warnings retained in typed wrappers.
+- Visitor computations use pre-auth CSRF/Origin plus existing rates; the exact
+  POST-only allowlist grants no business writes. 16-KiB JSON/50-point and numerical
+  support limits are explicit. No observed outcomes/p-values or retrospective mode.
+- `TEST_DATABASE_URL=<disposable local PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → lint/format clean (152 files), strict mypy clean (75 files), 3 import contracts;
+  514 tests passed (18 MC deselected, core 99 %); API/DB 356 passed, 92.66 % coverage;
+  fast MC 9 passed (21.91 s). Final envelope/assumption-text consolidation:
+  same environment `make lint typecheck imports test-api` → clean, 356 passed, 92.66 %.
+- 74 new real-session HTTP cases compare exact engine contracts or floating results
+  at rtol 1e-10/atol 1e-12; boundary, security, warning and OpenAPI checks included.
+  No tests skipped, scientific tolerances/core source/dependencies/migration changed.
+- See docs/architecture/power-api.md and HANDOFF.md for support ranges, fractional
+  modeled treatment counts and operational limits. No latency benchmark claimed.
+- Disposable PG stopped/removed. No commit/push/deploy/cloud resources or real data.
+
+
+## Latest verification (T2.9, 2026-12-04)
+- Dependencies T2.4/T2.7 DONE. Quality/frequentist enqueue/poll and analysis.run CLI
+  handler execute explicit existing engine methods with snapshots, source/build/
+  lock/seed provenance, declared correction families and typed structured results.
+- Alembic 0005 validates true confirmation and rejects unsafe ship references;
+  supervisor publishes run/job/quality/audit in one fenced transaction. Critical,
+  unmatched, observational or otherwise unsupported analyses remain non-confirmatory.
+- `TEST_DATABASE_URL=<disposable PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  →lint/format clean (166 files), strict mypy clean (85 files), 3 import contracts;
+  559 tests passed (18 MC deselected, core 99 %), API/DB 394 passed, 90.58 % coverage,
+  fast MC 9 passed (20.00 s). 45 new computation/integration/reporting cases.
+- Numerical stats/power/quality methods and tolerances unchanged. Engine reporting
+  now validates optional multiplicity context: raw-tail explanation stays raw,
+  adjusted p drives family rejection, pointwise intervals imply no simultaneous
+  practical claim. EN/pt-BR regressions included. No dependencies/lock changes.
+- API/worker require shared immutable build, explicit EXPERIMENTLAB_GIT_SHA and
+  deployed EXPERIMENTLAB_LOCK_PATH. Counts/shapes/work budgets are documented;
+  no host memory/latency guarantee claimed. Existing NFR-06 lifecycle work remains.
+- See docs/architecture/analysis-runs.md/HANDOFF.md for contracts/evidence. No early
+  plan/decision endpoints; T2.10 remains next. Disposable PG stopped/removed.
+- No real data, paid/cloud resources, commit, push or deployment.
+
+## Latest verification — T2.10 (2026-12-04)
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache TEST_DATABASE_URL=<disposable PG16 admin URL> make check` passed:588 non-MC, API425 (90.56%), fastMC9;
+  ruff, strict mypy90files and import contracts clean. Two later collected
+  integration probes included in API425; final ruff/format177files passed.
+- Decision scope is two-arm additive z/Welch/Student; other practical estimands
+  remain inconclusive. Documented policy and limitations in decision-rules.md.
+- No exact token counter available. Owner authorized continued tasks if context
+  permits. T2.11 next; temporary PG retained for local continuation, no push/deploy.
+
+## Latest verification — T2.12 (2026-12-04)
+- `make web-check` (= `pnpm check` in apps/web): ESLint 0 warnings (incl. i18n rules),
+  Prettier, `next typegen` + `tsc`, Vitest 32 passed, `next build` (static /en, /pt-BR).
+- Python side (only `scripts/export_openapi.py` added): ruff/format clean (186 files),
+  strict mypy 92 files + script, 3 import contracts kept, `make openapi-check` up to
+  date, `pytest apps/api/tests` 154 passed. DB/MC suites not rerun (no API/engine change).
+- Real smoke: uvicorn API (loopback :18000) + `next start`; locale redirects,
+  rewritten health/version, localized pages/404 and API-down message checked in
+  headless Chrome (desktop/mobile, light/dark). Servers stopped afterwards.
+
+## Previous verification — T2.11 (2026-12-04)
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache TEST_DATABASE_URL=<disposable PG16 admin URL> make check` passed: 602 non-MC (core99%), API437 (91.07%), fastMC9;
+  ruff/format182files, strict mypy92files and 3 import contracts clean.
+- Targeted12 cases passed, including real proportion/bootstrap/permutation replay,
+  ownership/CSRF, export text protection and size limits. Numerical equality drops
+  only new run IDs and computed timestamps; no rounding/tolerance relaxation.
+- No exact token counter exposed; used available context for T2.11 continuation.
+  Next T2.12. No commit/push/deploy or dependency change this turn.
+- Temporary local PostgreSQL test container stopped after successful checks.
+
+## Latest verification — T2.13/T2.14 review (2026-12-04)
+- Web lint/format/types clean; Vitest 198 passed across11files. Dedicated
+  `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:18000 pnpm --dir apps/web build` passed.
+- Initial combined build hit local Turbopack socket EPERM; authorized standalone
+  build succeeded after its cache reset. No tests skipped or settings weakened.
+- Real Chrome smoke: pt-BR/EN language switch, light/dark, mobile navigation,
+  no horizontal overflow/JS errors; actual page axe A/AA clean in both themes.
+- Full `make check` with disposable PG16:602 non-MC, API437 (91.07%), fastMC9;
+  lint/types/import contracts/OpenAPI drift clean. Logs: HANDOFF.md.
+- User authorized commit/push of pending tasks. Identity verified Felipe Sembay /
+  GitHub felipesembay, no AI coauthor. Preview kept on127.0.0.1:13000, API18000;
+  existing projects on3000/8000 untouched. No deployment.

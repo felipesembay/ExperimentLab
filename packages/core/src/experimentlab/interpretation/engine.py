@@ -11,6 +11,7 @@ from experimentlab.contracts import (
     ConfidenceInterval,
     Direction,
     Interpretation,
+    MultipleComparisonResult,
     PracticalSignificance,
     QualityReport,
     QualityStatus,
@@ -111,12 +112,28 @@ def interpret(
     direction: Direction = Direction.INCREASE,
     unit: str = "",
     exploratory: bool = False,
+    multiplicity: MultipleComparisonResult | None = None,
+    comparison_index: int | None = None,
 ) -> AnalysisResult:
     """Return a copy of ``result`` with deterministic statistical and business text."""
     if locale not in SUPPORTED_LOCALES:
         raise ValueError(f"unsupported locale {locale!r}; supported: {SUPPORTED_LOCALES}")
     t = TEMPLATES[locale]
     a = _alpha(result, alpha)
+    if multiplicity is None and comparison_index is not None:
+        raise ValueError("comparison_index requires a declared multiplicity result")
+    if multiplicity is not None and (
+        comparison_index is None
+        or not 0 <= comparison_index < len(multiplicity.p_values)
+        or result.p_value != multiplicity.p_values[comparison_index]
+        or a != multiplicity.alpha
+    ):
+        raise ValueError("Multiplicity context does not match this result and alpha")
+    practical = (
+        PracticalSignificance.NOT_ASSESSED
+        if multiplicity is not None and len(multiplicity.p_values) > 1
+        else result.practical_significance
+    )
     a_txt = f"{a:g}".replace(".", _DECIMAL[locale])
     estimand = ESTIMANDS.get(result.method.id, {}).get(locale, result.estimand)
     main = _Fmt(_DECIMAL[locale], percent_points=result.method.id in _PP_METHODS, unit=unit)
@@ -160,7 +177,20 @@ def interpret(
     if result.p_value is not None:
         p_txt, p_pct = _fmt_p(result.p_value, locale)
         parts.append(t["p_value"].format(p=p_txt, p_pct=p_pct))
-        if result.p_value <= a:
+        decision_p = result.p_value
+        if multiplicity is not None:
+            assert comparison_index is not None
+            decision_p = multiplicity.adjusted_p_values[comparison_index]
+            adjusted_text, _ = _fmt_p(decision_p, locale)
+            parts.append(
+                t["family_adjustment"].format(
+                    method=multiplicity.method,
+                    p=adjusted_text,
+                    size=len(multiplicity.p_values),
+                    error_rate=multiplicity.error_rate,
+                )
+            )
+        if decision_p <= a:
             parts.append(t["significant"].format(alpha=a_txt))
         elif (
             ci is not None
@@ -178,20 +208,21 @@ def interpret(
     elif not result.method.id.startswith("bootstrap"):
         parts.append(t["p_undefined"])
 
-    ps_text = t[result.practical_significance.value]
+    ps_text = t[practical.value]
     if ps_text:
         parts.append(ps_text)
 
     if blocked:
         business = t["biz_blocked"]
     else:
-        business = t[_business_key(result.practical_significance, estimate, direction)]
+        business = t[_business_key(practical, estimate, direction)]
         if exploratory:
             business = t["exploratory"] + " " + business
     return result.model_copy(
         update={
+            "practical_significance": practical,
             "interpretation": Interpretation(
                 statistical=" ".join(parts), business=business, locale=locale
-            )
+            ),
         }
     )

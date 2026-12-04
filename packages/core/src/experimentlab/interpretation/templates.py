@@ -23,6 +23,10 @@ TEMPLATES: dict[str, dict[str, str]] = {
             "If there were no true difference, a result at least this extreme would be expected in "
             "{p_pct} of repeated experiments ({p}, under the model assumptions)."
         ),
+        "family_adjustment": (
+            "{method} adjusted p-value: {p} for {size} comparisons ({error_rate}). "
+            "Rejection uses the adjusted value; displayed intervals are pointwise."
+        ),
         "p_undefined": "The test statistic is undefined for these data (see warnings).",
         "significant": "The difference is statistically significant at α = {alpha}.",
         "not_significant": (
@@ -95,6 +99,10 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "p_value": (
             "Se não houvesse diferença real, um resultado pelo menos tão extremo seria esperado em "
             "{p_pct} dos experimentos repetidos ({p}, sob as hipóteses do modelo)."
+        ),
+        "family_adjustment": (
+            "p-valor ajustado por {method}: {p} para {size} comparações ({error_rate}). "
+            "A rejeição usa o valor ajustado; os intervalos exibidos são pontuais."
         ),
         "p_undefined": "A estatística do teste é indefinida para estes dados (ver alertas).",
         "significant": "A diferença é estatisticamente significativa a α = {alpha}.",

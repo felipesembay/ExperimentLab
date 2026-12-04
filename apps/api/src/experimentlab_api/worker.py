@@ -26,16 +26,13 @@ from sqlalchemy.exc import OperationalError
 
 from experimentlab_api.db.config import DatabaseSettings
 from experimentlab_api.jobs import Claim, FailureCode, JobQueue, PostgresJobQueue
+from experimentlab_api.jobs.errors import InvalidJobPayloadError, InvalidJobResultError
 from experimentlab_api.jobs.queue import json_bytes
 from experimentlab_api.logging import configure_logging
 from experimentlab_api.repositories import ResourceNotFoundError
 from experimentlab_api.settings import Settings
 
 type Handler = Callable[[Claim], dict[str, Any]]
-
-
-class InvalidJobPayloadError(Exception):
-    """A trusted handler rejects a payload permanently (no retry)."""
 
 
 class WorkerSettings(BaseSettings):
@@ -233,6 +230,8 @@ class Worker:
                 return True
             except ResourceNotFoundError:
                 code = FailureCode.INVALID_REFERENCE
+            except InvalidJobResultError:
+                code = FailureCode.INVALID_RESULT
         code = code if code is not None else FailureCode.INVALID_RESULT
         with self.engine.begin() as db:
             self.queue.fail(
@@ -284,7 +283,11 @@ def main() -> None:
     signal.signal(signal.SIGTERM, request_stop)
     signal.signal(signal.SIGINT, request_stop)
     try:
-        worker = Worker(engine, {"system.ping": system_ping}, settings=settings)
+        from experimentlab_api.runs.handler import analysis_run
+
+        worker = Worker(
+            engine, {"system.ping": system_ping, "analysis.run": analysis_run}, settings=settings
+        )
         structlog.get_logger().info("worker_started")
         if args.once:
             worker.run_once(stop)

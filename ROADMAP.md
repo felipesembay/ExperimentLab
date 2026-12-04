@@ -5,7 +5,7 @@ Last update: 2026-12-03 · Effort in focused engineering hours (estimates, ±30 
 Rule: a phase starts only after its predecessor's **exit criteria** are met and the owner approves.
 
 Progress (2026-12-04): M1 complete; owner authorized Phase 2. T2.1 API skeleton, T2.2 PostgreSQL schema/migrations and T2.3 actor-scoped
-repositories, T2.4 queue/worker and T2.5 object storage are DONE; T2.6 auth is next. Public deployment remains gated by
+repositories, T2.4 queue/worker, T2.5 object storage, T2.6 authentication, T2.7 upload/mapping, T2.8 power, T2.9 analysis runs, T2.10 experiment/plan/decisions, T2.11 history/replay/exports and T2.12 web scaffold, T2.13 design system and T2.14 charts are DONE; T2.15 product pages are next. Public deployment remains gated by
 explicit authorization at T2.20.
 
 ## Overview

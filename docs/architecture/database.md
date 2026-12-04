@@ -6,9 +6,14 @@ Alembic revisions contain frozen DDL and never import current metadata to create
 or drop tables. PostgreSQL 16 is required for the test environment; SQLite is not
 a substitute for JSONB, triggers, privileges or foreign-key tests.
 
+Migration0005 (T2.9) adds a confirmation-safety CHECK and a ship-decision safety
+trigger; unsafe legacy true flags are reset, without inventing statistical results.
+See [analysis-runs.md](analysis-runs.md) for fenced quality/report publication and
+remaining T2.10 decision-policy scope.
+
 ## Schema decisions
 
-The twelve tables implement users, datasets and versions, column mappings,
+The twelve original application tables implement users, datasets and versions, column mappings,
 experiments and plan versions, jobs, analysis runs, quality reports, artifacts,
 decisions and audit. UUID defaults use PostgreSQL's built-in `gen_random_uuid()`;
 timestamps are timezone-aware. Named checks validate states, JSON container types,
@@ -20,8 +25,14 @@ labels must agree.
 Composite foreign keys ensure a run's plan belongs to its experiment, its mapping
 belongs to its dataset version, and a decision refers to a run of the same
 experiment. Owner/query authorization is implemented by the [T2.3 repositories](repositories.md);
-authentication/session wiring remains T2.6. The runtime database role is shared
+session authentication is implemented by [T2.6](authentication.md). The runtime database role is shared
 and does not provide row-level tenant isolation.
+
+Migration 0004 adds two trusted authentication tables: `auth_sessions` (opaque
+cookie digests, nullable pre-auth user, absolute/idle timestamps, user-delete
+cascade) and `auth_rate_limits` (HMAC keys, atomic fixed-window counters). Runtime
+CRUD grants are explicit; neither table is exposed via generic repositories.
+Passwords remain private fields in `users`. See [authentication.md](authentication.md).
 
 Fields made explicit beyond the abbreviated ER diagram:
 
@@ -143,3 +154,7 @@ Sources: [Alembic tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.ht
 [SQLAlchemy constraints](https://docs.sqlalchemy.org/en/20/core/constraints.html),
 [PostgreSQL GRANT](https://www.postgresql.org/docs/16/sql-grant.html),
 [PostgreSQL triggers](https://www.postgresql.org/docs/16/plpgsql-trigger.html).
+
+Alembic 0006 adds versioned decision policy/evidence and strengthens the ship
+guard with primary MDE, guardrail clearance and latest locked-plan checks.
+See [experiments.md](experiments.md) for lifecycle semantics and migration defaults.

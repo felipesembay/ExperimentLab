@@ -25,7 +25,9 @@ with engine.begin() as connection:
 An actor is mandatory and frozen. `Actor(None)` explicitly requests anonymous
 public metadata access. The actor comes from trusted authentication; the
 constructor does not verify identities. There is no administrator/wildcard actor.
-Session authentication/dependency wiring remain T2.6.
+Session authentication and trusted actor dependencies are implemented in
+[T2.6](authentication.md). `Actor(..., read_only=True)` also blocks all writes
+and queue enqueue for a configured demo owner.
 
 Repositories use a caller-owned synchronous SQLAlchemy connection and never
 commit/roll back, allowing metadata, jobs and audit to share one transaction.
@@ -88,7 +90,7 @@ account credentials, personal data and dataset rows from audit snapshots.
 
 ## Boundaries and verification
 
-These are persistence primitives. Authentication/demo policy is T2.6, worker
+These are persistence primitives. Authentication/demo policy is implemented in [T2.6](authentication.md), worker
 claiming/retries T2.4, run orchestration T2.9, and canonical hashes, audit generation
 and decision rules T2.10. Services validate full JSON contracts and business
 transitions; ownership checks do not establish statistical validity or justify

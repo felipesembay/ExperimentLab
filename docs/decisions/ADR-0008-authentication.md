@@ -17,3 +17,14 @@ Option A with optional GitHub OAuth later. Demo visitors use an anonymous **read
 
 ## Consequences
 More code to own; offset by tests (cross-user access, session fixation, CSRF).
+
+## T2.6 implementation (2026-12-04)
+
+Option A implemented: Argon2id passwords, opaque hashed sessions in PostgreSQL,
+HttpOnly/Secure/SameSite=Lax cookies, session-bound HMAC CSRF plus exact Origin
+checks, PostgreSQL rate limits and read-only anonymous/configured-owner demo policy.
+See [authentication.md](../architecture/authentication.md) for contracts, security
+acceptance evidence and settings. The backend uses same-site cookie transport;
+unrelated frontend/API domains need same-site routing or a separately implemented
+bearer/refresh flow at T2.20. OAuth, email verification and reset delivery remain
+deferred; no email identity-verification claim is made. No deployment occurred.

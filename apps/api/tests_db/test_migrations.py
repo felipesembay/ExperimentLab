@@ -83,7 +83,7 @@ def test_upgrade_downgrade_reupgrade_and_metadata_parity() -> None:
         )
         command.upgrade(config, "head")
         assert compare_metadata(MigrationContext.configure(db), s.metadata) == []
-        assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one() == "0003"
+        assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one() == "0006"
 
 
 @pytest.mark.parametrize("runtime", [False, True])

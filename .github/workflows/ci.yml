@@ -51,3 +51,40 @@ jobs:
         run: uv run pytest -m "mc and fast"
       - name: API tests (with coverage)
         run: uv run pytest apps/api/tests apps/api/tests_db --cov=experimentlab_api --cov-fail-under=80
+      - name: OpenAPI document matches the API (web types source)
+        run: uv run python scripts/export_openapi.py --check
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Generated API types are current
+        run: |
+          pnpm api:types
+          git diff --exit-code -- src/lib/api/schema.d.ts
+      - name: Lint (incl. i18n hard-coded string rules)
+        run: pnpm lint
+      - name: Format
+        run: pnpm format:check
+      - name: Type check
+        run: pnpm typecheck
+      - name: Unit tests (Vitest)
+        run: pnpm test
+      - name: Build
+        run: pnpm build

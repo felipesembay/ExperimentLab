@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck imports test test-api test-db db-upgrade api worker test-mc-fast test-mc cov schemas check
+.PHONY: install lint format typecheck imports test test-api test-db db-upgrade api worker test-mc-fast test-mc cov schemas openapi-check check web-install web-api-types web-dev web-check
 
 install:
 	uv sync
@@ -47,4 +47,24 @@ cov:
 schemas:
 	uv run python scripts/export_schemas.py
 
-check: lint typecheck imports cov test-api test-mc-fast
+# Fails when apps/web/openapi.json no longer matches the API (run web-api-types).
+openapi-check:
+	uv run python scripts/export_openapi.py --check
+
+check: lint typecheck imports cov test-api test-mc-fast openapi-check
+
+# --- Web app (apps/web; Node 22 + pnpm) ---
+web-install:
+	pnpm --dir apps/web install --frozen-lockfile
+
+# Regenerate the OpenAPI document and the TypeScript types derived from it.
+web-api-types:
+	uv run python scripts/export_openapi.py
+	pnpm --dir apps/web api:types
+
+web-dev:
+	pnpm --dir apps/web dev
+
+# Lint (incl. hard-coded string check), format, types, Vitest, production build.
+web-check:
+	pnpm --dir apps/web check

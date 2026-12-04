@@ -115,6 +115,10 @@ six. Existing NumPy/SciPy/pandas/statsmodels versions and core source remain
 unchanged. The full regression gate is rerun with this resolved environment;
 no unsupported dependency override or statistical tolerance change is used.
 
+T2.7 consumes this contract through [authenticated upload/preview services](uploads.md),
+which authorize before reads, validate full input structure/decoded budgets, convert
+to clean zstd Parquet and register actor-scoped metadata/audit transactionally.
+
 ## Authorization, lifecycle and verification
 
 Storage is an internal adapter, not a tenant API. Services must first load an

@@ -1,0 +1,173 @@
+{
+  "Metadata": {
+    "title": "ExperimentLab",
+    "description": "Plataforma open source para planejar, validar e analisar testes A/B."
+  },
+  "Shell": {
+    "brand": "ExperimentLab",
+    "tagline": "Experimentação e inferência causal",
+    "skipToContent": "Pular para o conteúdo principal",
+    "toggleSidebar": "Alternar navegação",
+    "sidebarTitle": "Navegação",
+    "sidebarDescription": "Navegação principal do ExperimentLab.",
+    "breadcrumbLabel": "Trilha de navegação",
+    "breadcrumbMore": "Mais"
+  },
+  "Nav": {
+    "groupPlatform": "Plataforma",
+    "status": "Status do sistema"
+  },
+  "Theme": {
+    "label": "Alterar tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "Locale": {
+    "label": "Alterar idioma",
+    "en": "English",
+    "pt-BR": "Português (Brasil)"
+  },
+  "Status": {
+    "title": "Status do sistema",
+    "description": "Conexão entre esta aplicação web e a API do ExperimentLab.",
+    "livenessNote": "Apenas disponibilidade: esta verificação não confirma que o banco de dados ou o worker estejam prontos.",
+    "healthHeading": "Disponibilidade da API",
+    "healthy": "API acessível",
+    "versionHeading": "Versões",
+    "apiVersion": "Versão da API",
+    "engineVersion": "Versão do motor estatístico",
+    "gitSha": "Commit da build",
+    "gitShaUnknown": "Não configurado",
+    "loading": "Verificando…"
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "Esta página não existe ou ainda não está disponível.",
+    "backHome": "Ir para o status do sistema"
+  },
+  "Errors": {
+    "problem": "A API respondeu com erro ({status}): {detail}",
+    "requestId": "ID da requisição: {requestId}",
+    "network": "Não foi possível acessar a API. Verifique se ela está em execução e se a aplicação web aponta para ela.",
+    "unavailable": "A API não respondeu (HTTP {status}). Ela pode estar parada ou inacessível a partir do servidor web.",
+    "invalidResponse": "A API respondeu em um formato inesperado.",
+    "retry": "Tentar novamente"
+  },
+  "States": {
+    "loading": "Carregando…",
+    "empty": "Nada aqui ainda."
+  },
+  "Badges": {
+    "quality": {
+      "valid": "Válido",
+      "warning": "Alerta",
+      "invalid": "Inválido",
+      "insufficient_information": "Informação insuficiente"
+    },
+    "check": {
+      "pass": "Aprovado",
+      "fail": "Reprovado",
+      "skipped": "Não executado"
+    },
+    "severity": {
+      "info": "Informativo",
+      "warning": "Alerta",
+      "critical": "Crítico"
+    },
+    "synthetic": "Dados sintéticos",
+    "exploratory": "Exploratória",
+    "confirmatory": "Confirmatória"
+  },
+  "Glossary": {
+    "pValue": {
+      "term": "Valor-p",
+      "definition": "Supondo que não exista diferença real e que as premissas do modelo valham, o valor-p indica com que frequência uma diferença ao menos tão grande apareceria em experimentos repetidos. Ele não mede o tamanho nem a importância do efeito, nem a probabilidade de qualquer hipótese."
+    },
+    "adjustedPValue": {
+      "term": "Valor-p ajustado",
+      "definition": "Valor-p corrigido por testar várias hipóteses na mesma família declarada previamente (por exemplo, com Holm). As decisões dessa família usam o valor ajustado; o valor-p bruto mantém o significado de teste único."
+    },
+    "confidenceInterval": {
+      "term": "Intervalo de confiança",
+      "definition": "Faixa produzida por um procedimento que, em muitos experimentos repetidos, contém o efeito verdadeiro na taxa indicada (por exemplo, 95%). Efeitos dentro dela são compatíveis com os dados. Leia sempre junto com a estimativa pontual."
+    },
+    "alpha": {
+      "term": "Nível de significância (α)",
+      "definition": "Escolhido antes do experimento: a taxa de falsos positivos aceita quando não existe diferença real. Escolha comum: 0,05."
+    },
+    "power": {
+      "term": "Poder estatístico",
+      "definition": "Planejado antes do experimento: a probabilidade de detectar o efeito mínimo detectável, se ele for real, dados α e o tamanho da amostra. O ExperimentLab nunca calcula poder post-hoc a partir dos resultados observados."
+    },
+    "mde": {
+      "term": "Efeito mínimo detectável (MDE)",
+      "definition": "O menor efeito que o desenho foi dimensionado para detectar com o poder planejado. Também é o limiar usado para julgar se um efeito é grande o bastante para importar."
+    },
+    "practicalSignificance": {
+      "term": "Relevância prática",
+      "definition": "Se o efeito é grande o bastante para importar, avaliado comparando o intervalo de confiança com o MDE. É distinta da significância estatística."
+    },
+    "srm": {
+      "term": "Desbalanceamento de amostra (SRM)",
+      "definition": "Os tamanhos dos grupos diferem da alocação planejada mais do que a atribuição aleatória plausivelmente produziria. Costuma indicar problema de atribuição ou de registro que pode invalidar a comparação."
+    },
+    "guardrail": {
+      "term": "Métrica de proteção (guardrail)",
+      "definition": "Métrica que não pode piorar além de uma tolerância declarada antes do experimento, mesmo quando a métrica primária melhora."
+    },
+    "synthetic": {
+      "term": "Dados sintéticos",
+      "definition": "Gerados por simulação, não coletados de usuários reais. Os resultados mostram como os métodos se comportam, não como um produto se sai."
+    },
+    "exploratory": {
+      "term": "Análise exploratória",
+      "definition": "A análise não corresponde a um plano pré-registrado e travado. Use-a para gerar hipóteses, não para decisões confirmatórias."
+    }
+  },
+  "Hint": {
+    "about": "Sobre: {term}"
+  },
+  "Charts": {
+    "showData": "Mostrar tabela de dados",
+    "noData": "Não há estimativas para exibir.",
+    "interval": {
+      "noDifference": "Sem diferença",
+      "mde": "MDE",
+      "estimate": "Estimativa",
+      "interval": "IC {level}%",
+      "lower": "Limite inferior",
+      "upper": "Limite superior",
+      "unbounded": "Ilimitado",
+      "notEstimable": "Não estimável",
+      "comparison": "Comparação",
+      "summary": "{count, plural, one {# estimativa} other {# estimativas}} com intervalos de confiança de {level}% em um eixo de {axis}. A linha de referência marca ausência de diferença.",
+      "pointwise": "Os intervalos são pontuais: cada um cobre a própria comparação, não todas as comparações em conjunto."
+    },
+    "power": {
+      "target": "Poder-alvo",
+      "design": "Desenho planejado",
+      "power": "Poder",
+      "summary": "Curva de poder prospectivo: {count} pontos, {axis} de {minX} a {maxX}, poder de {minY} a {maxY}.",
+      "prospective": "Poder prospectivo do desenho planejado. Nunca calculado a partir de resultados observados."
+    },
+    "rate": {
+      "variant": "Variante",
+      "rate": "Taxa",
+      "interval": "IC {level}%",
+      "summary": "{count, plural, one {Taxa de # variante} other {Taxas de # variantes}} em um eixo de {axis} que começa em zero.",
+      "descriptive": "Taxas observadas (sucessos ÷ n). Nenhum intervalo foi fornecido para estas barras."
+    },
+    "quality": {
+      "title": "Verificações de qualidade dos dados",
+      "overall": "Status geral",
+      "check": "Verificação",
+      "status": "Status",
+      "severity": "Severidade",
+      "message": "Mensagem",
+      "summary": "{pass} aprovadas, {fail} reprovadas e {skipped} não executadas. Status geral: {status}.",
+      "blocks": "Este status de qualidade impede conclusões confirmatórias.",
+      "engineLanguage": "Os nomes e mensagens das verificações vêm do motor estatístico e estão em inglês."
+    }
+  }
+}

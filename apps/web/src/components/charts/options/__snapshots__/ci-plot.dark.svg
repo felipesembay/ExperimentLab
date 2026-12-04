@@ -1,0 +1,42 @@
+<svg width="640" height="160" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 640 160">
+<rect width="640" height="160" x="0" y="0" fill="none"></rect>
+<path d="M85.5 28L85.5 105" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr5-cls-14"></path>
+<path d="M122.5 28L122.5 105" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr5-cls-14"></path>
+<path d="M268.5 28L268.5 105" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr5-cls-14"></path>
+<path d="M415.5 28L415.5 105" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr5-cls-14"></path>
+<path d="M562.5 28L562.5 105" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr5-cls-14"></path>
+<path d="M616.5 28L616.5 105" fill="none" pointer-events="visible" stroke="#24272b" stroke-dasharray="4,2" class="zr5-cls-14"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="6" transform="translate(350.62 135)" fill="#a7abb1">Difference in conversion (pp)</text>
+<path d="M85.2 105.5L616 105.5" fill="none" pointer-events="visible" stroke="#a7abb1" stroke-linecap="round" class="zr5-cls-14"></path>
+<path d="M122.5 105L122.5 110" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr5-cls-14"></path>
+<path d="M268.5 105L268.5 110" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr5-cls-14"></path>
+<path d="M415.5 105L415.5 110" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr5-cls-14"></path>
+<path d="M562.5 105L562.5 110" fill="none" pointer-events="visible" stroke="#a7abb1" class="zr5-cls-14"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" transform="translate(77.24 66.5)" fill="#fafafa">Treatment A</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="6" transform="translate(121.8441 113)" fill="#a7abb1">-1.00 pp</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="6" transform="translate(268.4953 113)" fill="#a7abb1">0.00 pp</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="6" transform="translate(415.1465 113)" fill="#a7abb1">+1.00 pp</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="6" transform="translate(561.7977 113)" fill="#a7abb1">+2.00 pp</text>
+<path d="M309.6 66.5L579.4 66.5" fill="#000" stroke="#56b4e9" stroke-width="2" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr5-cls-14"></path>
+<path d="M309.6 52.6L309.6 80.4" fill="#000" stroke="#56b4e9" stroke-width="2" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr5-cls-14"></path>
+<path d="M579.4 52.6L579.4 80.4" fill="#000" stroke="#56b4e9" stroke-width="2" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr5-cls-14"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.1A1 1 0 0 1 1 0" transform="matrix(5,0,0,5,444.4768,66.5)" fill="#56b4e9" fill-opacity="0.8" stroke="#131519" stroke-width="0.3" stroke-opacity="0.8" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr5-cls-15"></path>
+<path d="M268.5 28L268.5 105" fill="none" pointer-events="visible" stroke="#fafafa" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr5-cls-14"></path>
+<path d="M122.5 28L122.5 105" fill="none" pointer-events="visible" stroke="#a7abb1" stroke-dasharray="4,2" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr5-cls-14"></path>
+<path d="M415.5 28L415.5 105" fill="none" pointer-events="visible" stroke="#a7abb1" stroke-dasharray="4,2" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr5-cls-14"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" xml:space="preserve" y="-6" transform="translate(268.4953 23)" fill="#fafafa">No difference</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" y="-6" transform="translate(121.8441 23)" fill="#a7abb1">MDE</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;" y="-6" transform="translate(415.1465 23)" fill="#a7abb1">MDE</text>
+<style ><![CDATA[
+.zr5-cls-14:hover {
+pointer-events:none;
+}
+.zr5-cls-15:hover {
+cursor:pointer;
+fill:rgba(94,198,255,1);
+}
+
+]]>
+
+</style>
+</svg>

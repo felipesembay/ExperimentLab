@@ -2,7 +2,559 @@
 
 Last update: 2026-12-04 · Agent: Codex
 
-## Current handoff — Phase 2 / T2.5 (2026-12-04)
+## Current handoff — Phase 2 / T2.13–T2.14 review and publication (2026-12-04)
+
+Owner supplied Claude's unfinished documentation report and asked to verify the
+implementation, open frontend, correct task statuses, then commit/push all pending
+tasks. Dependencies T2.12 DONE. Read state/handoff/tasks/spec, ADR-0006, chart/design
+specs, apps/web/AGENTS.md and relevant installed Next documentation. Implemented
+files matched the report; T2.13/T2.14 status updates had not been completed.
+
+### Review and corrections
+- T2.13 tokens, typography/Geist, translated loading/empty/error/badges/glossary,
+  token WCAG tests and component axe checks are present and passing.
+- T2.14 pure ECharts option builders/host, confidence/forest intervals, prospective
+  power, conversion rates and quality display, accessible tables, unit/axis rules
+  and ten synthetic SVG snapshots are present and passing. No statistical engine
+  formula/tolerance change was needed. Charts are not yet wired to product pages.
+- Found unescaped HTML tooltip interpolation for API-provided variant/comparison
+  labels and custom units. Added text escaping plus two regression cases. No
+  SVG snapshot update or dependency change. Original196tests now198.
+- Updated TASKS/state/changelog/roadmap/docs with completed T2.13/T2.14 and T2.15 next.
+
+### Evidence
+- `make web-check`: lint/Prettier/typegen/tsc and Vitest198tests/11files passed;
+  initial combined build hit local Turbopack socket EPERM. No failed gate hidden.
+- Authorized standalone `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:18000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web build`
+  →exit0, production locale routes generated. Turbopack invalidated its prior
+  failed cache automatically. Log:/tmp/experimentlab-pnpm-build.log.
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache TEST_DATABASE_URL=<disposable PG16 admin URL> make check`
+  →exit0,602 non-MC(91.26s), API437(87.44s), coverage91.07%, fastMC9(22.45s);
+  lint/strict mypy/import contracts/OpenAPI drift clean.
+  Log:/tmp/experimentlab-publication-check.log.
+- Playwright-core from existing local cache + real Chrome: language switch pt-BR
+  →EN, light/dark themes, mobile sidebar, no horizontal overflow or JS errors.
+  Browser axe WCAG2.0/2.1A/AA, including contrast, produced zero violations in
+  light/dark for the current system-status page. Does not cover future pages.
+  Script:/tmp/experimentlab-browser-review.cjs; screenshots:
+  /tmp/experimentlab-frontend-{desktop,dark,mobile}.png.
+- Opened user browser via xdg-open http://localhost:13000/pt-BR. Preview remains
+  active, Next loopback13000 and APIloopback18000 (health/version only; no account
+  configuration). Production rewrite points to18000 for this local build only.
+  Existing ports3000/8000 belong to other projects and were left untouched.
+
+### Publication scope
+Last commit is T2.5 (f0ffa6d). User's instruction covers pending T2.6–T2.14;
+all related local changes preserved for publication. Git identity Felipe Sembay,
+34893464+felipesembay@users.noreply.github.com; authenticated GitHub felipesembay.
+No AI coauthor trailers. No deployment or hosting provisioned. Disposable
+experimentlab-review-postgres stopped/removed after verification; user preview kept available.
+Next task T2.15; T2.16 is also unblocked. This review is ready for the owner-authorized
+commit/push; the immutable commit ID is available in Git history and the final report.
+
+## Previous handoff — Phase 2 / T2.12 (2026-12-04)
+
+Owner asked to start T2.12 (T2.1–T2.11 were implemented with Codex). Dependency
+T2.1 DONE. Read AGENTS/state/handoff/task, spec NFR-07/08, overview, ADR-0001/0002/
+0008, authentication.md and the Next.js 16.5 docs bundled in node_modules (APIs
+differ from older Next: `proxy.ts`, `next/root-params`, Cache Components).
+
+### Delivered
+- `apps/web` (pnpm, Node 22): Next.js 16.5 App Router + Turbopack, `cacheComponents`,
+  TS strict, Tailwind 4, shadcn/ui 4 (Radix, nova preset), next-intl 4.16, next-themes,
+  TanStack Query 5, openapi-typescript 7, Vitest 5 + Testing Library. Lockfile committed
+  locally (`apps/web/pnpm-lock.yaml`); `allowBuilds: false` for next-intl's optional
+  native build scripts (prebuilt binaries used).
+- Routing/i18n: `[locale]` root param (en, pt-BR) prerendered; `src/proxy.ts` locale
+  negotiation; localized not-found; typed messages (en is source); locale switcher
+  keeps path.
+- Shell: collapsible sidebar (sheet on mobile), breadcrumbs from a data-driven nav
+  model listing only implemented routes, language/theme menus, skip link, single
+  `<main>`, labelled navs. Vendored shadcn edits (marked `ExperimentLab`): required
+  localized labels, `SidebarInset` as `<div>` (vendor `<main>` nested landmarks — found
+  by test), `useIsMobile` via `useSyncExternalStore` (lint). `cn` = clsx+tailwind-merge
+  (dropped shadcn's extra `cn` package).
+- API: same-origin `/api/v1` rewrite to `EXPERIMENTLAB_API_ORIGIN` (validated; **fixed at
+  build time**); `scripts/export_openapi.py` → `apps/web/openapi.json` → `schema.d.ts`;
+  typed `apiGet`; `ApiError` kinds problem/network/unavailable/invalid_response
+  (`unavailable` added after smoke showed a stopped API surfaced as Next 500); retry
+  policy network/5xx only.
+- Single route: System status (real health + versions; states liveness ≠ DB/worker
+  readiness). No other pages (ADR-0001).
+- NFR-08 lint: `react/jsx-no-literals` + `no-restricted-syntax` on accessible-text
+  attributes; probe file confirmed 4 violation kinds reported.
+- Tooling: Makefile `web-install`, `web-check`, `web-api-types`, `web-dev`,
+  `openapi-check` (added to `make check`); CI `web` job (install frozen, types drift,
+  lint, format, typecheck, Vitest, build) + OpenAPI drift step in engine job;
+  `.env.example` `EXPERIMENTLAB_API_ORIGIN`. Docs: docs/architecture/web.md,
+  apps/web/README.md, overview link.
+
+### Verification evidence
+- `make web-check` → ESLint 0 warnings, Prettier clean, typegen+tsc clean, Vitest
+  6 files/32 tests passed, `next build` OK (static /en, /pt-BR).
+- `uv run ruff check .`, `ruff format --check` (186 files), `mypy` (92 files) and on
+  the new script, `lint-imports` (3 kept), `make openapi-check` (up to date),
+  `uv run pytest apps/api/tests -q` → 154 passed. DB/PG and MC suites not rerun:
+  no API, engine or migration code changed.
+- Real smoke: uvicorn API on loopback :18000 + `next start` :13000. `/` → 307 `/en`;
+  pt `Accept-Language` → `/pt-BR`; rewritten health/version JSON with API request ID;
+  `/en/nope` and `/pt-BR/...` localized 404; headless Chrome screenshots desktop/mobile,
+  light/dark, API up and stopped. Both servers stopped. An unrelated process was
+  listening on :8000 (not touched) — it exposed the build-time rewrite behaviour.
+
+### Open points / next
+- Next: T2.13 design system (WCAG AA contrast + axe; current palette/typography are
+  shadcn neutral defaults, favicon is Next's default). T2.14 is also unblocked.
+- Mutations (CSRF token fetch, Origin) not implemented in the client yet: add with the
+  first writing page (T2.15/T2.16).
+- Before T2.19/T2.20: behind the rewrite, the API's peer is the Next server, so per-IP
+  auth limits would be shared; configure trusted-proxy forwarding narrowly or route
+  `/api` at the edge. Web origin must stay in `CORS_ALLOWED_ORIGINS`.
+- No commit, push or deployment performed.
+
+## Previous handoff — Phase 2 / T2.11 (2026-12-04)
+
+Owner explicitly authorized continuation after T2.10 if tokens/context permit.
+No exact token counter is exposed; reported that limitation and continued with
+available context. Read T2.11/FR-TRK/FR-EXP, validation/interpretation rules,
+ADR-0005/0009 and existing frozen-input contracts. Dependency T2.9 is DONE.
+
+### Delivered
+- Owner-scoped newest-first run metadata history, limit/offset and validated
+  experiment/status/type filters. Foreign experiment filter is 404.
+- Side-by-side 2…10 distinct authorized run views with differing snapshot keys,
+  same-input flag and exact statistical output equality for completed matching
+  inputs. Removes only run IDs (including nested provenance) and computed_at;
+  no rounding, pooling, method selection or new inference.
+- POST rerun accepts no overrides, only successful source runs; atomically
+  creates a fresh durable job/run plus source-link audit. Recomputes validated
+  inputs/build and requires exact frozen params equality before enqueue.
+  Build/plan/mapping/data/classification drift gives 409; actual dataset bytes
+  are verified by the existing worker. Same queue/owner limits and CSRF guards.
+- GET attachment exports JSON/full contract+snapshots, CSV/comparison summary,
+  Markdown/quality+interpretations+reproducibility. Synthetic and exploratory
+  labels retained; raw/adjusted p-values separated; no recommendation inferred.
+- Text formula/control-prefix protection for spreadsheet cells, Markdown escaping,
+  UUID-only filenames, nosniff/no-store. Numeric signs remain numeric. Single-run
+  exports bounded to 1 MiB (413 above); larger/bulk async artifact flow is not added.
+- No dependency, schema revision, engine formula/reference/template/tolerance
+  changes. Docs/contracts: docs/architecture/run-history.md.
+
+### Verification evidence
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache TEST_DATABASE_URL=<disposable PG16 admin URL> uv run pytest apps/api/tests/test_result_exports.py apps/api/tests_db/test_run_history.py -x -q`
+  →12 passed in 16.87 s: real z/bootstrap/permutation exact replay, queued/different
+  inputs, scope/CSRF/limits/build drift, attachment contract/security, generated
+  formula text, oversized formats, quality-only summary and numeric equality.
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache TEST_DATABASE_URL=<disposable PG16 admin URL> make check`
+  →all gates passed; log /tmp/experimentlab-t211-check.log. Ruff/format182files,
+  strict mypy92files and 3 import contracts clean; 602 non-MC passed (87.07s,
+  core99%); API/PG437 passed (84.86s), coverage91.07%; fastMC9 passed (20.29s).
+  Final diff whitespace check clean. Existing Starlette deprecation remains visible.
+- T2.11 DONE. No skip, new dependency, numerical formula or tolerance changes.
+  Temporary no-volume PG16 experimentlab-t210-postgres stopped/removed after
+  verification. No publication or commit performed; owner GitHub identity retained.
+
+### Next task
+T2.12 web scaffold, dependency T2.1 DONE. No frontend directories/pages created
+before its implementation. Hosting/deployment and remote pushes still require
+owner authorization. Current local deliverables complete T2.10 and T2.11.
+
+## Previous handoff — Phase 2 / T2.10 (2026-12-04)
+
+Owner requested T2.10 and authorized continuation if context permits. Dependency
+T2.3 is DONE. Read state/handoff/task, plan/result contracts, business rules and
+statistical interpretation/validation specs. Existing T2.6–T2.9 work preserved.
+No commit, remote push, deployment, dependency or numerical tolerance changes.
+
+### Delivered and acceptance evidence
+- Session-scoped experiment CRUD, archive/unarchive, version listing/detail,
+  current draft editing, monotone concurrent version creation with reason,
+  optimistic SHA-256 lock, idempotent locking, JSON-pointer diff and audit APIs.
+- Same canonical hash as analysis snapshots. Referenced drafts cannot be edited
+  or retroactively locked. Locked updates also blocked by existing database trigger.
+- Owner locks serialize lifecycle writes with enqueue. Mutations/audit atomic;
+  foreign nested IDs indistinguishable from missing; POST/PATCH actual 16-KiB cap.
+- Documented deterministic mvp-1.0 policy, defined before testing. Decisions
+  include frozen run/input identity, recommendation, numeric evidence and rationale.
+  Client cannot override computed recommendation. Invalid/non-confirmatory,
+  unsupported estimands and superseded plans cannot authorize ship.
+- Primary additive CI must clear planned MDE and declared-family rejection;
+  every guardrail must clear its absolute tolerance. Non-significance is not
+  safety/no effect. Two-arm z/Welch/Student support; other estimands remain
+  inconclusive. Pointwise clearance is not formal joint non-inferiority.
+- Alembic 0006 policy/evidence defaults preserve legacy records; strengthened SQL
+  ship guard validates confirmation, latest hashed lock, primary MDE and guardrails.
+  Reversible migration/metadata parity verified. Archived experiments reject enqueue;
+  experiments with runs must be archived rather than deleted.
+- Contracts/limits: docs/architecture/experiments.md and
+  docs/statistics/decision-rules.md. English code/docs; no frontend created.
+
+### Tests
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache TEST_DATABASE_URL=<disposable local PG16 admin URL> uv run pytest apps/api/tests/test_decision_policy.py apps/api/tests_db/test_experiment_http.py apps/api/tests_db/test_migrations.py -x -q`
+  →55 passed in 7.92 s. Includes actual HTTP/upload/lock/worker/decision execution,
+  isolation, concurrent versions, guarded decisions and migration round-trip.
+- Same environment, `make check` →all gates passed (log
+  /tmp/experimentlab-t210-check.log): ruff/mypy (90 files)/import contracts clean;
+  588 non-MC passed, core 99%; API/PG 425 passed, coverage 90.56%; fast MC 9 passed.
+  Two extra integration cases were added after the first collection and included
+  in the API425 pass: referenced-draft immutability/audit rejection and direct SQL
+  primary/guardrail/policy guard probes. Final ruff/format check (177 files) passed.
+- Initial failing audit test exposed JSON null vs SQL NULL; omitted absent before
+  snapshots and reran successfully. No hidden skip or tolerance relaxation.
+- Known upstream Starlette TestClient deprecation remains visible.
+
+### Continuation
+T2.10 DONE. Next T2.11 (dependency T2.9 DONE): history/compare/rerun/export.
+No exact token accounting tool is exposed; do not report invented consumption.
+Temporary no-volume PG16 container experimentlab-t210-postgres remains running
+on loopback 32772 for the authorized continuation; stop when verification ends.
+No new remote publication authorized. GitHub owner identity/no AI coauthor retained.
+
+## Previous handoff — Phase 2 / T2.9 (2026-12-04)
+
+Owner requested T2.9. Read state/handoff/tasks/spec, architecture/jobs/storage/auth,
+plan/result/mapping contracts, quality/frequentist/interpretation/validation specs
+and ADR-0005/0009. Dependencies T2.4/T2.7 are DONE. Existing T2.6–T2.8 local work
+preserved; no new commit/push/deployment authorization inferred.
+
+### Delivered
+- Authenticated owner-scoped POST /api/v1/experiments/{identifier}/runs → 202 and
+  GET /api/v1/runs/{identifier}; typed parameters/analyses/classification/results,
+  actual streamed16-KiB JSON cap and eight pending jobs per owner under actor lock.
+  Shared JSON-budget adapter preserves T2.8's existing cap/protections.
+- Validated plan/mapping/request snapshots, canonical input/plan/mapping/data hashes,
+  actual source/lock fingerprints, explicit supplied build commit, installed engine/
+  dependency/Python/platform metadata and seed. No fake unknown commit/lock digest.
+  Build/lock configuration required for enqueue; worker revalidates before data I/O.
+- Database-generated run IDs retained. Analysis job payload has only fixed schema
+  version; worker resolves the linked run through claim owner/job ID. No payload
+  owner/path/import capability. CLI registry now includes analysis.run and ping.
+- Quality-first spawned handler calls the existing nine explicit frequentist
+  methods, records QualityReport/AnalysisResult, unavailable-estimate codes, missing
+  outcome exclusions, declared correction families and deterministic interpretations.
+  No automatic test choice, data cleaning, inferred allocation or observed power.
+- Scalar binary tests/pairwise means/rank/logistic/resampling, omnibus 2×k chi-square,
+  seeded bootstrap/permutation and separate primary/secondary/guardrail families.
+  Raw p-values remain raw; adjusted values drive declared family decisions;
+  intervals remain pointwise without simultaneous practical claims.
+- Engine interpreter extended with validated optional family/index context in
+  EN/pt-BR. Raw-tail probability wording remains tied to raw p, adjusted rejection
+  is separate. Numerical tests/correction formulas/seeds/tolerances are unchanged.
+- Conservative confirmation derives from hashed lock/method/metric/parameter match,
+  valid quality and supported inference/design; explicit reason codes for draft,
+  observation, critical/warning/insufficient data, non-estimable or unsupported cases.
+  No exploratory/observational/limited run authorizes a rollout recommendation.
+- Supervisor's live fenced transaction validates complete result/identity/method/
+  quality/family/confirmation context, writes job/run/report/audit atomically.
+  Shared permanent error classes work consistently across CLI/spawn identities.
+- Alembic 0005 confirmation CHECK + unsafe-ship trigger. Invalid/non-confirmatory
+  runs cannot be marked confirmatory/ship via a later service or raw runtime SQL.
+  Unsafe legacy true flags reset on upgrade; complete decision matrix remains T2.10.
+- Operation/contracts/limits and remaining scope: docs/architecture/analysis-runs.md.
+  API/architecture/jobs/DB docs, statistical reporting docs, ADR-0009, .env.example,
+  roadmap/state/tasks/changelog updated. No dependency or lock resolution changes.
+
+### Verification evidence
+- Initial computation suite: `UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest apps/api/tests/test_analysis_compute.py -x -q`
+  →21 passed (1.68 s), checking all nine engine methods, critical quality,
+  multiplicity, observational/draft states and seeded numerical reproducibility.
+- Real-session/spawned-worker/migration suite:
+  `TEST_DATABASE_URL=<disposable local PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest apps/api/tests_db/test_analysis_jobs.py apps/api/tests_db/test_migrations.py -x -q`
+  →34 passed (12.57 s) before adding extra boundary cases.
+- Extended targeted computation/integration suite in the same environment:
+  `uv run pytest apps/api/tests/test_analysis_compute.py apps/api/tests_db/test_analysis_jobs.py -x -q`
+  →38 passed (15.15 s), including CLI handler registration, atomic audit rollback,
+  stale-attempt report fencing, snapshots, owner isolation, build mismatch,
+  bounded body/capacity and populated 0004→0005 downgrade/re-upgrade safety.
+- Reporting correction verification:
+  `uv run pytest packages/core/tests/unit/test_interpretation.py apps/api/tests/test_analysis_compute.py -x -q`
+  →42 passed (1.84 s), including 7 new EN/pt-BR raw-significant/adjusted-nonsignificant
+  and inconsistent-context cases. No numerical test/tolerance weakened.
+- Final complete gate:
+  `TEST_DATABASE_URL=<same disposable local PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  →ruff lint/format clean (166 files), strict mypy clean (85 source files),
+  3 import contracts kept; 559 tests passed (18 MC deselected, core coverage
+  rounded 99 %); API/DB 394 passed, 90.58 % coverage (required 80 %);
+  fast MC 9 passed (20.00 s). Final log /tmp/experimentlab-t29-final-check.log.
+- 45 new tests total: 21 computation, 17 real integration/migration, 7 reporting.
+  Scientific comparisons use existing rtol 1e-10/atol 1e-12; seeded quantities repeat.
+  No tests skipped, seeds changed or gates/tolerances relaxed. Existing upstream
+  Starlette HTTPX TestClient deprecation warning remains visible.
+- Full regression initially found two old repository tests failing because allowing
+  explicit run IDs made copy-based creation reuse an identity. Restored the original
+  field allowlist/database identity policy and resolved runs through job association.
+  Subsequent gate passed. An independent-fixture import and missing test imports
+  were fixed; failures were not suppressed or tests removed.
+- Review found adjusted p-values temporarily receiving raw-tail narration. Corrected
+  reporting in the engine with typed validated family context and focused locale
+  tests, preserving raw numeric results. This is the only core implementation change;
+  stats/power/quality numerical code is unchanged.
+- PostgreSQL16 disposable container experimentlab-t29-postgres, loopback32771,
+  no volumes/real data, stopped/auto-removed after final verification. Generated
+  test databases were dropped; no configured database was migrated/cleared.
+- git diff --check clean. No commit, push, cloud resource or deployment.
+
+### Next task / operational boundaries
+- Next T2.10: experiment/plan creation, versions/lock/hash/diff/audit/decisions.
+  Reuse canonical digest of validated ExperimentPlan.model_dump(mode=json).
+  Full BR-01 guardrail/practical decision matrix is not provided by T2.9's minimum
+  DB safety trigger. No decision or plan-creation HTTP endpoint was added early.
+- API/worker must share immutable code/dependencies, commit setting and exact lock
+  artifact; source/manifest mismatch rejects rather than fabricating reproducibility.
+  Build source fingerprints do not prove humans had not inspected outcomes.
+- Bounds: 16 metrics, 8 arms, 1M rows/128 columns/10M cells/128 MiB decoded, bounded
+  covariate cardinality/logistic design/resampling work,300s worker deadline,
+  three attempts and existing 1-MiB output cap. Succeeded workflow can contain
+  unavailable estimates: consumers must inspect quality/errors/reasons.
+- Native allocations/host deadlines/disk/latency remain deployment checks; no
+  performance benchmark claimed. NFR-06 deletion/retention/shared-object GC and
+  public demo seeding remain explicit later work. Preserve GitHub owner identity
+  and no-AI-coauthor preference on any later explicitly requested publication.
+
+## Previous handoff — Phase 2 / T2.8 (2026-12-04)
+
+Owner requested T2.8. Read continuity/task/spec, architecture, existing engine power
+contracts/functions/tests, statistical power/conventions/interpretation/validation
+specs and accepted ADR-0003/0009. Dependency T2.1 is DONE. Existing T2.6/T2.7 local
+changes preserved; no new publication authorization inferred.
+
+### Delivered and acceptance decisions
+- Five typed synchronous POST endpoints under /api/v1/power: two-proportions,
+  two-means (solve n/power/MDE), multi-arm, duration and curve. HTTP adapters call
+  the application service; numerical calculations remain in experimentlab.power.
+- Sample-size result is the unchanged PowerResult, wrapped with prospective purpose,
+  solve_for, declared effect direction and installed engine version. Fixed-design
+  estimates use a structured contract supporting saturated power 0/1, explicit
+  modeled fractional treatment counts, assumptions/warnings and formula reference.
+- Absolute/relative effects, directions, greater/less/two-sided alternatives,
+  unequal allocation and historical SDs; Welch default, explicit equal-SD Student.
+  Relative means require a positive historical baseline. Reject ambiguous unknowns,
+  contradictory one-sided directions and retrospective/result-data fields.
+- Multi-arm Bonferroni/Holm first-step sizing, explicit allocation or sqrt(m)
+  heuristic with warning; optional existing DEFF/cluster inflation for sizing only.
+  No cluster fixed-n inverse approximation invented; unsupported combinations give 422.
+- Duration/full-week results and four curve families for both metric types where
+  applicable. Curves compose scalar engine calls, retain all design options and
+  per-point warnings, preserve order/duplicates and reject invalid points atomically.
+- Exact five POST paths may use pre-auth sessions for anonymous demo computation;
+  existing Origin/CSRF/IP/user limits still run. No broader method/path exemption,
+  business persistence, workspace write or job execution. Persistent security rows
+  are the only DB changes; signed-in users also work with their current CSRF.
+- Actual streamed JSON body cap 16 KiB, bounded design ranges/treatments and max 50
+  curve points. Unreachable/out-of-range computations give generic RFC9457 422;
+  no request/engine exception values leaked. API support limits do not alter core
+  acceptance tolerances or imply a hard OS CPU/latency guarantee.
+- Contracts/settings/limits/approximations in docs/architecture/power-api.md;
+  auth/API/architecture/statistical power docs, roadmap/changelog/continuity updated.
+  No dependencies, lockfile resolution, migration or core source changes this task.
+
+### Verification evidence
+- Initial targeted numerical/security HTTP suite:
+  `TEST_DATABASE_URL=<disposable local PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest apps/api/tests_db/test_power_http.py -x -q`
+  → 66 passed (14.94 s); subsequent boundary/security cases bring T2.8 total to 74.
+- `TEST_DATABASE_URL=<same disposable local admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → ruff lint/format clean (152 files), strict mypy clean (75 source files),
+  3 import contracts kept; 514 tests passed (18 MC deselected, core coverage
+  rounded 99 %), API/DB 356 passed (92.66 %), fast MC 9 passed (21.91 s).
+- After adding explicit direction to the response envelope and refining fixed-design
+  assumption text, final consolidation in the same environment:
+  `make lint typecheck imports test-api` → clean; 356 API/DB tests passed (44.16 s),
+  coverage 92.66 % (required 80 %). No numerical code/seed/tolerance changed; core
+  source is unchanged, so no additional statistical MC run was required.
+- All 74 new cases use real PostgreSQL/runtime-role pre-auth/auth sessions and
+  synthetic design assumptions. Exact sample/duration contract comparisons and
+  floating rtol 1e-10/atol 1e-12 comparisons against direct engine calls cover both
+  directions, relative/absolute inputs, variance models, unequal allocation, all
+  unknowns, multi-arm/cluster correction, all curve families and duration.
+- Security/boundaries: saturated power, regime warnings, invalid/unreachable inputs,
+  strict numeric/enum/schema rules, 50-point/16-KiB caps, contradiction/extra-field
+  rejection, visitor and signed-in access, POST-only allowlist, unchanged business
+  tables, Origin/CSRF enforcement, rate rejection before engine execution, OpenAPI
+  and input/log privacy. No tests skipped or coverage/statistical gates relaxed.
+- Early test setup used an unsupported generic one-sided enum name; corrected to
+  the engine's greater/less contract and added contradictory-direction rejection.
+  One pytest parameter collided with reserved request; renamed only that parameter.
+  Style failures were fixed without exemptions. Existing Starlette HTTPX TestClient
+  deprecation warning remains visible and does not fail the gate.
+- PostgreSQL16 container experimentlab-t28-postgres, loopback32770, no volumes/real
+  data, stopped/auto-removed after verification. Test databases are generated UUIDs
+  and dropped by fixtures; the configured database was not migrated or cleared.
+- git diff --check clean; no changes in packages/core. No commit/push/deployment.
+
+### Next task and limits
+- Next: T2.9 quality/frequentist run orchestration via durable jobs, provenance,
+  confirmatory labeling and FR-DQ-03/BR-01/02. Dependencies T2.4/T2.7 are DONE.
+  Re-read statistical specs/quality contracts; existing CLI registers only ping.
+- Power inputs are prospective historical assumptions. No p-values/observed outcomes,
+  automatic method selection, locked plans or statistical conclusions are created.
+  Fractional fixed-design modeled counts, approximation/regime limitations and
+  synchronous API bounds are documented; deployed latency/host budgets remain
+  T2.19/T2.20 verification, not an invented benchmark.
+- Existing NFR-06 object/account deletion/retention and shared-object GC remain M2
+  lifecycle work; no unrelated lifecycle/public dataset seeding added here.
+- No new dependencies/cloud resources/real data. Preserve owner GitHub identity and
+  no-AI-coauthor preference on any later explicitly requested publication.
+
+## Previous handoff — Phase 2 / T2.7 (2026-12-04)
+
+Owner requested the next task T2.7. Read PROJECT_STATE/HANDOFF/TASKS, PROJECT_SPEC,
+architecture, ADR-0001/0004, statistics/data-quality and the T2.5/T2.6 contracts.
+Dependencies T2.5/T2.6 are DONE. Existing uncommitted T2.6 work was preserved.
+
+### Delivered and acceptance decisions
+- Dataset service plus HTTP adapters for authenticated multipart CSV/Parquet uploads,
+  authorized dataset catalog/detail, bounded previews and column mapping PUT/GET.
+  Multipart request and typed response contracts are represented in OpenAPI.
+- Private streamed request staging happens after auth, before multipart parsing;
+  actual bytes are capped independently of Content-Length. One file, bounded form
+  fields/JSON, file/row/column/cell/string/decoded limits and one concurrent upload
+  by default per app instance; busy slots return429/Retry-After1 and always release.
+- Strict UTF-8/BOM CSV with conservative scalar inference and shared snake-case
+  normalization; reject ambiguous names/ragged rows. Parquet magic/metadata/flat
+  types/Thrift bounds, small-batch full validation and decoded expansion limits.
+  Clean schema metadata and zstd output; existing storage supplies SHA-256 identity.
+- Synthetic classification derives synthetic source/namespace/provenance. No row
+  cleaning, duplicate removal, statistical method, automated method choice or
+  quality conclusion. Mapping checks column references/role consistency only.
+- Dataset/version/audit metadata are one transaction, and mapping/audit another.
+  Mapping changes append immutable IDs, including identical PUT retries, protecting
+  future run provenance. Public mapping mutation remains denied; T2.21 seeds
+  trusted public mappings. No arbitrary owner IDs/storage paths are accepted.
+- JSON preview is display-only: formula-looking strings are apostrophe-prefixed,
+  long strings truncated, nonfinite values null, and large integers strings to
+  avoid JavaScript precision loss. Stored analysis values remain unescaped.
+  No CSV export introduced; T2.11 must apply a tested spreadsheet export policy.
+- Operation/limits/security/acceptance contract: docs/architecture/uploads.md.
+  .env.example, API README, storage/architecture, roadmap/changelog and continuity
+  documents updated. No new migration or core source changes.
+
+### Dependency and verification evidence
+- Added python-multipart>=0.0.34,<1 to API base dependencies: required for bounded
+  multipart parsing (not a heavy analytical library). uv sync succeeded with
+  approved network after sandbox DNS failure. Tested/locked 0.0.34; refreshed
+  tested floor via uv lock --offline. No existing locked package versions changed.
+  Earlier T2.6 dependency additions remain intact.
+- Targeted conversion + HTTP suite before final contract/display cases:
+  `TEST_DATABASE_URL=<disposable local PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest apps/api/tests/test_dataset_conversion.py apps/api/tests_db/test_datasets.py -x -q`
+  → 73 passed (the HTTP file was initially named test_datasets.py, then renamed).
+- Final gate:
+  `TEST_DATABASE_URL=<disposable local PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → ruff lint/format clean (145 files), strict mypy clean (70 source files),
+  3 import contracts kept; 440 unit/reference/API/PostgreSQL tests passed
+  (18 MC deselected; core coverage rounded 99 %); API/DB 282 passed,
+  coverage 91.75 % (required 80 %); fast MC 9 passed (20.12 s).
+- T2.7 adds 76 tests (51 conversion/property/display and25 HTTP/integration).
+  Hypothesis exercises Unicode/quoting round trips and binary CSV/corrupt-Parquet
+  inputs. Structural/decoded/compressed-expansion bounds, actual streamed sizes,
+  formula storage vs display, checksum round trips, public/private scopes,
+  unknown/duplicate mapping fields, immutable IDs, audit atomicity, storage/DB
+  failures, slot concurrency/release, duplicate-content tenant isolation and
+  OpenAPI typed/binary schemas are tested with synthetic data and runtime grants.
+- Initial whole-suite collection found the new test_datasets module colliding
+  with core's existing module. Renamed only the new file to test_dataset_http.py;
+  whole suite passed. No assertion, statistical tolerance or coverage gate relaxed.
+- Existing Starlette HTTPX TestClient deprecation warning remains visible.
+  No tests skipped. git diff --check clean; packages/core unchanged.
+- Disposable PostgreSQL16 container experimentlab-t27-postgres, loopback32769,
+  no volumes/real data, stopped and auto-removed after verification. Test fixtures
+  created/dropped UUID-named databases; no configured database was migrated/cleared.
+
+### Limits and next task
+- Object publication and PostgreSQL are not one distributed transaction. Audit/DB
+  failure can leave a shared unreferenced digest; never blindly delete it. NFR-06
+  reference counting/GC/deletion/retention remains explicit M2 lifecycle work.
+- App decoded budgets are not hard OS memory/CPU isolation: Arrow allocates a
+  batch before checking its size; Python overhead is additional. Deployment must
+  size process count/memory, bound HTTP duration and monitor temporary disk.
+- Profiling/quality/analysis handlers and async orchestration remain T2.9;
+  curated public seeding remains T2.21. No frontend or empty profiling endpoint.
+- Next: T2.8 power endpoints, per TASKS.md and existing engine contracts/specs.
+  T2.6 global unsafe-method policy currently requires signed-in users; any public
+  pure-computation policy should be explicit and preserve CSRF/rate/demo protections.
+- No real data upload, cloud calls, commit, push or deployment. Preserve owner's
+  GitHub author/no-AI-coauthor preference if publication is requested later.
+
+## Previous handoff — Phase 2 / T2.6 (2026-12-04)
+
+Owner resumed T2.6 after the explicit pause. Read state/handoff, task/spec,
+ADR-0008 and relevant API/repository/database/storage/security documentation.
+Dependencies T2.3 and accepted ADR-0008 are DONE. No new publication authorized.
+
+### Delivered and acceptance decisions
+- Backend-owned Argon2id registration/login, generic duplicate/credential responses,
+  validated emails/passwords/locales, bounded JSON bodies and successful-login rehash.
+- Alembic 0004: digest-only opaque sessions, user-delete cascade, absolute/idle
+  expiration and shared HMAC-keyed fixed-window rate counters; explicit runtime grants.
+- Secure/HttpOnly/SameSite=Lax host-only cookies, pre-auth CSRF bootstrap, login
+  rotation, logout/all-device revocation, capped sessions and expired-record cleanup.
+- Global API guard: trusted session-derived Actor, exact Origin plus session-bound
+  HMAC CSRF on unsafe methods, IP/user/identity rate limits and fail-closed errors.
+  Health/version/docs stay independent of auth configuration/database readiness.
+- Read-only demo metadata with optional operator-selected dedicated curated owner;
+  repository write predicates and queue enqueue deny read-only actors even with UUIDs.
+- Reusable current_actor/require_user/demo_actor dependencies; no upload/statistical
+  business routes, frontend pages, core algorithm changes or real user records.
+- Configuration/local operation/HTTP flow/security checklist in
+  docs/architecture/authentication.md, ADR/architecture/API README and .env.example.
+  Continuity, task status, project README/roadmap and changelog updated.
+
+### Dependencies
+- API adds argon2-cffi >=25.1,<26 (password hashing) and email-validator >=2.2,<3
+  (Pydantic EmailStr syntax validation; no deliverability lookup). Installed with
+  approved network access. New lock packages: argon2-cffi25.1.0,
+  argon2-cffi-bindings26.2.0, email-validator2.4.0, dnspython2.9.2. Comparison with
+  HEAD lock confirms no existing resolved package versions changed.
+- Strong production Argon2 defaults are used in tests, never reduced to pass a gate.
+  An older time-cost policy is generated only for the explicit rehash regression.
+- import-linter also forbids auth libraries in core; 3 contracts remain enforced.
+
+### Verification evidence
+- `TEST_DATABASE_URL=<disposable local PostgreSQL 16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  → lint/format clean (138 files), strict mypy clean (65 source files), 3 import
+  contracts kept; 362 tests passed (18 MC deselected, core coverage rounded 99 %),
+  API/DB 204 passed (89.61 % coverage), fast MC 9 passed (21.19 s). This included
+  33 new security/migration tests with all production changes in place.
+- Added two final regression cases for the default environment-driven service
+  factory, restricted runtime role, engine disposal and rejection of insecure
+  cookies when app environment overrides local process configuration.
+  `uv run pytest apps/api/tests_db/test_auth.py -q` with the same test environment
+  → 35 passed (7.14 s).
+- Final consolidated gate with those two tests:
+  `TEST_DATABASE_URL=<same disposable local admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make lint typecheck imports cov test-api`
+  → lint/format/types/import contracts clean; 364 tests passed (18 MC deselected,
+  core coverage rounded 99 %); API/DB 206 passed, 89.98 % coverage (threshold80 %).
+  Auth HTTP module rounded 99 %, service97 %; no tests skipped or thresholds relaxed.
+  Fast MC was already green with the same production/core code and was not repeated.
+- Existing Starlette warning about deprecated HTTPX TestClient support remains
+  visible; tests pass with the locked versions. No scientific tolerances changed.
+- PostgreSQL16 container experimentlab-t26-postgres, loopback32768, no volumes,
+  stopped/auto-removed after verification. Generated test databases were dropped.
+- `git diff --check` clean; no changes under packages/core. No commit/push/deploy.
+
+### Findings, operation and next task
+- Initial joint run found auth fixtures leaking committed synthetic rows into the
+  migration fixture database. Fixed by a separate UUID-named auth database; the
+  full suite then passed. No test assertion/coverage threshold was weakened.
+- Review ensured session eviction always retains the newly issued cookie when
+  last-seen timestamps tie; bounded cleanup remains internal to trusted auth SQL.
+- Cookies require same-site frontend/API routing (same origin or API subdomain).
+  Unrelated host domains need routing or an explicitly implemented bearer/refresh
+  alternative at T2.20. TLS/proxy allowlists/provider limits remain deployment checks.
+- Email verification, reset delivery and OAuth are deferred under ADR-0008; no
+  administrative reset endpoint is claimed. NFR-06 data deletion/retention and
+  object GC/lifecycle still require services before those operations/M2 acceptance.
+- T2.21 will seed curated demo data; T2.6 does not seed a real account/dataset.
+- Next: T2.7 upload validation, Parquet conversion and mapping endpoints, using
+  require_user, actor-scoped repositories and T2.5 storage. Do not accept owner IDs.
+- No raw data/real credentials, commit, remote push, deployment or cloud resources.
+  Preserve owner's GitHub identity/no-AI-coauthor preference on future publication.
+
+## Previous owner-requested pause (2026-12-04; resumed)
+
+The owner paused before T2.6 implementation after a read-only requirements review.
+The later explicit request to resume authorized the implementation recorded above.
+
+## Previous handoff — Phase 2 / T2.5 (2026-12-04)
 
 Owner requested T2.5; dependency T2.1 is DONE. Re-read continuity, TASKS,
 PROJECT_SPEC storage/data requirements, architecture, ADR-0004 and existing

@@ -2,7 +2,7 @@
 
 **End-to-end A/B testing and causal inference platform** — design experiments, check whether they are valid, analyse them with frequentist, Bayesian and sequential methods, estimate causal and heterogeneous effects, and turn the results into business decisions you can defend.
 
-> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker and local/S3 storage implemented (T2.1–T2.5).** See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system and chart library implemented (T2.1–T2.14).** See [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Why
 Most A/B testing tools stop at a p-value. ExperimentLab is built around **statistical correctness first**:

@@ -25,7 +25,7 @@ Experiment design and pre-registration; power analysis; data ingestion and catal
 | Tracking | Runs with seed, versions, params, results JSON, status, decision, audit log; history & compare | MLflow (Phase 5) |
 | Export | JSON, CSV, Markdown | HTML, PDF (Phase 7) |
 | UI | Overview, Experiment Designer, Power Analysis, Data Catalog, Dataset Explorer, Data Quality, Frequentist Analysis, Simulation Lab (basic), Experiment History, Documentation, Settings; dark/light; EN + pt-BR scaffold | Pages for unbuilt modules (no empty pages) |
-| Auth | Email/password or OAuth (ADR-0008 pending), per-user isolation, demo read-only mode | Teams/RBAC |
+| Auth | Email/password or OAuth (ADR-0008 accepted; email/password implemented in T2.6), per-user isolation, demo read-only mode | Teams/RBAC |
 
 ### 1.3 Out of scope (whole project unless re-approved)
 Kubernetes, Kafka, Airflow, multi-region deployment, real-money billing, collection of personal data beyond account email, commercial use of non-commercial datasets (Criteo is CC BY-NC-SA per source page — to confirm).
