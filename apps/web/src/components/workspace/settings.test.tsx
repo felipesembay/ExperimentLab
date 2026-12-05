@@ -10,7 +10,12 @@ vi.mock("@/i18n/navigation", () => ({
   usePathname: () => "/settings",
   useRouter: () => ({ replace }),
 }));
-vi.mock("@/lib/api/workspace", () => ({ useSession: vi.fn() }));
+vi.mock("@/lib/api/workspace", () => ({
+  useSession: vi.fn(),
+  useDeployment: () => ({
+    data: { environment: "local", registration_enabled: true, uploads_enabled: true },
+  }),
+}));
 vi.mock("@/lib/api/client", async (original) => ({
   ...(await original<typeof import("@/lib/api/client")>()),
   apiWrite: vi.fn(),

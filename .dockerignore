@@ -35,3 +35,13 @@ test-artifacts/
 **/*.csv
 **/*.parquet
 **/*.xlsx
+
+# Local agent/account credentials must never enter deployment contexts.
+.aws
+.codex
+.agents
+**/.aws
+**/.codex
+**/.agents
+**/*.pem
+**/kaggle.json

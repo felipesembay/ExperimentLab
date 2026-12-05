@@ -141,6 +141,9 @@ class PostgresJobQueue:
         json_bytes(payload, max_bytes=65536)
         if run is not None and "job_id" in run:
             raise ValueError("The queue assigns the job/run association")
+        from experimentlab_api.demo import job_budget
+
+        job_budget(db)
         repositories = Repositories(db, actor=actor)
         # Savepoint prevents a caught invalid run error from leaving an orphan job.
         with db.begin_nested():

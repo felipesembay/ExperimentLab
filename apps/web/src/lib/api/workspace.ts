@@ -27,3 +27,12 @@ export function useSession() {
     refetchOnWindowFocus: true,
   });
 }
+
+/** Public metadata only; retained across account changes. Unknown state fails closed. */
+export function useDeployment() {
+  return useQuery({
+    queryKey: ["api", "deployment"],
+    queryFn: ({ signal }) => apiGet("/deployment", { signal }),
+    staleTime: 30000,
+  });
+}

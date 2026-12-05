@@ -45,6 +45,14 @@ class Version(BaseModel):
     git_sha: str | None
 
 
+class DeploymentCapabilities(BaseModel):
+    environment: Literal["local", "dev", "demo"]
+    registration_enabled: bool
+    uploads_enabled: bool
+    jobs_per_24h: int | None
+    max_pending_jobs: int | None
+
+
 def create_app(
     settings: Settings | None = None,
     *,
@@ -109,13 +117,19 @@ def create_app(
         logger = structlog.get_logger()
         try:
             try:
+                from experimentlab_api.demo import admission, transport
+
+                if request.url.path.startswith("/api/v1"):
+                    transport(request, config)
                 if request.url.path.startswith("/api/v1") and request.url.path not in {
                     "/api/v1/health",
                     "/api/v1/version",
+                    "/api/v1/deployment",
                     "/api/v1/docs",
                     "/api/v1/openapi.json",
                 }:
                     await run_in_threadpool(guard, request)
+                admission(request, config)
                 response = await call_next(request)
             except AuthError as exc:
                 response = problem_response(
@@ -148,6 +162,16 @@ def create_app(
     async def health() -> Health:
         """Process liveness only; does not claim database or worker readiness."""
         return Health()
+
+    @app.get("/api/v1/deployment", tags=["system"])
+    async def deployment() -> DeploymentCapabilities:
+        return DeploymentCapabilities(
+            environment=config.env,
+            registration_enabled=config.env != "demo",
+            uploads_enabled=config.env != "demo",
+            jobs_per_24h=config.demo_jobs_per_24h if config.env == "demo" else None,
+            max_pending_jobs=config.demo_max_pending_jobs if config.env == "demo" else None,
+        )
 
     @app.get("/api/v1/version", tags=["system"])
     async def versions() -> Version:

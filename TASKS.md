@@ -135,7 +135,7 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 | T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E | DONE |
 | T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E | DONE |
 | T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI | DONE |
-| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | TODO |
+| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | IN_PROGRESS |
 | T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | | TODO |
 
 Phase 2 start authorized by the owner on 2026-12-04, following the completed M1.

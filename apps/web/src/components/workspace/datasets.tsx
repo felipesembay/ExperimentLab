@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouter } from "@/i18n/navigation";
 import { apiGet, apiWrite, type Schemas } from "@/lib/api/client";
-import { useSession } from "@/lib/api/workspace";
+import { useDeployment, useSession } from "@/lib/api/workspace";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/feedback/error-state";
 import { EmptyState } from "@/components/feedback/empty-state";
@@ -16,7 +16,9 @@ import { Choice, Field, PageHeading, Pagination, Panel } from "./fields";
 
 export function DataCatalog() {
   const t = useTranslations("Workspace");
+  const demo = useTranslations("Demo");
   const session = useSession();
+  const capabilities = useDeployment();
   const cache = useQueryClient();
   const router = useRouter();
   const [offset, setOffset] = useState(0);
@@ -47,7 +49,9 @@ export function DataCatalog() {
   return (
     <div className="space-y-6">
       <PageHeading title={t("catalog")} description={t("catalogDescription")} />
-      {session.data?.authenticated && !session.data.read_only ? (
+      {session.data?.authenticated &&
+      !session.data.read_only &&
+      capabilities.data?.uploads_enabled ? (
         <Panel title={t("upload")}>
           <form
             className="space-y-4"
@@ -98,7 +102,11 @@ export function DataCatalog() {
           {upload.error && <ErrorState error={upload.error} />}
         </Panel>
       ) : (
-        <p>{t("signInToWrite")}</p>
+        <p>
+          {capabilities.data?.environment === "demo"
+            ? demo("uploadsClosed")
+            : t("signInToWrite")}
+        </p>
       )}
       <Panel title={t("catalog")}>
         {datasets.isPending ? (

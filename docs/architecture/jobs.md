@@ -113,3 +113,12 @@ Sources: [PostgreSQL locks](https://www.postgresql.org/docs/16/sql-select.html),
 [Python multiprocessing](https://docs.python.org/3.12/library/multiprocessing.html),
 [SQLAlchemy transactions](https://docs.sqlalchemy.org/en/20/core/connections.html),
 [Linux parent-death signal](https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html).
+
+## T2.20 public process footprint
+
+CLI handlers import numerical libraries only inside the spawned calculation
+child. The long-lived queue supervisor keeps its existing SQL/heartbeat/deadline/
+fencing responsibilities without a duplicate pandas/statsmodels runtime. This
+followed an observed512MiB combined-container OOM; formulas/results are unchanged.
+Demo-only transaction-locked global admission and workload caps, public process
+supervision and the repeatable resource probe are documented in deployment.md.

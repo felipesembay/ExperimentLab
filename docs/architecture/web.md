@@ -68,12 +68,13 @@ against a probe file: all four violation kinds were reported.
 
 ## API transport and types
 
-- Browser calls go to **same-origin** `/api/v1/*`; `next.config.ts` rewrites
-  them to `EXPERIMENTLAB_API_ORIGIN` (bare http(s) origin; validated; default
-  `http://127.0.0.1:8000`). **The destination is fixed at `next build`** (routes
-  manifest): set the variable when building and rebuild to change it. Verified:
-  a build without it proxied to whatever listened on `:8000`. Same origin keeps the API's
-  HttpOnly `SameSite=Lax` session cookie working (ADR-0008) without CORS.
+- Browser calls use **same-origin** `/api/v1/*`. T2.20 replaces the build-time
+  rewrite with a Node route using `EXPERIMENTLAB_API_ORIGIN` at runtime (bare
+  http(s) origin; default `http://127.0.0.1:8000`). Vercel requires HTTPS and a
+  server-only shared proxy secret. Only application cookies and selected headers
+  are forwarded; redirects cannot leave the backend origin/API prefix. Same-origin
+  preserves HttpOnly `SameSite=Lax` cookies and exact Origin/CSRF checks. Hosted
+  bodies are capped at4MiB; native bodies at21MiB including20MiB upload framing.
 - `scripts/export_openapi.py` builds the OpenAPI document in-process (no server,
   DB or secrets) into `apps/web/openapi.json`; `pnpm api:types` generates
   `src/lib/api/schema.d.ts`. CI fails if either is stale (`make openapi-check`
@@ -83,7 +84,7 @@ against a probe file: all four violation kinds were reported.
   Failures are `ApiError` with `kind`:
   `problem` (RFC 9457 body: status, detail, request ID shown to the user),
   `network` (no HTTP response), `unavailable` (5xx without a problem body, e.g.
-  the rewrite cannot reach a stopped API: Next answers 500), `invalid_response`.
+  the proxy cannot reach a stopped API: it returns a generic503 problem), `invalid_response`.
   Aborts propagate unchanged. T2.15/T2.16 add cookie/CSRF-aware writes without
   automatic retries or credential persistence; see product-pages.md.
 - TanStack Query: one client per browser session; `staleTime` 30 s; retries only
@@ -92,11 +93,10 @@ against a probe file: all four violation kinds were reported.
 
 ## Operational notes for T2.19/T2.20
 
-- Through the rewrite the API's ASGI peer is the **Next server**, not the browser.
-  The API intentionally ignores `X-Forwarded-For` unless the ASGI server trusts the
-  proxy (authentication.md). Per-IP auth limits would otherwise be shared by all
-  users: deployment must configure trusted-proxy forwarding narrowly, or route
-  `/api` to the API at the edge instead of through Next.
+- Native Next proxying still groups client IPs at the Next server; local Compose
+  uses its isolated Nginx gateway instead. On Vercel, the Node proxy authenticates
+  the platform-overwritten client IP with a shared secret; demo API rejects direct
+  unsigned access except process health. See deployment.md for the trust boundary.
 - Unsafe requests still need the exact web origin in the API's
   `CORS_ALLOWED_ORIGINS` (Origin check), even when proxied same-origin.
 - Message catalogs are sent whole to the client (small today); scope them per

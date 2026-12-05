@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiWrite } from "@/lib/api/client";
-import { useSession } from "@/lib/api/workspace";
+import { useDeployment, useSession } from "@/lib/api/workspace";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/feedback/error-state";
 import { LoadingState } from "@/components/feedback/loading-state";
@@ -11,6 +11,8 @@ import { Field, Panel } from "./fields";
 
 export function Account() {
   const t = useTranslations("Workspace");
+  const demo = useTranslations("Demo");
+  const capabilities = useDeployment();
   const locale = useLocale();
   const session = useSession();
   const cache = useQueryClient();
@@ -24,6 +26,8 @@ export function Account() {
         await apiWrite("/auth/logout", "POST");
         return;
       }
+      if (register && !capabilities.data?.registration_enabled)
+        throw new Error("Registration unavailable");
       await apiWrite(register ? "/auth/register" : "/auth/login", "POST", {
         email,
         password,
@@ -90,7 +94,7 @@ export function Account() {
             <Button
               type="button"
               variant="outline"
-              disabled={mutation.isPending}
+              disabled={mutation.isPending || !capabilities.data?.registration_enabled}
               onClick={() => {
                 setRegister(!register);
                 mutation.reset();
@@ -100,6 +104,9 @@ export function Account() {
             </Button>
           </div>
         </form>
+      )}
+      {capabilities.data?.environment === "demo" && (
+        <p className="text-sm text-muted-foreground">{demo("registrationClosed")}</p>
       )}
       {notice && <p role="status">{t("registered")}</p>}
       {mutation.error && <ErrorState error={mutation.error} />}

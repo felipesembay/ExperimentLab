@@ -4,10 +4,8 @@ import { METHOD_DOCUMENTS } from "./src/lib/method-documents";
 import createNextIntlPlugin from "next-intl/plugin";
 
 /**
- * Browser requests go to same-origin `/api/v1/*`, which Next rewrites to the API.
- * Same-origin keeps the API's HttpOnly SameSite=Lax session cookie usable without
- * cross-site CORS (ADR-0008). The target is fixed into the build's routes manifest:
- * set EXPERIMENTLAB_API_ORIGIN at `next build` time and rebuild to change it.
+ * Browser requests use the runtime Node route at /api/v1/[...path].
+ * Keep build-time validation too; no credentials are embedded in public assets.
  */
 function apiOrigin(): string {
   const raw = process.env.EXPERIMENTLAB_API_ORIGIN ?? "http://127.0.0.1:8000";
@@ -27,6 +25,8 @@ function apiOrigin(): string {
   return url.origin;
 }
 
+apiOrigin();
+
 const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
@@ -44,9 +44,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async rewrites() {
-    return [{ source: "/api/v1/:path*", destination: `${apiOrigin()}/api/v1/:path*` }];
   },
 };
 

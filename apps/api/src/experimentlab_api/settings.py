@@ -3,7 +3,7 @@
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -14,11 +14,16 @@ class Settings(BaseSettings):
         env_ignore_empty=True,
         frozen=True,
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     env: Literal["local", "dev", "demo"] = "local"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     git_sha: str | None = Field(default=None, pattern=r"^[0-9a-f]{7,40}$")
+    proxy_secret: SecretStr | None = Field(default=None, min_length=32, repr=False)
+    demo_max_pending_jobs: int = Field(default=2, ge=1, le=4)
+    demo_jobs_per_24h: int = Field(default=20, ge=1, le=100)
+
     cors_allowed_origins: Annotated[tuple[str, ...], NoDecode] = Field(
         default=("http://localhost:3000", "http://localhost:8000", "http://127.0.0.1:8000"),
         validation_alias="CORS_ALLOWED_ORIGINS",

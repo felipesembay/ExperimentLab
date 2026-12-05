@@ -13,9 +13,9 @@ Free-tier terms change often. Figures marked *verify* must be re-checked on prov
 ## Cost drivers & guards
 | Driver | Guard |
 |---|---|
-| Container RAM/CPU | Demo mode, job timeouts, per-user concurrency 1, MC replications capped in UI (≤ 20k) |
-| Postgres storage | Metadata only; results JSON compact; retention for demo uploads |
-| Object storage | Parquet zstd; curated datasets only in demo; uploads capped (20 MB / 200k rows default) |
+| Container RAM/CPU | Demo mode, job timeouts, per-user concurrency 1, demo server caps:1,000 replications /1M generated units;2,000 analysis resamples;100k rows |
+| Postgres storage | Metadata only; results JSON compact; public uploads/registration closed; global20 jobs/rolling24h |
+| Object storage | Parquet zstd; curated datasets only in demo; public uploads closed;20 MB /200k rows native default |
 | Data transfer | Serve aggregated results, not raw rows; preview limited to 100 rows |
 | LLM APIs (Phase 7) | Ollama locally; hosted providers behind `LLM_MONTHLY_BUDGET_USD` hard cap + token/cost tracking; demo caches answers per result hash |
 | Databricks | Optional only; outputs exported to Parquet and served from object storage |
@@ -23,3 +23,8 @@ Free-tier terms change often. Figures marked *verify* must be re-checked on prov
 
 ## Estimated recurring cost
 Baseline: **US$ 0/month**. Optional: LLM API usage with owner-defined cap (suggest ≤ US$ 5/month), custom domain.
+
+T2.20 owner-approved target: Vercel Hobby + Render Free + Neon Free, no payment
+method/paid resources. Provider terms and exact operational boundaries are recorded
+in [deployment.md](../architecture/deployment.md). Accounts/runtime compatibility
+and deployed smoke remain pending; no US$0 deployed service is claimed yet.

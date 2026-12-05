@@ -57,6 +57,14 @@ class SimulationService:
     def enqueue(self, actor: Actor, request: SimulationRequest) -> SimulationView:
         if actor.user_id is None or actor.read_only:
             raise ResourceNotFoundError()
+        from experimentlab_api.demo import simulation_workload
+
+        units = (
+            request.n_per_arm * 2
+            if request.scenario == "peeking"
+            else request.n_control + request.n_treatment
+        )
+        simulation_workload(request.replications, units)
         try:
             build = runtime(self.git_sha)
         except (ValueError, OSError):

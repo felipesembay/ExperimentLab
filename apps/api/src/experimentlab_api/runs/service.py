@@ -136,6 +136,16 @@ class RunService:
                 plan = ExperimentPlan.model_validate(plan_row["plan"])
                 mapping = ColumnMapping.model_validate(mapping_row["mapping"])
                 analyses = prepare(plan, mapping, request, set(version["schema"]))
+                from experimentlab_api.demo import analysis_workload
+
+                analysis_workload(
+                    version["row_count"],
+                    [
+                        a.n_resamples
+                        for a in analyses
+                        if a.method in {"bootstrap_ci", "permutation_test"}
+                    ],
+                )
                 snapshot = plan.model_dump(mode="json")
                 plan_hash = digest(snapshot)
                 if len(str(snapshot).encode()) > 32768:

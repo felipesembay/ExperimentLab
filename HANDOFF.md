@@ -2,7 +2,96 @@
 
 Last update: 2026-12-04 · Agent: Codex
 
-## Current handoff — Phase 2 / T2.19 (2026-12-04)
+## Current handoff — Phase 2 / T2.20 (2026-12-04)
+
+Owner requested T2.20 after T2.19 DONE. Read repository state/handoff/tasks/spec,
+ADR0007/0008, cost/auth/database/worker/storage/web/deployment contracts. Acceptance
+was defined before implementation in docs/architecture/deployment.md. Owner
+explicitly authorized local Vercel authentication and Hobby publication, then
+Render Free + Neon Free without payment methods/paid services. Render CLI is now authorized; owner confirmed Hobby and no payment method.
+Neon CLI OAuth connected to a Free account/organization. No paid service activated.
+
+### Implemented locally
+- Same-origin runtime Next Node proxy: HTTPS/secret required on Vercel, platform
+  client IP authenticated to the demo backend, app-cookie/header allowlists,
+  safe redirects,25-second timeout and generic unavailable errors. Secure/
+  HttpOnly cookies and exact CSRF/Origin protections preserved. Hosted4MiB body
+  cap; native21MiB includes existing20MiB multipart allowance. No browser secrets.
+- API demo transport rejects unsigned/forged direct requests except process
+  health. Public registration/uploads closed; capabilities endpoint drives EN/
+  pt-BR notices and controls. PostgreSQL transaction-locked global admission:
+  defaults2 pending and20 jobs/rolling24h, completed/failed jobs included. Demo
+  workload caps100k rows/2k resamples,1k simulation replications/1M generated units.
+  Native methods/limits, numerical tolerances and synthetic labels preserved.
+- Public non-root Python image with existing optional S3 extra, actual commit and
+  lock provenance, combined API/worker supervision, no startup migrations or
+  keep-awake traffic. Fail-closed public configuration: HTTPS origins, Secure
+  cookies, verified PostgreSQL TLS, explicit HTTPS object storage credentials.
+  Render Free blueprint and operation/deployed-smoke checklist prepared; provider provisioning in progress. Credential paths excluded from both deploy contexts.
+- Resource probe runs a real100k-row synthetic job with512MiB/no-swap/0.1CPU,
+  asserts actual HTTP health/result/provenance and reads cgroup memory peak.
+  Initial eager-import layout was OOMKilled=true (container exited1). Numerical
+  libraries now load inside the isolated job child, not the queue supervisor.
+  The original failure is retained. Repeated actual-image HTTP enqueue succeeded:
+  cgroup peak484,929,536 bytes (~462.46MiB),100k synthetic rows,0.1CPU/no swap,
+  actual HTTP health and provenance verified (197.62s including cold startup).
+  A preceding probe was correctly rejected for host/image Python patch-version
+  mismatch (3.12.13 vs3.12.16); it now enqueues through the image API, preserving
+  exact provenance checks. This is one z-test workload, not a universal benchmark.
+
+### Verified so far
+- Initial full `TEST_DATABASE_URL=<owned disposable PG16> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  passed:649 non-MC, API484 at91.37% coverage, fastMC9; strict mypy98,3 import
+  contracts, lint/format and OpenAPI drift clean. Repeated after deferred worker imports:649 non-MC (103.45s), API484
+  (100.44s) at91.33%, fastMC9 (23.08s); all lint/types/import/OpenAPI checks passed.
+- `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web check`
+  passed:299 tests/21files, lint/format/types and production build. New proxy
+  tests include forged forwarding, cookie filtering, HTTPS/secret checks,
+  unavailable/redirect failures and native uploads above the hosted allowance.
+- `PAGES_E2E_CHANNEL=chromium UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run python scripts/check_pages_e2e.py`
+  passed11 actual PostgreSQL/API/worker/production Next/Chromium flows:3 analysis,
+  5 product,3 history/documentation/settings. This verifies the Node proxy path.
+- Demo-specific checks:6 unit/startup tests +3 real-PG concurrency/daily/session/
+  CSRF/growth tests passed. System TLS root bundle exists in the public image.
+- Initial Next build rejected redundant `runtime=nodejs` with Cache Components;
+  removed the incompatible segment declaration (Node is the default), retained
+  cache configuration, repeated full frontend gate successfully.
+
+### Provider/access boundary and next steps
+- Vercel official CLI renewed the existing local OAuth session; verified account
+  `felipesembay91-9271`, workspace `felipes-projects-cdb65267`, plan Hobby. An
+  initial auto-review credential-use rejection was resolved by the owner's
+  explicit authorization; no credential values were printed or committed.
+- Current official Hugging Face docs require a paid subscription for new Docker
+  Spaces. Owner approved the documented Render Free fallback. Neon Free currently
+  advertises1GB Postgres/100CUh and5GB S3-compatible storage; endpoint/credentials, conditional/idempotent writes, verified reads and
+  read-only runtime write rejection now passed on the actual private bucket.
+  Operator credentials explicitly need both storage:read and storage:write for
+  idempotent read verification; runtime uses storage:read only. R2 subscription/Cloud Run billing are not authorized.
+- Applied plugin-management skill to offer Neon connection; official CLI fallbacks
+  were needed. Render CLI2.41.1 GitHub asset SHA256 verified; authorized workspace
+  tea-cspa8ergbbvc73bage2g and blueprint validates=true. Owner confirmed Hobby and
+  no card. Neon OAuth account/organization plan=free. Its only organization is
+  Vercel-managed, which explicitly rejected direct project creation (404 action
+  restricted); existing unrelated projects were preserved. Free resource creation
+  must use the Vercel Marketplace integration (free_v3), with no frontend env pull. Do not ask for tokens in chat. New resources now exist (not yet deployed): Vercel project
+  prj_uMRhNOYhrHMmnigTkBkGSJ35A4cJ, assigned experimentlab-six.vercel.app;
+  Neon Free free_v3 store_v1xEu7LFdJ3cLi66 / cold-wind-87864732 in Oregon.
+  Marketplace defaults to PostgreSQL18.7; actual six Alembic migrations, verified
+  TLS and restricted runtime role/grants passed on this managed version. Native
+  regression remains PG16. No user projects modified. Oregon object storage
+  returned404 region_unavailable; a separate Free Ohio object-storage project is
+  ready: store_4PGrd5uA2nNejlNj / cold-rice-16080618, branch
+  br-young-smoke-besyuaiu. Bucket experimentlab-private, HTTPS S3 contract passed;
+  only owned synthetic probe objects written and cleaned. No public application URL/deployed smoke, paid subscription,
+  push or remote CI run claimed yet. Do not mark DONE before deployed smoke.
+- Finish repeated resource/full checks, then confirm Free accounts/no payment
+  methods, provision restricted DB and private object bucket, migrate as separate
+  owner, verify S3/roles/TLS, publish actual API then frontend and run the checklist.
+  Existing native migration tooling is documented in database.md; do not send
+  migration credentials to runtime. T2.21 seeding is not started.
+
+## Previous handoff — Phase 2 / T2.19 (2026-12-04)
 
 Owner requested Docker Compose/E2E/CI. Read state/handoff/tasks/spec, database/auth/
 web/queue contracts, ADR0005/0007/0008 and bundled Next standalone/tracing guidance.

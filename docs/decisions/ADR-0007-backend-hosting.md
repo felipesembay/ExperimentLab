@@ -19,3 +19,14 @@ Hugging Face Spaces (Docker) for API + worker in one container, Neon free for Po
 
 ## Consequences
 Cold starts documented in README; demo runs in "demo mode" (curated datasets, limited uploads).
+
+## T2.20 provider recheck (2026-12-04)
+
+Owner authorized Render Free + Neon Free without adding a payment method, after
+reviewing the current Hugging Face subscription requirement for new Docker Spaces.
+Vercel Hobby authentication/account has been verified; Render/Neon accounts and
+durable object-storage access remain unconfirmed. The proposed combined process
+container still requires measured512MiB validation and deployed smoke. This is a
+provider substitution, with no change to the single engine/job architecture.
+Current terms, sources and operational checks: [deployment.md](../architecture/deployment.md).
+No paid HF subscription, Cloud Run billing or R2 subscription is authorized.

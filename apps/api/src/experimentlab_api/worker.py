@@ -261,6 +261,20 @@ class Worker:
                 stop.wait(self.settings.poll_seconds)
 
 
+def deferred_analysis(claim: Claim) -> dict[str, Any]:
+    """Load numerical libraries in the isolated child, not the queue supervisor."""
+    from experimentlab_api.runs.handler import analysis_run
+
+    return analysis_run(claim)
+
+
+def deferred_simulation(claim: Claim) -> dict[str, Any]:
+    """Keep Monte Carlo imports out of the long-lived supervisor process."""
+    from experimentlab_api.simulations.service import simulation_run
+
+    return simulation_run(claim)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="ExperimentLab PostgreSQL worker")
     parser.add_argument("--once", action="store_true", help="Recover/claim/process at most one job")
@@ -283,15 +297,12 @@ def main() -> None:
     signal.signal(signal.SIGTERM, request_stop)
     signal.signal(signal.SIGINT, request_stop)
     try:
-        from experimentlab_api.runs.handler import analysis_run
-        from experimentlab_api.simulations.service import simulation_run
-
         worker = Worker(
             engine,
             {
                 "system.ping": system_ping,
-                "analysis.run": analysis_run,
-                "simulation.run": simulation_run,
+                "analysis.run": deferred_analysis,
+                "simulation.run": deferred_simulation,
             },
             settings=settings,
         )

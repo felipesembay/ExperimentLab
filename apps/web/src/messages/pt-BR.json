@@ -630,5 +630,12 @@
         "description": "Bibliografia e verificação de fontes dos métodos implementados."
       }
     }
+  },
+  "Demo": {
+    "title": "Demonstração pública",
+    "description": "O cadastro público e os uploads estão fechados. Os cálculos prospectivos e a documentação dos métodos continuam disponíveis. Resultados sintéticos são educacionais; não são evidências experimentais reais.",
+    "limits": "Limite compartilhado: {jobs} análises enfileiradas por janela móvel de 24 horas; até {pending} jobs pendentes. Análises da demo aceitam até 100.000 linhas e 2.000 reamostragens; simulações, até 1.000 repetições e 1.000.000 de observações geradas. A hospedagem gratuita pode suspender durante a inatividade.",
+    "uploadsClosed": "Os uploads estão fechados nesta demonstração.",
+    "registrationClosed": "O cadastro público está fechado nesta demonstração. A entrada é para contas criadas pelo operador."
   }
 }
