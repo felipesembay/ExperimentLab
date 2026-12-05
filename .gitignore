@@ -51,3 +51,9 @@ out/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Generated local Compose secrets and test artifacts
+.local/
+
+# Synthetic container test artifacts
+test-artifacts/

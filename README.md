@@ -2,7 +2,7 @@
 
 **End-to-end A/B testing and causal inference platform** — design experiments, check whether they are valid, analyse them with frequentist, Bayesian and sequential methods, estimate causal and heterogeneous effects, and turn the results into business decisions you can defend.
 
-> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system and chart library implemented (T2.1–T2.14).** See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system, charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages, local Compose and container E2E/CI integration implemented (T2.1–T2.19).** See [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Why
 Most A/B testing tools stop at a p-value. ExperimentLab is built around **statistical correctness first**:
@@ -31,6 +31,21 @@ Next.js frontend (Vercel) → FastAPI API + worker (container) → PostgreSQL (m
 
 ## Stack
 Python 3.12 (uv) · NumPy · SciPy · statsmodels · pandas/Polars/DuckDB · Pydantic · FastAPI · SQLAlchemy/Alembic · PostgreSQL · Next.js/TypeScript/Tailwind/shadcn/ui · Apache ECharts · TanStack Query · next-intl · Docker · GitHub Actions. Later phases: PyMC/ArviZ, EconML/DoWhy, LightGBM/XGBoost, MLflow, Optuna, PySpark/Databricks.
+
+## Run the local web workspace (Docker Compose)
+
+```bash
+python3 scripts/compose_setup.py
+export EXPERIMENTLAB_GIT_SHA="$(git rev-parse HEAD)"
+docker compose up --build --wait
+```
+
+Open [localhost:8080](http://localhost:8080) and create a local account. Requires
+Docker/Compose v2; use `docker-compose` if installed as the standalone v2 CLI.
+API/worker/web run from locked images; PostgreSQL and uploaded objects persist in
+named volumes. `docker compose down` stops the workspace and preserves data.
+Secrets are generated locally outside Git. No cloud account or public deployment.
+Container tests and details: [Compose operation](docs/architecture/compose.md).
 
 ## Datasets
 Marketing A/B, Cookie Cats, landing page (`ab_data.csv`), Fast Food campaign, Hillstrom e-mail, Criteo Uplift v2.1. Sources, licenses and limitations: [docs/datasets/catalog.md](docs/datasets/catalog.md). Raw data is never committed.

@@ -278,6 +278,10 @@ class PostgresJobQueue:
             from experimentlab_api.runs.publication import publish
 
             publish(db, claim, result)
+        if claim.kind == "simulation.run":
+            from experimentlab_api.simulations.service import publish as publish_simulation
+
+            publish_simulation(db, claim, result)
         db.execute(
             s.jobs.update()
             .where(self._fence(claim))

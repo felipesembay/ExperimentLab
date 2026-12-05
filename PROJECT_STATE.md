@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-04 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold, design system and charts complete (T2.12–T2.14)**
+Last update: 2026-12-04 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold/design/charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages complete (T2.12–T2.18); local Compose, container E2E and CI integration complete (T2.19)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system and chart components implemented; product pages pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system, chart components and Overview/data/designer/power pages implemented; quality/frequentist and basic synthetic simulation pages implemented; history/compare, method documentation and browser/session settings implemented; local Compose/container E2E/CI integration implemented; public deployment/curated seeds remain pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -43,6 +43,15 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - T2.13 DONE: light/dark design tokens, self-hosted Geist, localized states/badges/glossary, WCAG AA token checks and axe component verification.
 - T2.14 DONE: ECharts CI/forest, prospective power, conversion and quality components, accessible tables and ten SVG snapshots; custom tooltip text escaped.
 
+- T2.15 DONE: Overview/session access, paginated public/own catalog, authenticated upload, versioned metadata/preview and explicit immutable column mapping.
+- T2.16 DONE: full plan editor, optimistic lock/reasoned versions/diff, prospective power/MDE/sample size, multi-arm/cluster sizing, curves and duration. Five real browser E2E cases passed.
+
+- T2.17 DONE: quality-first analysis reports and bounded synthetic Simulation Lab, explicit inputs/methods, real worker polling, owner isolation/provenance and EN/pt-BR accessibility. Three new and five existing browser flows passed.
+
+- T2.18 DONE: history/ordered comparison, exact replay and downloads; safe authored-method reader and browser/session settings. Web290 tests and11 real-browser flows passed;47 backend contract tests passed.
+
+- T2.19 DONE: local Compose with restricted credentials, migrations, persistent volumes and trusted gateway; standalone web packaging;12 container E2E in Chrome/Chromium and CI job configured. Full gates passed; remote CI/deployment not run.
+
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
 - Cookie Cats: 1-day retention 44.82 % vs 44.23 % (p = 0.074, Holm 0.074); 7-day retention 19.02 % vs 18.20 %, −0.82 pp (95 % CI −1.33 to −0.31 pp), p = 0.0016 (Holm 0.0031); sum_gamerounds Welch difference −1.16 rounds (95 % CI −3.72 to +1.40), p = 0.38. Quality: insufficient_information.
@@ -70,9 +79,9 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. T2.15: Overview, Data Catalog, Dataset Explorer and mapping UI; T2.16 is also unblocked.
+1. T2.20: public demo deployment, after explicit owner authorization and current provider/free-tier verification (T2.19 DONE).
 2. Continue in dependency order; deployment T2.20 still requires explicit owner authorization.
-3. Before T2.19/T2.20: decide how the API sees client IPs behind the Next `/api/v1` rewrite (trusted-proxy forwarding or edge routing), see docs/architecture/web.md.
+3. Local client-IP routing is resolved by the T2.19 gateway; verify Internet-facing proxy/TLS and shared rate limits for T2.20.
 
 ## Previous verification (T2.1, 2026-12-04)
 - `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`: lint/format clean, strict mypy
@@ -267,3 +276,67 @@ Publication update: T2.1/T2.2 are now committed and pushed; no deployment.
 - User authorized commit/push of pending tasks. Identity verified Felipe Sembay /
   GitHub felipesembay, no AI coauthor. Preview kept on127.0.0.1:13000, API18000;
   existing projects on3000/8000 untouched. No deployment.
+
+## Latest verification — T2.15/T2.16 (2026-12-04)
+- `pnpm --dir apps/web check`: lint/format/typegen/tsc,224 Vitest tests/14files and
+  production build passed (log /tmp/t215-web-final.log).
+- `uv run python scripts/check_pages_e2e.py`:5 passed in 7.6 s, production Next + real
+  API/runtime DB role + disposable PG16 + Chrome. Includes actual server conflicts,
+  CSRF rejection, logout privacy, SVG display, mobile pt-BR and real-page axe.
+- `make lint typecheck imports openapi-check`:190 Python files formatted, strict
+  mypy92files,3 import contracts and OpenAPI drift clean. API unit154 passed (3.31s).
+  No engine formulas, validation tolerances, schema or backend production code changed.
+- Development-only @playwright/test1.65.2 added for the specified E2E acceptance.
+  Runtime dependency versions unchanged. No remote publication/deployment this task.
+- `make web-preview` starts an empty disposable workspace and prints its loopback
+  URL; Ctrl+C deletes its data. Real account/data persistence requires normal API
+  configuration. See HANDOFF.md and docs/architecture/product-pages.md.
+
+
+## Latest verification — T2.17 (2026-12-04)
+
+- `make check` with disposable local PostgreSQL:634 non-MC; API469 passed with
+  91.13% coverage; fast MC9; ruff/types/import contracts/OpenAPI clean.
+- Final simulation publication checks (negative RMSE/inverted bands included):
+  `uv run pytest apps/api/tests/test_simulations.py apps/api/tests_db/test_simulation_jobs.py -q`
+  →32 passed. No statistical tolerance or engine changes.
+- Full `pnpm --dir apps/web check` with explicit local API origin:236 Vitest
+  tests/15files; lint/format/type generation/TypeScript and production build passed.
+- `uv run python scripts/check_pages_e2e.py` →3 new E2E passed (21.0s) and5
+  previous E2E passed (7.3s), realPG/API/worker/Chrome, SVG/axe/pt-BR/mobile.
+- T2.15/T2.16 existing changes preserved; no new commit, push or deployment.
+  Next authorized work would be T2.18. Full evidence and limits: HANDOFF.md.
+
+
+## Latest verification — T2.18 (2026-12-04)
+
+- Full `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web check`
+  →lint/format/type generation/TypeScript clean,290 Vitest tests/20files and
+  production build passed. Markdown sources included in server traces.
+- `uv run python scripts/check_pages_e2e.py` →11 passed (3 analysis +5 product +3
+  tracking/settings/docs), actual PostgreSQL/API/worker/Chrome; SVG/axe/pt-BR/mobile,
+  replay/downloads/equality/differences/logout isolation, preferences/session revoke
+  and unknown-document HTTP404 verified.
+- Disposable PG16 `uv run pytest apps/api/tests_db/test_run_history.py apps/api/tests_db/test_auth.py apps/api/tests/test_result_exports.py -q`
+  →47 passed (22.33s). Ruff/format/mypy97/import contracts/OpenAPI drift clean.
+- New presentation dependencies: react-markdown10.1.0/remark-gfm4.0.1; no core/API
+  schema/formula/tolerance changes. Existing local T2.15–T2.17 work preserved.
+  No commit/push/deployment. Next: T2.19; exact evidence/boundaries in HANDOFF.md.
+
+
+## Latest verification — T2.19 (2026-12-04)
+
+- Disposable PG16 `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check` →640
+  non-MC passed, API475 passed (91.19% coverage), fastMC9; lint/format/mypy97/
+  3 import contracts/OpenAPI drift clean.6 new container setup safeguard cases.
+- `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web check`
+  →290 Vitest tests/20files, lint/format/types and standalone production build passed.
+- `PAGES_E2E_CHANNEL=chromium python3 scripts/check_compose_e2e.py` →12 passed
+  against actual containers (3 analysis +5 product +3 tracking/settings/docs +1
+  restart recovery). Chrome also passed all12. Roles/IP-spoof checks and repeated
+  migration passed; owned temporary services/volumes removed. Normal Compose startup
+  without test override and packaged method reader also passed.
+- Workflow validated with official checksum-verified actionlint1.7.12; CI job
+  configured, no remote GitHub run claimed. No push or deployment performed.
+- Instructions: docs/architecture/compose.md. Local generated secrets ignored by
+  Git/build context; `.env` untouched. Existing T2.15–T2.18 local work preserved.

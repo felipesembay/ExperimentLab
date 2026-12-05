@@ -14,12 +14,18 @@ export interface ChartFormatter {
 export function createFormatter(
   locale: string,
   format: ValueFormat,
-  { digits = 2, unit }: { digits?: number; unit?: string } = {},
+  {
+    digits = 2,
+    unit,
+    significantDigits,
+  }: { digits?: number; unit?: string; significantDigits?: number } = {},
 ): ChartFormatter {
   const scale = format === "percentagePoints" || format === "percent" ? 100 : 1;
   const symbol =
     unit ?? (format === "percentagePoints" ? "pp" : format === "percent" ? "%" : "");
-  const base = { maximumFractionDigits: digits, minimumFractionDigits: digits };
+  const base = significantDigits
+    ? { maximumSignificantDigits: significantDigits }
+    : { maximumFractionDigits: digits, minimumFractionDigits: digits };
   const plain = new Intl.NumberFormat(locale, base);
   const signed = new Intl.NumberFormat(locale, { ...base, signDisplay: "exceptZero" });
   return {

@@ -341,3 +341,17 @@ Response contains `n_control, n_treatment, n_total, method: "normal_approx_unpoo
 - Secrets: env vars only; `.env.example`; gitleaks in CI.
 - Logs: structlog JSON; redaction processor for emails/tokens; no dataset rows in logs.
 - Privacy: account deletion cascades to datasets/runs; retention policy for uploads (e.g. 30 days idle in demo — to approve); LGPD/GDPR notes in docs.
+
+Product flows (T2.15/T2.16), session-aware mutations and isolated browser checks:
+[product-pages.md](product-pages.md).
+
+Quality/frequentist pages and bounded synthetic simulation jobs (T2.17):
+[analysis-pages.md](analysis-pages.md), with statistical adapter assumptions in
+[simulation-lab.md](../statistics/simulation-lab.md).
+
+History/compare/replay/export UI, public method reader and browser/session settings
+(T2.18): [tracking-pages.md](tracking-pages.md).
+
+
+Local container packaging/readiness, trusted same-origin gateway and CI E2E
+(T2.19): [compose.md](compose.md). Public deployment remains T2.20.

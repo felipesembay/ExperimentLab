@@ -1,0 +1,37 @@
+.git
+.local
+.env
+.env.*
+!.env.example
+**/node_modules
+**/.next
+**/__pycache__
+**/*.py[cod]
+.venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.hypothesis
+.coverage
+.import_linter_cache
+htmlcov
+data
+notebooks
+mlruns
+mlartifacts
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+
+# Synthetic container test artifacts
+test-artifacts/
+
+# Never send nested credentials or dataset files to the builder.
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/kaggle.json
+**/*.csv
+**/*.parquet
+**/*.xlsx

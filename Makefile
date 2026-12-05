@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck imports test test-api test-db db-upgrade api worker test-mc-fast test-mc cov schemas openapi-check check web-install web-api-types web-dev web-check
+.PHONY: install lint format typecheck imports test test-api test-db db-upgrade api worker test-mc-fast test-mc cov schemas openapi-check check web-install web-api-types web-dev web-check web-e2e web-preview compose-setup compose-e2e
 
 install:
 	uv sync
@@ -68,3 +68,19 @@ web-dev:
 # Lint (incl. hard-coded string check), format, types, Vitest, production build.
 web-check:
 	pnpm --dir apps/web check
+
+# Real browser flows in disposable local PostgreSQL/API/production web services.
+web-e2e:
+	uv run python scripts/check_pages_e2e.py
+
+# Empty disposable workspace for human review; Ctrl+C cleans owned services.
+web-preview:
+	uv run python scripts/check_pages_e2e.py --preview
+
+# Generate only local secret files; actual build SHA must be exported for Compose.
+compose-setup:
+	python3 scripts/compose_setup.py
+
+# Actual containers + managed/local Playwright browser; isolated and cleaned up.
+compose-e2e:
+	python3 scripts/check_compose_e2e.py

@@ -30,14 +30,11 @@ describe("AppShell", () => {
     );
     const nav = screen.getByRole("navigation", { name: "Navigation" });
     expect(within(nav).getByRole("link", { current: "page" })).toHaveTextContent(
-      "System status",
+      "Overview",
     );
 
     const crumbs = screen.getByRole("navigation", { name: "Breadcrumb" });
-    expect(within(crumbs).getByText("System status")).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(within(crumbs).getByText("Overview")).toHaveAttribute("aria-current", "page");
     await expectNoAxeViolations(container);
   });
 
@@ -54,7 +51,7 @@ describe("AppShell", () => {
     expect(screen.getByRole("navigation", { name: "Trilha de navegação" })).toBeVisible();
     const nav = screen.getByRole("navigation", { name: "Navegação" });
     expect(within(nav).getByRole("link", { current: "page" })).toHaveTextContent(
-      "Status do sistema",
+      "Visão geral",
     );
   });
 });

@@ -30,6 +30,7 @@ export function IntervalPlot({
   nullValue = 0,
   mde = null,
   pointwise = rows.length > 1,
+  valueSignificantDigits,
 }: {
   title: string;
   description?: ReactNode;
@@ -43,10 +44,14 @@ export function IntervalPlot({
   mde?: number | null;
   /** Show the pointwise-coverage note (default for several comparisons). */
   pointwise?: boolean;
+  valueSignificantDigits?: number;
 }) {
   const t = useTranslations("Charts");
   const locale = useLocale();
-  const fmt = useMemo(() => createFormatter(locale, format), [locale, format]);
+  const fmt = useMemo(
+    () => createFormatter(locale, format, { significantDigits: valueSignificantDigits }),
+    [locale, format, valueSignificantDigits],
+  );
   const levelPct = Math.round(level * 1000) / 10;
   const plotted = useMemo(
     () => rows.filter((r): r is IntervalRow => r.estimate !== null),

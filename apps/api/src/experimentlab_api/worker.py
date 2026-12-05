@@ -284,9 +284,16 @@ def main() -> None:
     signal.signal(signal.SIGINT, request_stop)
     try:
         from experimentlab_api.runs.handler import analysis_run
+        from experimentlab_api.simulations.service import simulation_run
 
         worker = Worker(
-            engine, {"system.ping": system_ping, "analysis.run": analysis_run}, settings=settings
+            engine,
+            {
+                "system.ping": system_ping,
+                "analysis.run": analysis_run,
+                "simulation.run": simulation_run,
+            },
+            settings=settings,
         )
         structlog.get_logger().info("worker_started")
         if args.once:

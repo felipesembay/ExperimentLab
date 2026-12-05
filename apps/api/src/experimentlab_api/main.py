@@ -30,6 +30,8 @@ from experimentlab_api.power.http import router as power_router
 from experimentlab_api.runs.http import RunBodyLimitMiddleware
 from experimentlab_api.runs.http import router as run_router
 from experimentlab_api.settings import Settings
+from experimentlab_api.simulations.http import SimulationBodyLimitMiddleware
+from experimentlab_api.simulations.http import router as simulation_router
 from experimentlab_api.storage import ObjectStorage
 
 
@@ -89,6 +91,8 @@ def create_app(
     app.include_router(power_router)
     app.include_router(run_router)
     app.include_router(experiment_router)
+    app.include_router(simulation_router)
+    app.add_middleware(SimulationBodyLimitMiddleware)
     app.add_middleware(ExperimentBodyLimitMiddleware)
     app.add_middleware(PowerBodyLimitMiddleware)
     app.add_middleware(RunBodyLimitMiddleware)

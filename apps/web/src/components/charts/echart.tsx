@@ -46,6 +46,8 @@ export function EChart({
     // resolvedTheme is a dependency so colours are re-read after a theme switch.
     void resolvedTheme;
     chart.current?.setOption(build(readDocumentChartTheme()), { notMerge: true });
+    // The host is the single named image; its data table is the text alternative.
+    host.current?.querySelector("svg")?.setAttribute("aria-hidden", "true");
   }, [build, resolvedTheme]);
 
   return (

@@ -100,3 +100,12 @@ Experiment lifecycle, hash locks, plan diffs, audit and versioned decision endpo
 
 Owner-scoped run history, side-by-side comparison, exact replay and bounded
 JSON/CSV/Markdown attachments: [run history](../../docs/architecture/run-history.md).
+
+
+## Local containers (T2.19)
+
+Root Compose uses a shared locked non-root API/worker image, separate migration
+credentials, file-backed runtime/session secrets, persistent database/objects and
+an exact trusted gateway peer. No direct API/database host port. See
+[Compose operation](../../docs/architecture/compose.md) for startup, readiness,
+proxy rules and isolated container tests. Native invocation remains supported.

@@ -1,0 +1,132 @@
+name: experimentlab
+
+x-runtime: &runtime
+  image: ${COMPOSE_PROJECT_NAME:-experimentlab}-api:local
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.api
+    args:
+      EXPERIMENTLAB_GIT_SHA: ${EXPERIMENTLAB_GIT_SHA:?Set the actual build commit (git rev-parse HEAD)}
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  tmpfs: ["/tmp:size=256m,mode=1777"]
+
+x-app-environment: &app-environment
+  POSTGRES_DB: experimentlab
+  EXPERIMENTLAB_ENV: local
+  SESSION_COOKIE_SECURE: "false"
+  EXPERIMENTLAB_OBJECT_DIR: /var/lib/experimentlab/objects
+  CORS_ALLOWED_ORIGINS: http://localhost:${COMPOSE_PORT:-8080},http://127.0.0.1:${COMPOSE_PORT:-8080}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: experimentlab_migrator
+      POSTGRES_DB: experimentlab
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets: [db_admin_password]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U experimentlab_migrator -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *runtime
+    command: [migrate]
+    environment:
+      POSTGRES_DB: experimentlab
+    secrets: [db_admin_password, db_runtime_password]
+    networks: [backend]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *runtime
+    command: [api]
+    environment: *app-environment
+    secrets: [db_runtime_password, session_secret]
+    volumes: [objects:/var/lib/experimentlab/objects]
+    networks: [backend, ingress]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, /app/docker/runtime.py, check-api]
+      interval: 5s
+      timeout: 6s
+      start_period: 15s
+      retries: 20
+    restart: unless-stopped
+
+  worker:
+    <<: *runtime
+    command: [worker]
+    environment: *app-environment
+    secrets: [db_runtime_password, session_secret]
+    volumes: [objects:/var/lib/experimentlab/objects:ro]
+    networks: [backend]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [frontend]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/en').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.gateway
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    ports: ["127.0.0.1:${COMPOSE_PORT:-8080}:8080"]
+    networks: [frontend, ingress]
+    depends_on:
+      # API discovers this peer before trusting forwarded headers. Do not wait for
+      # API health here: gateway must start to acquire a discoverable address.
+      api: {condition: service_started}
+      web: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, "wget -q -O /dev/null http://127.0.0.1:8080/api/v1/health && wget -q -O /dev/null http://127.0.0.1:8080/en"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+networks:
+  frontend: {}
+  ingress: {internal: true}
+  backend: {internal: true}
+
+volumes:
+  postgres_data: {}
+  objects: {}
+
+secrets:
+  db_admin_password:
+    file: ${COMPOSE_SECRETS_DIR:-./.local/compose}/db_admin_password
+  db_runtime_password:
+    file: ${COMPOSE_SECRETS_DIR:-./.local/compose}/db_runtime_password
+  session_secret:
+    file: ${COMPOSE_SECRETS_DIR:-./.local/compose}/session_secret

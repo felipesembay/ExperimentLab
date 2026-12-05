@@ -16,6 +16,7 @@ export function RateByVariant({
   axis,
   variants,
   level = 0.95,
+  significantDigits,
 }: {
   title: string;
   description?: ReactNode;
@@ -23,13 +24,17 @@ export function RateByVariant({
   variants: readonly VariantRate[];
   /** Confidence level of supplied intervals, if any. */
   level?: number;
+  significantDigits?: number;
 }) {
   const t = useTranslations("Charts.rate");
   const locale = useLocale();
-  const fmt = useMemo(() => createFormatter(locale, "percent", { digits: 1 }), [locale]);
+  const fmt = useMemo(
+    () => createFormatter(locale, "percent", { digits: 1, significantDigits }),
+    [locale, significantDigits],
+  );
   const tableFmt = useMemo(
-    () => createFormatter(locale, "percent", { digits: 2 }),
-    [locale],
+    () => createFormatter(locale, "percent", { digits: 2, significantDigits }),
+    [locale, significantDigits],
   );
   const count = useMemo(() => createFormatter(locale, "number", { digits: 0 }), [locale]);
   const levelPct = Math.round(level * 1000) / 10;

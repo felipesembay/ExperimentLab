@@ -1,0 +1,611 @@
+{
+  "binary": {
+    "schema_version": "1.0",
+    "method": {
+      "id": "two_proportion_ztest",
+      "name": "Two-proportion z-test",
+      "version": "1.0",
+      "reference_implementation": "statsmodels.stats.proportion.proportions_ztest"
+    },
+    "estimand": "Difference in proportions p_T \u2212 p_C (intention-to-treat)",
+    "hypotheses": {
+      "null": "p_T \u2212 p_C = 0",
+      "alternative": "p_T \u2212 p_C \u2260 0",
+      "sidedness": "two-sided"
+    },
+    "assumptions": [
+      {
+        "id": "independence",
+        "description": "Units are independent and randomized at the unit of analysis.",
+        "status": "assumed",
+        "evidence": null
+      },
+      {
+        "id": "large_sample",
+        "description": "At least 10 successes and failures per arm for the normal approximation.",
+        "status": "satisfied",
+        "evidence": "minimum cell count = 20"
+      }
+    ],
+    "arms": [
+      {
+        "key": "control",
+        "n": 100,
+        "mean": 0.2,
+        "sd": null,
+        "successes": 20,
+        "median": null
+      },
+      {
+        "key": "treatment",
+        "n": 100,
+        "mean": 0.3,
+        "sd": null,
+        "successes": 30,
+        "median": null
+      }
+    ],
+    "statistic": {
+      "name": "z",
+      "value": 1.6329931618554518,
+      "df": null
+    },
+    "p_value": 0.10247043485974941,
+    "confidence_interval": {
+      "level": 0.95,
+      "lower": -0.01921995485894243,
+      "upper": 0.21921995485894238,
+      "method": "wald_unpooled"
+    },
+    "effect_size": {
+      "name": "cohens_h",
+      "value": 0.2319842627257963,
+      "ci": null,
+      "description": "2\u00b7asin\u221ap_T \u2212 2\u00b7asin\u221ap_C"
+    },
+    "lift": {
+      "absolute": {
+        "estimate": 0.09999999999999998,
+        "ci": {
+          "level": 0.95,
+          "lower": -0.01921995485894243,
+          "upper": 0.21921995485894238,
+          "method": "wald_unpooled"
+        }
+      },
+      "relative": {
+        "estimate": 0.4999999999999998,
+        "ci": {
+          "level": 0.95,
+          "lower": -0.08403917067763411,
+          "upper": 1.4564369217235686,
+          "method": "log_ratio_delta"
+        }
+      }
+    },
+    "practical_significance": "not_assessed",
+    "diagnostics": [],
+    "warnings": [],
+    "limitations": [
+      "Normal approximation; inaccurate for small counts or proportions near 0 or 1.",
+      "Valid only if the unit of randomization equals the unit of analysis."
+    ],
+    "interpretation": null,
+    "extra": {
+      "risk_difference": 0.09999999999999998,
+      "relative_risk": 1.4999999999999998,
+      "relative_risk_ci": [0.9159608293223659, 2.4564369217235686],
+      "odds_ratio": 1.7142857142857142,
+      "odds_ratio_ci": [0.8945793467266197, 3.2850920613777155],
+      "odds_ratio_ci_method": "woolf_log"
+    },
+    "provenance": {
+      "engine_version": "0.1.0",
+      "seed": null,
+      "computed_at": "2026-12-04T19:38:36.391810Z",
+      "params": {
+        "alpha": 0.05,
+        "sidedness": "two-sided",
+        "ci_method": "wald",
+        "practical_threshold": null
+      }
+    }
+  },
+  "fisher": {
+    "schema_version": "1.0",
+    "method": {
+      "id": "fisher_exact",
+      "name": "Fisher's exact test",
+      "version": "1.0",
+      "reference_implementation": "scipy.stats.fisher_exact"
+    },
+    "estimand": "Odds ratio of success, treatment vs control (conditional MLE)",
+    "hypotheses": {
+      "null": "log OR = 0",
+      "alternative": "log OR \u2260 0",
+      "sidedness": "two-sided"
+    },
+    "assumptions": [
+      {
+        "id": "independence",
+        "description": "Units are independent.",
+        "status": "assumed",
+        "evidence": null
+      },
+      {
+        "id": "fixed_margins",
+        "description": "Inference conditions on both table margins (conservative otherwise).",
+        "status": "assumed",
+        "evidence": null
+      }
+    ],
+    "arms": [
+      {
+        "key": "control",
+        "n": 100,
+        "mean": 0.2,
+        "sd": null,
+        "successes": 20,
+        "median": null
+      },
+      {
+        "key": "treatment",
+        "n": 100,
+        "mean": 0.3,
+        "sd": null,
+        "successes": 30,
+        "median": null
+      }
+    ],
+    "statistic": {
+      "name": "sample_odds_ratio",
+      "value": 1.7142857142857142,
+      "df": null
+    },
+    "p_value": 0.14120674630517252,
+    "confidence_interval": {
+      "level": 0.95,
+      "lower": 0.8533415120932502,
+      "upper": 3.4829955028588535,
+      "method": "conditional_exact"
+    },
+    "effect_size": {
+      "name": "odds_ratio_conditional_mle",
+      "value": 1.7096592022851345,
+      "ci": {
+        "level": 0.95,
+        "lower": 0.8533415120932502,
+        "upper": 3.4829955028588535,
+        "method": "conditional_exact"
+      },
+      "description": null
+    },
+    "lift": {
+      "absolute": {
+        "estimate": 0.09999999999999998,
+        "ci": {
+          "level": 0.95,
+          "lower": -0.0202493621530134,
+          "upper": 0.21673435401778587,
+          "method": "newcombe_hybrid_score"
+        }
+      },
+      "relative": {
+        "estimate": 0.4999999999999998,
+        "ci": {
+          "level": 0.95,
+          "lower": -0.08403917067763411,
+          "upper": 1.4564369217235686,
+          "method": "log_ratio_delta"
+        }
+      }
+    },
+    "practical_significance": "not_assessed",
+    "diagnostics": [],
+    "warnings": [],
+    "limitations": [
+      "Conditional test; can be conservative for discrete data.",
+      "Odds ratio differs from relative risk unless outcomes are rare."
+    ],
+    "interpretation": null,
+    "extra": {},
+    "provenance": {
+      "engine_version": "0.1.0",
+      "seed": null,
+      "computed_at": "2026-12-04T19:38:36.398866Z",
+      "params": {
+        "alpha": 0.05,
+        "sidedness": "two-sided"
+      }
+    }
+  },
+  "welch": {
+    "schema_version": "1.0",
+    "method": {
+      "id": "welch_t",
+      "name": "Welch's t-test",
+      "version": "1.0",
+      "reference_implementation": "scipy.stats.ttest_ind"
+    },
+    "estimand": "Difference in means \u0233_T \u2212 \u0233_C (intention-to-treat)",
+    "hypotheses": {
+      "null": "\u03bc_T \u2212 \u03bc_C = 0",
+      "alternative": "\u03bc_T \u2212 \u03bc_C \u2260 0",
+      "sidedness": "two-sided"
+    },
+    "assumptions": [
+      {
+        "id": "independence",
+        "description": "Units are independent.",
+        "status": "assumed",
+        "evidence": null
+      },
+      {
+        "id": "approximate_normality_of_mean",
+        "description": "Sampling distribution of each mean approximately normal (CLT).",
+        "status": "assumed",
+        "evidence": null
+      },
+      {
+        "id": "no_equal_variance_assumption",
+        "description": "Welch does not assume equal variances.",
+        "status": "satisfied",
+        "evidence": null
+      }
+    ],
+    "arms": [
+      {
+        "key": "control",
+        "n": 30,
+        "mean": 14.5,
+        "sd": 8.803408430829505,
+        "successes": null,
+        "median": 14.5
+      },
+      {
+        "key": "treatment",
+        "n": 30,
+        "mean": 16.5,
+        "sd": 8.803408430829505,
+        "successes": null,
+        "median": 16.5
+      }
+    ],
+    "statistic": {
+      "name": "t",
+      "value": 0.8798826901281196,
+      "df": 58.0
+    },
+    "p_value": 0.38255406981493967,
+    "confidence_interval": {
+      "level": 0.95,
+      "lower": -2.5499644591343555,
+      "upper": 6.5499644591343555,
+      "method": "welch_t"
+    },
+    "effect_size": {
+      "name": "hedges_g",
+      "value": 0.22423428261182818,
+      "ci": null,
+      "description": "Standardized mean difference (pooled SD) with small-sample correction"
+    },
+    "lift": {
+      "absolute": {
+        "estimate": 2.0,
+        "ci": {
+          "level": 0.95,
+          "lower": -2.5499644591343555,
+          "upper": 6.5499644591343555,
+          "method": "welch_t"
+        }
+      },
+      "relative": {
+        "estimate": 0.13793103448275867,
+        "ci": {
+          "level": 0.95,
+          "lower": -0.19118646085822794,
+          "upper": 0.4670485298237453,
+          "method": "delta_method"
+        }
+      }
+    },
+    "practical_significance": "not_assessed",
+    "diagnostics": [
+      {
+        "id": "skewness_control",
+        "message": "Sample skewness (control)",
+        "severity": "info",
+        "value": 0.0
+      },
+      {
+        "id": "skewness_treatment",
+        "message": "Sample skewness (treatment)",
+        "severity": "info",
+        "value": 0.0
+      },
+      {
+        "id": "sd_ratio",
+        "message": "SD ratio treatment/control",
+        "severity": "info",
+        "value": 1.0
+      }
+    ],
+    "warnings": [
+      "Control mean is imprecise (CV of the mean > 10 %): delta-method relative CI may be inaccurate; prefer the bootstrap."
+    ],
+    "limitations": [
+      "Means are sensitive to outliers and heavy tails; consider the bootstrap and a rank-based analysis as complementary (different estimands).",
+      "Valid only if the unit of randomization equals the unit of analysis."
+    ],
+    "interpretation": null,
+    "extra": {
+      "cohens_d": 0.2271847336988259
+    },
+    "provenance": {
+      "engine_version": "0.1.0",
+      "seed": null,
+      "computed_at": "2026-12-04T19:38:36.400686Z",
+      "params": {
+        "alpha": 0.05,
+        "sidedness": "two-sided",
+        "equal_variances": false,
+        "practical_threshold": null
+      }
+    }
+  },
+  "rank": {
+    "schema_version": "1.0",
+    "method": {
+      "id": "mann_whitney_u",
+      "name": "Mann\u2013Whitney U test",
+      "version": "1.0",
+      "reference_implementation": "scipy.stats.mannwhitneyu"
+    },
+    "estimand": "P(Y_T > Y_C) + \u00bd\u00b7P(Y_T = Y_C) (stochastic superiority); not a difference in means",
+    "hypotheses": {
+      "null": "P(Y_T > Y_C) + \u00bdP(=) = \u00bd",
+      "alternative": "P(Y_T > Y_C) + \u00bdP(=) \u2260 \u00bd",
+      "sidedness": "two-sided"
+    },
+    "assumptions": [
+      {
+        "id": "independence",
+        "description": "Units are independent.",
+        "status": "assumed",
+        "evidence": null
+      },
+      {
+        "id": "shift_model_for_hl",
+        "description": "Hodges\u2013Lehmann CI interpretable as a location shift only if distributions differ by a shift.",
+        "status": "assumed",
+        "evidence": null
+      }
+    ],
+    "arms": [
+      {
+        "key": "control",
+        "n": 30,
+        "mean": 14.5,
+        "sd": 8.803408430829505,
+        "successes": null,
+        "median": 14.5
+      },
+      {
+        "key": "treatment",
+        "n": 30,
+        "mean": 16.5,
+        "sd": 8.803408430829505,
+        "successes": null,
+        "median": 16.5
+      }
+    ],
+    "statistic": {
+      "name": "U_treatment",
+      "value": 508.0,
+      "df": null
+    },
+    "p_value": 0.3950830936391986,
+    "confidence_interval": {
+      "level": 0.95,
+      "lower": -3.0,
+      "upper": 7.0,
+      "method": "hodges_lehmann_distribution_free"
+    },
+    "effect_size": {
+      "name": "rank_biserial",
+      "value": 0.12888888888888883,
+      "ci": null,
+      "description": "2\u00b7P(Y_T > Y_C) \u2212 1 (ties counted half)"
+    },
+    "lift": null,
+    "practical_significance": "not_assessed",
+    "diagnostics": [
+      {
+        "id": "tie_fraction",
+        "message": "Share of tied values",
+        "severity": "info",
+        "value": 0.4666666666666667
+      }
+    ],
+    "warnings": [
+      "Many ties: the Hodges\u2013Lehmann interval (no tie correction) is approximate."
+    ],
+    "limitations": [
+      "Not a test of medians or means; a significant result can arise from differences in shape or spread.",
+      "Not comparable with the mean-based lift; report both only as different estimands."
+    ],
+    "interpretation": null,
+    "extra": {
+      "common_language_effect_size": 0.5644444444444444,
+      "hodges_lehmann_shift": 2.0
+    },
+    "provenance": {
+      "engine_version": "0.1.0",
+      "seed": null,
+      "computed_at": "2026-12-04T19:38:36.401384Z",
+      "params": {
+        "alpha": 0.05,
+        "sidedness": "two-sided"
+      }
+    }
+  },
+  "bootstrap": {
+    "schema_version": "1.0",
+    "method": {
+      "id": "bootstrap_mean_difference",
+      "name": "Bootstrap CI (BCa) for mean difference",
+      "version": "1.0",
+      "reference_implementation": "scipy.stats.bootstrap"
+    },
+    "estimand": "Difference in means \u0233_T \u2212 \u0233_C",
+    "hypotheses": {
+      "null": "(interval estimation; no hypothesis test)",
+      "alternative": "(interval estimation; no hypothesis test)",
+      "sidedness": "two-sided"
+    },
+    "assumptions": [
+      {
+        "id": "independence",
+        "description": "Units are independent (iid within arm).",
+        "status": "assumed",
+        "evidence": null
+      },
+      {
+        "id": "bootstrap_consistency",
+        "description": "Sample large enough for the empirical distribution to represent the population (unreliable for very small n or extreme tails).",
+        "status": "assumed",
+        "evidence": null
+      }
+    ],
+    "arms": [
+      {
+        "key": "control",
+        "n": 30,
+        "mean": 14.5,
+        "sd": 8.803408430829505,
+        "successes": null,
+        "median": 14.5
+      },
+      {
+        "key": "treatment",
+        "n": 30,
+        "mean": 16.5,
+        "sd": 8.803408430829505,
+        "successes": null,
+        "median": 16.5
+      }
+    ],
+    "statistic": {
+      "name": "mean_difference",
+      "value": 2.0,
+      "df": null
+    },
+    "p_value": null,
+    "confidence_interval": {
+      "level": 0.95,
+      "lower": -2.2090451569750282,
+      "upper": 6.633333333333334,
+      "method": "bootstrap_bca"
+    },
+    "effect_size": null,
+    "lift": null,
+    "practical_significance": "not_assessed",
+    "diagnostics": [
+      {
+        "id": "bootstrap_standard_error",
+        "message": "Bootstrap standard error",
+        "severity": "info",
+        "value": 2.2410527460869987
+      }
+    ],
+    "warnings": [],
+    "limitations": [
+      "Coverage is approximate; BCa is second-order accurate but can be unstable for small samples or heavy tails."
+    ],
+    "interpretation": null,
+    "extra": {},
+    "provenance": {
+      "engine_version": "0.1.0",
+      "seed": 42,
+      "computed_at": "2026-12-04T19:38:36.403505Z",
+      "params": {
+        "statistic": "mean_difference",
+        "method": "BCa",
+        "n_resamples": 1000,
+        "alpha": 0.05
+      }
+    }
+  },
+  "simulation": {
+    "classification": "synthetic",
+    "confirmatory": false,
+    "parameters": {
+      "replications": 100,
+      "seed": 42,
+      "alpha": 0.05,
+      "scenario": "binary",
+      "n_control": 100,
+      "n_treatment": 100,
+      "baseline": 0.1,
+      "effect": 0.0,
+      "ci_method": "newcombe"
+    },
+    "result": {
+      "scenario": "binary_two_proportion_ztest",
+      "replications": 100,
+      "seed": 42,
+      "synthetic": true,
+      "parameters": {
+        "n_control": 100,
+        "n_treatment": 100,
+        "p_control": 0.1,
+        "effect": 0.0,
+        "alpha": 0.05,
+        "ci_method": "newcombe"
+      },
+      "estimates": [
+        {
+          "name": "rejection_rate",
+          "estimate": 0.04,
+          "mc_standard_error": 0.019595917942265423,
+          "target": 0.05,
+          "lower_band": -0.015383484153110097,
+          "upper_band": 0.1153834841531101
+        },
+        {
+          "name": "ci_coverage",
+          "estimate": 0.96,
+          "mc_standard_error": 0.019595917942265433,
+          "target": 0.95,
+          "lower_band": 0.8846165158468898,
+          "upper_band": 1.01538348415311
+        },
+        {
+          "name": "bias",
+          "estimate": -0.0036,
+          "mc_standard_error": 0.004229573610813853,
+          "target": 0.0,
+          "lower_band": -0.012688720832441559,
+          "upper_band": 0.012688720832441559
+        },
+        {
+          "name": "rmse",
+          "estimate": 0.042237424163885755,
+          "mc_standard_error": null,
+          "target": null,
+          "lower_band": null,
+          "upper_band": null
+        }
+      ],
+      "notes": []
+    },
+    "provenance": {
+      "classification": "synthetic"
+    },
+    "warnings": [
+      "Synthetic Monte Carlo output; not experimental evidence or a release decision.",
+      "Monte Carlo target bands are validation tolerances, not effect confidence intervals.",
+      "Zero estimated Monte Carlo SE at a rate of 0 or 1 does not establish certainty."
+    ]
+  }
+}

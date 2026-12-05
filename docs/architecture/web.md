@@ -8,11 +8,12 @@ Status: implemented 2026-12-04 · Code: [apps/web](../../apps/web) · Related:
 
 ## Scope
 
-Foundation only: application shell, locale routing, theme, API transport and types,
-data-fetching setup, lint/test/build gates. The single route is **System status**
-(`/{locale}`), which shows real API liveness (`GET /api/v1/health`) and versions
+Foundation includes application shell, locale routing, theme, API transport/types
+and lint/test/build gates. T2.15/T2.16 add [product pages](product-pages.md):
+Overview, catalog/explorer/mapping, experiment designer and power. **System status**
+moves to `/{locale}/status`, showing real API liveness (`GET /api/v1/health`) and versions
 (`GET /api/v1/version`). It states that liveness does not confirm database or
-worker readiness, matching the API contract. Product pages arrive with T2.15–T2.18.
+worker readiness, matching the API contract. Quality/analysis and tracking pages remain T2.17–T2.18.
 Design tokens, typography, states and educational hints: [design-system.md](design-system.md)
 (T2.13). Charts: [charts.md](charts.md) (T2.14).
 
@@ -78,13 +79,13 @@ against a probe file: all four violation kinds were reported.
   `src/lib/api/schema.d.ts`. CI fails if either is stale (`make openapi-check`
   in the engine job; regenerate-and-diff in the web job).
 - `apiGet(path)` (`src/lib/api/client.ts`) is typed from the generated `paths`
-  (parameter-free GETs for now): `credentials: "include"`, `cache: "no-store"`.
+  (path parameters are encoded; query strings use URLSearchParams): `credentials: "include"`, `cache: "no-store"`.
   Failures are `ApiError` with `kind`:
   `problem` (RFC 9457 body: status, detail, request ID shown to the user),
   `network` (no HTTP response), `unavailable` (5xx without a problem body, e.g.
   the rewrite cannot reach a stopped API: Next answers 500), `invalid_response`.
-  Aborts propagate unchanged. Mutations with CSRF/Origin are not implemented yet;
-  they belong to the first pages that write (T2.15/T2.16).
+  Aborts propagate unchanged. T2.15/T2.16 add cookie/CSRF-aware writes without
+  automatic retries or credential persistence; see product-pages.md.
 - TanStack Query: one client per browser session; `staleTime` 30 s; retries only
   network/5xx failures (max 2); never 4xx, including 429 (would deepen limits);
   mutations never retry. Health polls every 30 s.
@@ -111,3 +112,21 @@ local uvicorn API: `/` 307 → `/en` (or `/pt-BR` with a pt `Accept-Language`),
 rewritten `/api/v1/health` and `/version` returned the API JSON, localized pages
 and 404s rendered in headless Chrome, and a stopped API produced the
 `unavailable` message.
+
+T2.17 adds `/quality`, `/analysis` and `/simulation`, real-worker polling,
+quality-first reporting and synthetic Monte Carlo summaries. See
+[analysis-pages.md](analysis-pages.md) for routes, API contracts and boundaries.
+
+T2.18 completes `/history`, `/documentation` (with allowlisted method detail routes)
+and `/settings`. Repeated query parameters and bounded authenticated attachment
+transport extend the existing typed API client. Source Markdown is server-rendered
+through react-markdown/remark-gfm; monorepo file tracing includes its repository
+sources. Contracts, persistence and remaining boundaries:
+[tracking-pages.md](tracking-pages.md).
+
+
+T2.19 resolves the local rewrite/IP concern with an isolated same-origin gateway:
+`/api` goes directly to API, forwarded headers are replaced and only the discovered
+gateway peer is trusted. Standalone Next packaging includes fonts/static/method
+sources; container E2E runs in CI. See [compose.md](compose.md). Public proxy/TLS
+configuration remains part of T2.20.

@@ -5,7 +5,8 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { LoadingState } from "@/components/feedback/loading-state";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { Providers } from "@/components/providers";
@@ -35,7 +36,9 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
       <body className="min-h-full">
         <NextIntlClientProvider>
           <Providers>
-            <AppShell>{children}</AppShell>
+            <Suspense fallback={<LoadingState />}>
+              <AppShell>{children}</AppShell>
+            </Suspense>
           </Providers>
         </NextIntlClientProvider>
       </body>

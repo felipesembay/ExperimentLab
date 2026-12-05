@@ -2,7 +2,326 @@
 
 Last update: 2026-12-04 · Agent: Codex
 
-## Current handoff — Phase 2 / T2.13–T2.14 review and publication (2026-12-04)
+## Current handoff — Phase 2 / T2.19 (2026-12-04)
+
+Owner requested Docker Compose/E2E/CI. Read state/handoff/tasks/spec, database/auth/
+web/queue contracts, ADR0005/0007/0008 and bundled Next standalone/tracing guidance.
+Dependencies T2.15–T2.18 DONE. Acceptance defined before implementation in
+[compose.md](docs/architecture/compose.md). Preserve prior local work; no remote
+publication/deployment authorized or inferred. No new runtime libraries/methods.
+
+### Delivered
+- `compose.yaml`: PostgreSQL16, one-shot restricted-role/Alembic initialization,
+  API and worker sharing one frozen Python3.12 image, non-root standalone Next16/Node22
+  web runtime, same-origin non-root Nginx gateway. Only gateway loopback port
+  published. Separate frontend/ingress/backend networks; API/worker never receive
+  migration credentials. API/worker/gateway read-only roots with bounded tmpfs;
+  API writable objects and worker read-only shared objects. DB/objects persist.
+- `scripts/compose_setup.py` creates/preserves3 random local file secrets in a0700
+  directory, readable in explicitly authorized non-root containers; no `.env`
+  modification. Git/build context excludes generated secrets, nested credentials,
+  datasets and artifacts. Actual Git SHA required; source hash captures dirty
+  package code independently. No default shared passwords baked into images.
+- `docker/runtime.py`: separated credentials/URL escaping, existing role privilege/
+  membership checks, bootstrap and idempotent Alembic upgrade. No downgrade/drop.
+  API discovers exact gateway IPv4 peer(s) at startup; gateway overwrites forwarded
+  headers, no wildcard trust. Gateway service-start/API discovery order avoids
+  circular health dependency. Readiness covers DB schema access and HTTP routes;
+  worker process readiness is separately proven by real jobs, not a fake heartbeat.
+- Standalone web image copies pnpm policy before frozen install and includes fonts,
+  static assets and traced method docs in original monorepo layout. No dev install
+  in runtime. Docker base tags/tooling and operation are documented in compose.md.
+- `scripts/check_compose_e2e.py`: random owned project/secret directory/volumes,
+  builds actual images, `up --wait`, repeated migration/runtime restriction checks,
+  forged-forwarding rejection plus distinct genuine-client rate buckets. Separate
+  test override raises request/login quotas; counters reset only in its fresh DB.
+  Runs11 existing browser flows and1 explicit restart-recovery case: stop worker,
+  enqueue synthetic run, restart DB/API, retain session/queue, resume worker and
+  compute using persisted object/seed. Always redacts logs and removes own resources.
+- CI retains engine/API/web gates and adds dependent Buildx/managed-Chromium
+  container E2E with7-day failure artifacts. Official checkout/setup-node/pnpm/
+  setup-uv action runtimes updated; uv pinned0.11.7. Workflow syntax checked locally;
+  no remote run or published image is claimed. Make compose-setup/compose-e2e added.
+
+### Verification evidence
+- `TEST_DATABASE_URL=<owned disposable PG16> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  →exit0: ruff/format, strict mypy97,3 import contracts,640 non-MC passed (106.23s),
+  API475 passed (94.89s),91.19% coverage (80% gate), fastMC9 passed (21.47s),
+  OpenAPI drift clean.6 new secret/runtime startup safeguard tests passed.
+- `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web check`
+  →exit0: lint/Prettier/types,290 Vitest tests/20files, standalone production build.
+- `DOCKER_BUILDKIT=0 COMPOSE_BAKE=false python scripts/check_compose_e2e.py`
+  →Chrome:3 analysis (39.8s),5 product (9.5s),3 tracking (26.1s),1 recovery (21.5s)
+  passed against images. Runtime privileges/IP spoof checks and repeated migration
+  passed. No app source mount used. Owned test stack cleaned in finally.
+- `PAGES_E2E_CHANNEL=chromium DOCKER_BUILDKIT=0 COMPOSE_BAKE=false python scripts/check_compose_e2e.py`
+  →managed Chromium revision1255:3 analysis (37.1s),5 product (7.6s),3 tracking
+  (25.4s),1 recovery (21.4s) passed. This matches CI browser installation. Initially
+  the local managed-browser cache had an older revision; installed the exact
+  Playwright revision, retained all checks and repeated the complete suite.
+- Separate normal `docker-compose up --build --detach --wait` without test override
+  in an exclusively owned temporary project →exit0; API health and packaged method
+  reader200 verified. This stack was removed afterward, preserving other services.
+- Official actionlint1.7.12 archive SHA256 verified against release checksums;
+  `/tmp/experimentlab-actionlint .github/workflows/ci.yml` →exit0. Final diff/format
+  clean; root Docker Compose config validates. Local Compose v2.38.2 standalone
+  available; CLI plugin/Buildx absent, so legacy builder used locally. CI installs
+  Buildx and uses its normal builder. No global Docker tooling modified.
+- Real startup exposed and fixed: pnpm policy missing from install layer, unquoted
+  tmpfs commas in YAML, Nginx default temp dirs on a read-only root. Policies and
+  root restrictions were preserved. Transient502/connection-refused logs during
+  intentional restart are expected and recovered by the test; no error masked.
+
+### Operation / next
+T2.19 DONE. Quickstart: `python3 scripts/compose_setup.py`; export actual
+`EXPERIMENTLAB_GIT_SHA=$(git rev-parse HEAD)`; `docker compose up --build --wait`
+(or standalone `docker-compose`). URL http://localhost:8080; COMPOSE_PORT overrides.
+`down` preserves manual DB/object volumes and generated secrets for later startup.
+Do not treat secret regeneration as rotation. Restart API with a recreated gateway
+so its trusted peer list refreshes. Local Docker NAT can group host client IPs;
+public proxy/TLS/cookies/provider checks remain T2.20. No curated seed (T2.21),
+privacy lifecycle completion, cloud resources, push, public deployment or remote
+GitHub CI run this turn. Existing T2.15–T2.18 changes remain local and preserved.
+Next T2.20 requires explicit owner deployment authorization and provider verification.
+
+---
+
+## Previous handoff — Phase 2 / T2.18 (2026-12-04)
+
+Owner requested T2.18. Read continuity/task/spec, T2.11 history/replay/export and
+session contracts, statistical conventions/frequentist/interpretation/validation,
+ADRs0001/0008/0009, web AGENTS and installed Next page/Markdown/proxy/tracing docs.
+Dependency T2.11 DONE. Acceptance defined before implementation in
+[tracking-pages.md](docs/architecture/tracking-pages.md). Existing T2.15–T2.17 local
+work preserved. No new remote publication/deployment inferred.
+
+### Delivered
+- EN/pt-BR `/history`: newest-first20-row paging, owned experiment/status/type
+  filters and refresh,2…10 ordered selections across filters/pages, server-owned
+  input differences and exact-output metadata. Account-keyed state/query scopes;
+  quality-first RunReport details and side-by-side reports. No pooled estimate,
+  new test or independent-replication claim. Pending/failed/empty/errors explicit;
+  active detail/comparison polling stops at terminal states/read errors.
+- Existing replay endpoint accepts an empty object, no overrides/retry. New run is
+  loaded/polled and history refreshed. Successful-only JSON/CSV/Markdown downloads
+  retain original bytes/contracts, labels and provenance. Cookie/no-store transport,
+  repeated query keys preserve selection order, media/1MiB checks, safe UUID-only
+  filenames, URL revocation and surfaced failures. No source-row exports.
+- Public `/documentation` + method detail routes:9 allowlisted authored Markdown
+  specs/reference file, source SHA-256, locale-aware included links, GitHub fallback
+  for other repository links. English source labelled; no invented translation or
+  changed statistical claims. react-markdown10.1.0/remark-gfm4.0.1 justified for safe
+  CommonMark/GFM tables/lists/code; no HTML/MDX/images or unsafe URL schemes.
+  Heading anchors and keyboard-scrollable tables/code. Monorepo tracing includes
+  source docs; preserve apps/web working directory with docs two levels above.
+- `/settings`: hydration-safe persisted browser light/dark/system, EN/pt-BR route
+  navigation, real account identity/expiry, existing current-session logout and
+  explicit confirm/cancel for all-session revocation. Private query cache cleanup;
+  another isolated browser session loses access. Account email wraps on mobile.
+  Preferences are not claimed to sync across devices. No invented profile/reset,
+  OAuth/deletion/retention API controls. Existing NFR06 lifecycle work remains.
+- Found/fixed a Next streaming issue during final review: unknown docs rendered
+  not-found UI with HTTP200. A narrow locale-proxy allowlist guard now rewrites to
+  localized404 with explicit HTTP404 before streaming; dotted/encoded/extra-segment
+  cases covered. Kept the browser HTTP-status assertion; no tests weakened.
+
+### Verification evidence
+- `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web check`
+  →exit0; ESLint0 warnings, Prettier, route types/TypeScript,290 tests/20files,
+  production Next build passed.54 additional frontend cases versus T2.17.
+  Rebuild/E2E uses the same final proxy and file-tracing configuration.
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run python scripts/check_pages_e2e.py`
+  →11 passed:3 analysis,5 prior product,3 tracking/docs/settings. Real disposable
+  PG16 migrations/runtime role, API+worker+Chrome; source→replay→all3 downloaded
+  formats, matching/different-input comparisons, filters and logout isolation;
+  original method tables, recorded validation failures and local reference links;
+  persisted theme, locale/pt-BR/mobile/axe and cross-session revoke; HTTP404 checked.
+  Browser errors absent in new checked flows. Services cleaned by runner.
+- `TEST_DATABASE_URL=<owned disposable PG16> UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest apps/api/tests_db/test_run_history.py apps/api/tests_db/test_auth.py apps/api/tests/test_result_exports.py -q`
+  →47 passed (22.33s), including actual worker deterministic/bootstrap/permutation
+  replay and ownership/session/export contracts. Test PG stopped/auto-removed.
+- `uv run ruff check .`, `ruff format --check .`, `mypy` (97 files), `lint-imports`
+  (3 contracts), `scripts/export_openapi.py --check`, `git diff --check` clean.
+  No new backend route/schema, engine formula or statistical tolerance changes.
+- Existing peer warnings (ESLint10 vs old plugin ranges, Node20 types vs Vitest5)
+  predate Markdown deps; no new Markdown peer issue. Existing Starlette TestClient
+  deprecation retained. No tests skipped or errors hidden.
+
+### Next and limits
+T2.18 DONE. Next: T2.19 Docker Compose, integrated E2E smoke and CI extension.
+Preserve source docs in web runtime/container layout (monorepo tracing configured).
+No deployment; T2.20 requires owner authorization. No commit/push this turn.
+T2.15–T2.17 prior local changes remain intact. No real data or credentials added.
+
+---
+
+## Previous handoff — Phase 2 / T2.17 (2026-12-04)
+
+Owner requested the next task, T2.17. Read state/handoff/task/spec and relevant
+quality/frequentist/interpretation/validation specs, queue/reporting ADRs and web
+instructions. Dependencies T2.9/T2.14 DONE. Acceptance defined before implementation
+in docs/architecture/analysis-pages.md; existing engine simulation adapter scope in
+docs/statistics/simulation-lab.md. Preserve the pre-existing T2.15/T2.16 local work.
+No new remote publication or deployment inferred from this task request.
+
+### Delivered
+- Authenticated EN/pt-BR `/quality` and `/analysis` pages: paginated owner-scoped
+  experiment/plan and dataset/version/mapping selectors; explicit per-metric
+  methods, resampling/CI/seed/optional alpha/pre-treatment declaration; real queue
+  POST, saved-run UUID load and polling. Polling stops on terminal states/errors;
+  read failures have retry, writes have no automatic retry.
+- Quality before inference; invalid/observational/exploratory/confirmatory and
+  synthetic statuses retained. Raw vs adjusted p-values remain separate; pointwise
+  intervals, practical categories, assumptions, limitations, missing outcomes,
+  deterministic interpretations, family metadata/full contracts/provenance visible.
+  Existing plots only for finite compatible additive CIs; binary rates use engine
+  arm means. Odds ratios/ranks are not plotted as mean differences; rank CIs label
+  their separate Hodges–Lehmann shift assumption. Missing/unbounded bounds explicit.
+  No ship/release control. Significant-digit formatting prevents tiny effects/rates
+  being rounded to zero; existing chart defaults preserved.
+- `/simulation`: seeded binary, continuous normal/lognormal/Poisson Welch/Student,
+  and educational invalid unadjusted peeking scenarios. Strict combined budgets,
+  explicit generator-specific fields; synthetic/non-confirmatory warnings, MC SE,
+  reference targets/validation bands, notes and provenance. Continuous RMSE omitted
+  because the engine does not supply it. No browser statistics or new method.
+- Minimal authenticated POST/GET `/api/v1/simulations` adapter; actual16KiB JSON
+  cap; finite/strict/discriminated request checks, sample/look/test budgets, shared
+  pending-job cap. `simulation.run` uses existing worker with n_jobs=1,300s hard
+  deadline and one attempt. Frozen request/build/lock/source hashes; runtime drift
+  fails permanently. Result identity/finite rates/nonnegative RMSE/ordered bands
+  validated within existing live lease fence; compact jobs.payload+audit publish
+  atomically,64KiB cap. Owner-scoped reads never expose lease tokens. No schema,
+  new dependency, engine numerical or tolerance changes. OpenAPI/TS regenerated.
+- Real E2E runner now starts the actual worker with API-matching explicit build and
+  lock. Independent spec files reset auth-limit counters only in the runner's own
+  freshly created disposable DB; production CSRF limits remain unchanged. Cleanup
+  removes only owned services. Mobile simulation table and JSON blocks keyboard
+  focusable; actual WCAG/contrast checks pass.
+
+### Verification evidence
+- `TEST_DATABASE_URL=<owned disposable PG16> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  →ruff, formatting, mypy97 files,3 import contracts,634 non-MC passed (102.16s),
+  API469 passed (90.72s),91.13% coverage (80% gate), fastMC9 passed (22.93s),
+  OpenAPI drift clean. Full gate preceded final extra RMSE/band publication guards.
+- Final guard verification, same disposable DB:
+  `uv run pytest apps/api/tests/test_simulations.py apps/api/tests_db/test_simulation_jobs.py -q`
+  →32 passed (7.47s), including matching seeded core output for all three scenarios,
+  invalid/budget boundaries, treatment rare-count notes, CSRF/body/build/capacity,
+  owner/anonymous/foreign reads, actual worker, malformed output, stale lease and
+  atomic audit rollback. Final ruff/mypy/format/import/OpenAPI checks clean.
+- Final full web gate:
+  `EXPERIMENTLAB_API_ORIGIN=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 pnpm --dir apps/web check`
+  →exit0: lint, Prettier, route types/TypeScript,236 Vitest tests/15files and
+  production build passed (12 new cases). Actual engine-generated synthetic test fixture
+  uses counts20/100 vs30/100 and arange(30) vs arange(30)+2, bootstrap1000/seed42,
+  simulation100/seed42. No raw data committed.
+- `uv run python scripts/check_pages_e2e.py` →production build passed,3 new browser
+  cases passed (21.0s),5 prior cases passed (7.3s). Real PG16 migrations/runtime
+  role, cookies/CSRF, API, worker, Chrome, real SVG, axe/contrast, pt-BR/mobile.
+  Quality-only and confirmatory runs agree with API; polling stops; conflicting
+  synthetic assignments + explicit method override remain exploratory; Monte Carlo
+  summaries and combined-budget rejection verified. No JS errors in checked flows.
+- Earlier standalone Next compilation attempts encountered the environment's
+  local-port restriction/cache failure; the isolated runner and final full web
+  gate both built successfully with an explicit local API origin.
+  No numerical tolerances, tests or security limits were relaxed. Test setup was
+  corrected to PUT mapping and use the documented invalid assignment threshold.
+
+### Boundaries / next
+- T2.17 DONE. Next: T2.18 history/compare, rendered method documentation, settings.
+  T2.19 Compose/CI and T2.20 deployment remain pending; no public deployment.
+- API/worker require identical explicit build/lock/source, as for analysis jobs.
+  Basic simulations are educational/synthetic; no valid sequential stopping rule,
+  full Phase3 simulation suite or unsupported coverage statistic is implied.
+- Existing T2.15/T2.16 changes remain local and preserved. No commit/push performed.
+
+---
+
+## Previous handoff — Phase 2 / T2.15–T2.16 (2026-12-04)
+
+Owner requested implementation of both tasks. Starting HEAD2c696b7 contains the
+previous owner-authorized publication of T2.6–T2.14. Read state/handoff/task/spec,
+upload/auth/experiment/power contracts, power/interpretation/validation specs,
+ADR constraints, apps/web/AGENTS and installed Next page/streaming documentation.
+Dependencies T2.7/T2.14 and T2.8/T2.10 DONE. Acceptance defined before implementing
+in docs/architecture/product-pages.md. No remote push/deploy inferred for new work.
+
+### Delivered
+- Locale-aware `/` Overview with account registration/login/logout, real workspace
+  links and paginated owned experiments. `/status` retains existing diagnostics.
+- `/datasets` catalog, license/classification, authenticated CSV/Parquet multipart
+  upload; `/datasets/[id]` metadata/hash/version selection, safe bounded previews,
+  owner-only explicit roles/treatment labels/pre-treatment declarations and immutable
+  mapping history. No inference or automatic cleaning from preview data.
+- `/experiments` complete ExperimentPlan fields, primary/secondary/guardrail metrics,
+  control/allocation validation without normalization, method/sidedness/correction,
+  optional population/criteria/dates/stopping rules; create/draft edit, reasoned
+  new versions, saved-hash lock, historical plans and API-computed diff. Rejected
+  stale saves retain inputs. Locked plans read-only until explicit version creation.
+- `/power` historical assumptions, proportions/means n/power/MDE, allocation,
+  multi-arm correction/heuristic, cluster sizing, API power/effect/size/traffic curves,
+  duration and full result/assumption/warning/input metadata. No JS solver or
+  observed-result input. Fractions/relative/metric-unit axes explicit; per-point
+  curve warnings promoted above charts. Sensitivity explicitly two-arm/unclustered.
+- Shared labelled accessible controls, EN/pt-BR messages, cookie/CSRF-aware writes,
+  browser-generated multipart boundaries, encoded paths/queries, no automatic
+  write retry or credential/token persistence. Workspace query scopes include
+  session identity; login/logout cancel/remove caches and clear entered credentials.
+- Integration fixes: runtime route hooks inside Suspense for dynamic Next routes;
+  hide duplicate renderer SVG semantics under the named host, primary-button hover
+  preserves the opaque AA-tested fill, new form boundaries use tested contrast.
+- Adaptive significant-digit effect formatting prevents positive MDE values such
+  as0.005/1e-12 from displaying as zero in axes/data tables. Existing defaults
+  remain unchanged for other charts; numeric requests/results are never modified.
+  Regression checks cover both locales and the actual power-vs-effect data table.
+- Only new dependency @playwright/test1.65.2 (dev), justified by E2E acceptance;
+  no existing runtime versions, API schema, core formulas or tolerances changed.
+- scripts/check_pages_e2e.py boots a fresh no-volume PG16, runs migrations as owner,
+  serves API under app role with temporary session/storage, builds/serves real Next,
+  runs Chrome tests and cleans only its own services. --preview retains an empty
+  disposable workspace until interrupt; SIGTERM/Ctrl+C cleans it. Local-only
+  Playwright config refuses remote base URLs. make web-e2e/web-preview added.
+
+### Verification evidence
+- `pnpm --dir apps/web check` (authorized loopback access): exit0, lint/format,
+  typegen/tsc,224 tests/14 files (2.65 s) and production locale/dynamic routes built.
+  Log:/tmp/t215-web-final.log. Original chart SVG snapshots remain unchanged.
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run python scripts/check_pages_e2e.py`
+  exit0:5 E2E passed in 7.6 s. Real upload/preview/mapping and SPA logout privacy;
+  hashed pre-registration/lock/new version/diff; visitor API-equivalent power,
+  means/inversion/multi-arm/cluster sizing and actual SVG curves; mobile pt-BR;
+  invalid allocation, missing-CSRF403 and actual second-editor stale-hash409
+  preserving the form. Populated explorer/power/conflict page axe includes contrast.
+  Log:/tmp/t215-e2e-final.log. All test accounts/uploads/plans labelled synthetic.
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make lint typecheck imports openapi-check`
+  exit0:190 Python files formatted, strict mypy92files,3 import contracts kept,
+  OpenAPI current. Log:/tmp/t215-python-final.log.
+- `UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest apps/api/tests -q`
+  with loopback permission:154 passed in3.31s; existing TestClient deprecation kept.
+  Log:/tmp/t215-api-unit-final.log. First restricted run stalled at TestClient and
+  was terminated before rerunning with required loopback permissions. Full backend
+  DB/MC suites not repeated: backend/core production code unchanged; new E2E uses
+  actual PostgreSQL and runtime ownership/CSRF enforcement.
+- A test round was invalidated by concurrent builds sharing .next; reran sequentially.
+  New real-browser checks exposed/fixed primary hover contrast and duplicate SVG
+  semantics. No disabled check, relaxed tolerance, invented metric or skipped test.
+- Temporary test processes/files disappeared during implementation; replaced the
+  manual setup with the repeatable isolated runner. Successful reruns above are
+  the final evidence. Preview is separate from E2E and never uses an existing DB.
+
+### Status and continuation
+T2.15 and T2.16 DONE locally. Next T2.17; T2.18 is also dependency-unblocked.
+Product contracts/limits: docs/architecture/product-pages.md. No fabricated public
+catalog data (seeding T2.21), quality/frequentist/simulation/tracking pages before
+those tasks. Engine notices retain original English lang tags; authored UI is
+EN/pt-BR. Preview opened at http://127.0.0.1:59475/pt-BR; supervisor PID80561
+(/tmp/experimentlab-pages-preview.pid). Logs:/tmp/experimentlab-pages-preview.log.
+The supervisor owns a disposable local DB/API/web; stop it with SIGTERM to clean
+its own services, or run `make web-preview` for a fresh preview after restart.
+No real data was seeded. Normal API configuration is required for durable work.
+No new commit/push/deployment. Owner GitHub identity/no AI coauthor preserved.
+
+## Previous handoff — Phase 2 / T2.13–T2.14 review and publication (2026-12-04)
 
 Owner supplied Claude's unfinished documentation report and asked to verify the
 implementation, open frontend, correct task statuses, then commit/push all pending

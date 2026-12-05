@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { join } from "node:path";
+import { METHOD_DOCUMENTS } from "./src/lib/method-documents";
 import createNextIntlPlugin from "next-intl/plugin";
 
 /**
@@ -26,7 +28,13 @@ function apiOrigin(): string {
 }
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   cacheComponents: true,
+  // Method sources live outside apps/web; keep them in server file traces.
+  outputFileTracingRoot: join(__dirname, "../.."),
+  outputFileTracingIncludes: {
+    "/*/documentation/*": METHOD_DOCUMENTS.map((doc) => `../../docs/${doc.source}`),
+  },
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {

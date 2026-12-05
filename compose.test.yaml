@@ -1,0 +1,8 @@
+# Test-only override, used exclusively with a fresh random E2E project.
+services:
+  api:
+    environment:
+      AUTH_REQUEST_IP_LIMIT: "10000"
+      AUTH_REQUEST_USER_LIMIT: "10000"
+      AUTH_LOGIN_IP_LIMIT: "100"
+      AUTH_LOGIN_IDENTITY_LIMIT: "100"

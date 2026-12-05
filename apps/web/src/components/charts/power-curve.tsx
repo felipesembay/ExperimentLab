@@ -17,6 +17,7 @@ export function PowerCurve({
   xAxis,
   xFormat = "number",
   xDigits = 0,
+  xSignificantDigits,
   targetPower = null,
   designX = null,
 }: {
@@ -26,14 +27,19 @@ export function PowerCurve({
   xAxis: string;
   xFormat?: ValueFormat;
   xDigits?: number;
+  xSignificantDigits?: number;
   targetPower?: number | null;
   designX?: number | null;
 }) {
   const t = useTranslations("Charts.power");
   const locale = useLocale();
   const xFmt = useMemo(
-    () => createFormatter(locale, xFormat, { digits: xDigits }),
-    [locale, xFormat, xDigits],
+    () =>
+      createFormatter(locale, xFormat, {
+        digits: xDigits,
+        significantDigits: xSignificantDigits,
+      }),
+    [locale, xFormat, xDigits, xSignificantDigits],
   );
   const powerFmt = useMemo(
     () => createFormatter(locale, "percent", { digits: 0 }),

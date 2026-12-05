@@ -1,4 +1,14 @@
-import { ActivityIcon, type LucideIcon } from "lucide-react";
+import {
+  ActivityIcon,
+  LayoutDashboardIcon,
+  DatabaseIcon,
+  FlaskConicalIcon,
+  CalculatorIcon,
+  HistoryIcon,
+  BookOpenIcon,
+  SettingsIcon,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { Messages } from "next-intl";
 
@@ -26,7 +36,19 @@ export interface NavGroup {
 export const NAV_GROUPS: readonly NavGroup[] = [
   {
     key: "groupPlatform",
-    items: [{ key: "status", href: "/", icon: ActivityIcon }],
+    items: [
+      { key: "overview", href: "/", icon: LayoutDashboardIcon },
+      { key: "datasets", href: "/datasets", icon: DatabaseIcon },
+      { key: "designer", href: "/experiments", icon: FlaskConicalIcon },
+      { key: "power", href: "/power", icon: CalculatorIcon },
+      { key: "quality", href: "/quality", icon: ActivityIcon },
+      { key: "analysis", href: "/analysis", icon: CalculatorIcon },
+      { key: "simulation", href: "/simulation", icon: FlaskConicalIcon },
+      { key: "history", href: "/history", icon: HistoryIcon },
+      { key: "documentation", href: "/documentation", icon: BookOpenIcon },
+      { key: "settings", href: "/settings", icon: SettingsIcon },
+      { key: "status", href: "/status", icon: ActivityIcon },
+    ],
   },
 ];
 

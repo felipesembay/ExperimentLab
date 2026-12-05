@@ -130,11 +130,11 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 | T2.12 | Web scaffold: Next.js App Router, TS, Tailwind, shadcn/ui, next-intl, theme, layout (sidebar, breadcrumbs), OpenAPI TS types, TanStack Query | P0 | 10 | T2.1 | builds; i18n lint | Vitest | DONE |
 | T2.13 | Design system & visual identity (tokens, typography, states: loading/empty/error, educational tooltips) | P1 | 8 | T2.12 | WCAG AA contrast | axe | DONE |
 | T2.14 | Chart library (ECharts): CI plot, forest, power curve, conversion by variant, quality dashboard | P1 | 10 | T2.12 | units/legends/no truncated axes misuse | visual snapshot | DONE |
-| T2.15 | Pages: Overview, Data Catalog, Dataset Explorer, mapping UI | P1 | 10 | T2.7, T2.14 | | E2E | TODO |
-| T2.16 | Pages: Experiment Designer (pre-registration), Power Analysis | P0 | 12 | T2.8, T2.10 | | E2E | TODO |
-| T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E | TODO |
-| T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E | TODO |
-| T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI | TODO |
+| T2.15 | Pages: Overview, Data Catalog, Dataset Explorer, mapping UI | P1 | 10 | T2.7, T2.14 | | E2E | DONE |
+| T2.16 | Pages: Experiment Designer (pre-registration), Power Analysis | P0 | 12 | T2.8, T2.10 | | E2E | DONE |
+| T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E | DONE |
+| T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E | DONE |
+| T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI | DONE |
 | T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | TODO |
 | T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | | TODO |
 
@@ -261,6 +261,55 @@ passed, with no JS errors or horizontal overflow; real-page axe light/dark clean
 Backend `make check`: 602 non-MC, API437 (91.07%), fastMC9, OpenAPI drift clean.
 See HANDOFF.md, docs/architecture/design-system.md and charts.md.
 Next: T2.15 product pages; charts are components, not a separate product route.
+
+T2.15/T2.16 completion (2026-12-04): localized Overview/session access,
+paginated catalog/upload, versioned explorer and immutable role mappings; complete
+plan designer with explicit allocation/metrics/method, saved-hash lock, reasoned
+versions and server diff; prospective proportions/means sizing/power/MDE,
+multi-arm/cluster sizing, sensitivity curves and duration. No browser solver.
+New writes use current CSRF/cookies without automatic retries; workspace caches
+are cleared on account changes. Full web gate224 tests/14 files + build passed;
+5 real PostgreSQL/Chrome E2E passed (7.6 s), including stale edits, forbidden writes,
+logout isolation, actual SVGs and axe contrast. Python lint/types/import/OpenAPI
+clean; API unit154 passed. Evidence/commands: HANDOFF.md; docs/architecture/product-pages.md.
+Next T2.17 analysis pages. Preview is disposable, not deployed infrastructure.
+
+
+T2.17 completion (2026-12-04): localized quality/frequentist pages with explicit
+owned inputs/methods, durable enqueue/poll, quality-first reports, separate raw and
+adjusted p-values, compatible additive interval/rate plots, exploratory and
+synthetic flags, assumptions and provenance. Basic synthetic Simulation Lab reuses
+validated binary/continuous/peeking engine methods through bounded, owner-scoped
+jobs with fenced atomic publication; no new dependencies, schema or core formulas.
+Full backend gate634 non-MC, API469 (91.13%), fastMC9; final publication hardening32
+focused cases passed. Frontend236 tests/15files and production build; real
+PostgreSQL/API/worker/Chrome E2E3 new +5 existing passed, including axe/mobile/PT.
+Exact commands/results: HANDOFF.md; contracts: docs/architecture/analysis-pages.md
+and docs/statistics/simulation-lab.md. Next: T2.18 history/compare/docs/settings.
+
+
+T2.18 completion (2026-12-04): history filters/pagination, ordered2…10-run
+comparison with server input/equality metadata, quality-first details, exact replay
+and bounded authenticated JSON/CSV/Markdown downloads. Public method reader renders
+9 allowlisted repository Markdown documents without HTML/MDX; source hashes,
+locale-aware links, server file tracing and pre-stream HTTP404 guard. Settings
+provide browser theme/language, actual identity/expiry and confirmed all-session
+revocation. Full web gate290 tests/20files + build;11 realPG/API/worker/Chrome E2E;
+47 backend history/export/auth checks. No statistical/backend schema changes.
+Evidence: HANDOFF.md; docs/architecture/tracking-pages.md. Next: T2.19 Compose/E2E/CI.
+
+
+T2.19 completion (2026-12-04): locked non-root API/worker and standalone web images,
+PostgreSQL16, idempotent one-shot role/migration setup, persistent DB/objects,
+private file secrets and a same-origin gateway with exact trusted peer discovery.
+Isolated Compose E2E runner validates role restrictions, forged-header rejection,
+12 real-browser flows and queued-job/object/session recovery after DB/API restart.
+Normal Compose startup without test override passed. CI adds Buildx/Chromium,
+container E2E and redacted failure artifacts; actionlint1.7.12 clean. Full backend
+640 non-MC/API475 (91.19%)/fastMC9; web290/20files + standalone build; all12 E2E
+passed with Chrome and managed Chromium. Evidence: HANDOFF.md; local commands and
+boundaries: docs/architecture/compose.md. No remote CI execution/push/deployment.
+Next: T2.20 (explicit deployment authorization/provider verification), then T2.21.
 
 ---
 

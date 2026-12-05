@@ -11,7 +11,19 @@ const items = [
 
 describe("navigation model", () => {
   it("only lists routes that exist (no empty pages)", () => {
-    expect(NAV_ITEMS.map((i) => i.href)).toEqual(["/"]);
+    expect(NAV_ITEMS.map((i) => i.href)).toEqual([
+      "/",
+      "/datasets",
+      "/experiments",
+      "/power",
+      "/quality",
+      "/analysis",
+      "/simulation",
+      "/history",
+      "/documentation",
+      "/settings",
+      "/status",
+    ]);
   });
 
   it("matches the root only exactly", () => {
