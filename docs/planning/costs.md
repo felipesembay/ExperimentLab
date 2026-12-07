@@ -32,3 +32,9 @@ use separate free_v3 Neon projects (Oregon/Ohio); the object project's default D
 is unused/not polled. Render autodeploy is off; Hobby/no card confirmed by owner.
 These plans enforce the zero-paid-service baseline; idle/quota suspension is
 expected. No claim of unlimited usage or availability.
+
+T2.21 uses these same resources; no additional paid service. The public worker
+recycles its supervisor after each job to bound retained numerical-library memory.
+The revised two-job100k-row512MiB/0.1CPU probe passed with zero OOM kills; this
+is workload-specific evidence, not unlimited capacity. Catalog/license details:
+[curation.md](../architecture/curation.md).

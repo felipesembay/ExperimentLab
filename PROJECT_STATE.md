@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-07 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold/design/charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages complete (T2.12–T2.18); local Compose, container E2E/CI and public Free deployment complete (T2.19–T2.20)**
+Last update: 2026-12-07 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold/design/charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages complete (T2.12–T2.18); local Compose, container E2E/CI and public Free deployment and curated demonstration complete (T2.19–T2.21)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system, chart components and Overview/data/designer/power pages implemented; quality/frequentist and basic synthetic simulation pages implemented; history/compare, method documentation and browser/session settings implemented; local Compose/container E2E/CI integration implemented; public Vercel/Render/Neon Free demonstration deployed and smoke-tested (T2.20); curated T2.21 implementation is locally verified and awaiting publication. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system, chart components and Overview/data/designer/power pages implemented; quality/frequentist and basic synthetic simulation pages implemented; history/compare, method documentation and browser/session settings implemented; local Compose/container E2E/CI integration implemented; public Vercel/Render/Neon Free demonstration deployed and smoke-tested (T2.20); curated licensed catalog and saved synthetic examples published and verified (T2.21). Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -60,10 +60,16 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
   12 Compose E2E green. Image probe100k synthetic rows,512MiB/0.1CPU: peak484,929,536
   bytes. Actual provider versions/credentials/limits: HANDOFF.md. No paid resources.
 
-- T2.21 IN_PROGRESS: licensed/checksummed public catalog, immutable mappings,
-  non-login read-only example workspace and EN/pt-BR Overview implemented; local
-  gates green. Awaiting live seed/public smoke; then3 requested synthetic testing
-  dataframes will be generated. See HANDOFF.md and docs/architecture/curation.md.
+- T2.21 DONE: licensed CC0 Marketing full + deterministic100k sample, immutable
+  mappings, dedicated non-login curated workspace and2 saved synthetic reports,
+  EN/pt-BR Overview and actual exploratory README aggregates. Seed repeated without
+  duplicates; live previews/provenance/private isolation passed. Initial second-job
+  OOM corrected by per-job public supervisor recycling; two100k-row local jobs
+  and2 public jobs completed on first attempts. Backend653/API48890.21%/MC9,
+  web302/build, feature CI green. See HANDOFF.md for limits/evidence.
+- Requested3 synthetic testing frames exported (5000 binary/4000 continuous/1010
+  invalid quality rows), CSV+Parquet+ZIP+pandas loader, seed20261207;2 parser/
+  reproducibility tests passed. Guide: docs/datasets/synthetic-testing.md.
 
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
@@ -92,8 +98,8 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. T2.21: curated public dataset seed and README results, following completed deployed T2.20.
-2. Retain license/synthetic labels and current free-plan guards; no Cookie Cats raw-data publication.
+Phase2 is complete. Await owner direction before detailing/starting Phase3.
+Retain current free-plan guards, immutable provenance and licensing/synthetic labels.
 
 ## Previous verification (T2.1, 2026-12-04)
 - `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`: lint/format clean, strict mypy

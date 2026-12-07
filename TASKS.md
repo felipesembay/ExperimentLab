@@ -136,7 +136,7 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 | T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E | DONE |
 | T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI | DONE |
 | T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | DONE |
-| T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | | IN_PROGRESS |
+| T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | licensed catalog, saved examples, README | idempotent seed + live/browser/full gates | DONE |
 
 Phase 2 start authorized by the owner on 2026-12-04, following the completed M1.
 
@@ -321,7 +321,15 @@ persistence smoke passed, with matching source/lock/commit and engine p-value.
 Backend649/API484 (91.33%)/fastMC9; frontend299 + build;11 native browser E2E;
 remote CI47467007287 engine/web/12-case Compose E2E all green. No paid resources.
 Detailed evidence/versions/limits: HANDOFF.md; docs/architecture/deployment.md.
-Next: T2.21 (curated public dataset seed; not started).
+T2.21 completed2026-12-07: approved CC0 full/sample catalog and immutable mappings,
+disabled-login curated workspace,2 saved synthetic reports, EN/pt-BR Overview and
+exploratory README aggregates. Seed repeated without duplicates; public previews,
+provenance, private-route isolation and actual worker execution verified. Initial
+second-job OOM documented and fixed with per-job public supervisor recycling;
+two100k-row512MiB/0.1CPU image jobs and two public jobs passed attempts[1,1].
+Backend653/API488 (90.21%)/fastMC9; web302/build; CI and evidence in HANDOFF.md.
+Owner's3 additional synthetic CSV/Parquet frames generated, upload-parser tests2
+passed; see docs/datasets/synthetic-testing.md. Phase2 complete.
 
 ---
 

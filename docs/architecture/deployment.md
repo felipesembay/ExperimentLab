@@ -210,3 +210,16 @@ passed. Idle/free quota suspension remains expected; there is no keep-awake task
 Curated public data seeding is the separate next task T2.21. Detailed commands,
 resource identities, actual managed PG18.7/native PG16 distinction and evidence:
 HANDOFF.md. No paid resource/automatic upgrade was activated.
+
+## T2.21 follow-up (2026-12-07)
+
+Curated catalog and read-only saved reports are now published (frontenddf559ad).
+Backend4b82212 runs a fresh supervisor per claimed job; this corrects a documented
+second-job OOM caused by retained parent validation imports. Two consecutive100k
+synthetic-row image jobs passed under512MiB/no-swap/0.1CPU: peak499,265,536 bytes,
+zero cgroup OOM kills, attempts[1,1],302.06s including startup. Two consecutive
+public synthetic jobs also passed first attempts with exact build/numerical
+agreement. These probes cover the tested z-test workload, not every method.
+Saved curated reports retain original immutable df559ad provenance. See
+[curation](curation.md) and HANDOFF.md for seed, isolation and recovery evidence.
+Existing free-plan guards/providers remain unchanged; no paid resources added.

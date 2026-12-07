@@ -2,60 +2,63 @@
 
 Last update: 2026-12-07 · Agent: Codex
 
-## Current handoff — T2.21 / synthetic testing data (2026-12-07)
+## Current handoff — T2.20/T2.21 completed + synthetic testing data (2026-12-07)
 
-T2.20 final public-request handover is DONE (k66s2 → rvjkn, exact session/result/S3/
-source/lock/dependency/p-value verification); evidence below. Owner now explicitly
-requested finishing T2.21 and then3 synthetic dataframes for platform testing.
-Dependencies checked DONE; acceptance in docs/architecture/curation.md.
+Both tasks DONE. T2.20 public-request instance handover k66s2 → rvjkn verified
+session/result/private-S3 persistence and exact source/lock/dependencies/p-value.
+Owner authorized Free publication and requested finishing T2.21 then3 synthetic
+frames. Task dependencies were DONE; acceptance: docs/architecture/curation.md.
 
-T2.21 IN_PROGRESS: operator-only idempotent curated registration, approved CC0
-Marketing full + deterministic100k sample (seed20261207), immutable mappings and
-source/license/checksum refusal. Cookie Cats/ab_data rows not redistributed. A
-fixed synthetic reference uses a dedicated disabled-login account; bounded typed
-GET/auth/demo exposes only that curated account's saved examples, never personal
-runs/profile or write access. Overview reuses existing RunReport in EN/pt-BR;
-public catalog explains unknown allocation and post-treatment covariates. Existing
-private API routes remain authenticated. PostgreSQL constraints preserved; no new
-migration/dependency/method/tolerance change. Public Docker Python base pinned to
-the exact previously verified digest so operator/API/worker provenance matches.
+T2.21 published: commit df559ad seeded3 catalog entries/immutable mappings twice
+without duplicates: CC0 Marketing full588,101 rows, deterministic100k sample
+(PCG64 seed20261207), dedicated400-row synthetic reference. License/source checksum
+preflight passed. Cookie Cats/ab_data rows were not redistributed. Two genuine
+saved synthetic worker reports remain immutable historical df559ad snapshots.
+EN/pt-BR Overview renders them; bounded GET/auth/demo exposes no profile/storage
+URI, anonymous private run routes remain401, public mutations stay closed. No
+new dependency/migration/method/tolerance changes. Real README aggregates remain
+exploratory with unknown intended allocation and post-treatment limitations.
 
-Local full gates passed: backend652 non-MC/API487 (coverage recorded in final log),
-fastMC9, strict mypy103/import contracts/OpenAPI/lint/format; frontend302/22files +
-production build. Source preflight validated actual bronze/silver fingerprints;
-aggregate full/sample engine results generated in docs/reports/validation/
-curated-demo-2026-12-07.json and README, exploratory with unknown SRM allocation.
-No generated/raw observations or secrets staged. Next: publish frozen image, run
-explicit seed twice, configure dedicated demo owner, public read-only browser smoke,
-then mark DONE and generate3 requested synthetic dataframes/CSV/Parquet artifacts.
+The initial seed's second job recovered on attempt2 after a real512MiB OOM,
+Render event evt-dcbcu18jo6nc73dj96ig at15:21:41 UTC. Fenced publication loads
+numerical validation into the parent. Fix4b82212 recycles the public worker
+supervisor after each claimed job (--max-jobs1); API stays running, native default
+unchanged, unexpected exits still fail, fences/checks/deadlines remain intact.
+No historical result or failed attempt was overwritten. New Render deployment
+dep-dcbd4pbm8hqs73f60vsg LIVE15:38:14 UTC; two consecutive public synthetic jobs
+passed on attempts[1,1] with exact current source/lock/commit/dependencies and
+engine p-value agreement (rtol1e-10/atol1e-12). No subsequent OOM event observed.
+Private evidence: .local/deploy/public-worker-evidence.json. Public catalog smoke
+verified3 previews/mappings,2 saved reports and EN/pt-BR with zero browser errors;
+private evidence/screenshot: .local/deploy/curation-state. Frontend staysdf559ad,
+backend4b82212; curated reports intentionally retain their original provenance.
 
-Operational private credentials remain under .local/deploy (ignored0700/0600).
-Render CLI auth now .local/deploy/render-cli; current temporary binary
-/tmp/experimentlab-render. New owned PG16 validation container
-experimentlab-t221-validation (d01b4546837766c5ed68acae1d77c3a9af7a35784c10d91c3395d759c87feb0e),
-loopback port32768; stop only this owned container after checks. Previous synthetic
-cloud fixture currently retained to complete T2.20 handover; clean only its owned
-user/data/object once the new public examples are verified. Curated owner is
-stable_id("owner"), separate from the temporary/personal identities.
+Verification commands/results:
+- `TEST_DATABASE_URL=<disposable PG16 admin URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`:
+  653 non-MC (95.01s), API488 (90.21% coverage;92.25s), fastMC9 (19.88s), strict
+  mypy103/import contracts/OpenAPI/lint/format passed; /tmp/t221-worker-final.log.
+- `pnpm --dir apps/web check`:302 tests/22files, build/lint/format/types passed;
+  /tmp/t221-web-final.log. CI47851430010 passed engine/web/12-case Compose E2E.
+- `TEST_DATABASE_URL=<same disposable PG16> PYTHONPATH=apps/api/tests_db UV_CACHE_DIR=/tmp/experimentlab-uv-cache uv run pytest -p conftest deploy/resource_check.py -s`:
+  two100k-row real-image jobs under512MiB/no-swap/0.1CPU; attempts[1,1], zeroOOM,
+  peak499,265,536 bytes (~476.14MiB),1passed302.06s; /tmp/t221-sequential-memory.log.
+- `node /tmp/t221-public-check.cjs`: public read-only/browser/provenance/p-value
+  checks passed; /tmp/t221-public-check-final.log. Async catalog assertion waits
+  for rendered content. `/tmp/t221-live-worker-check.py` passed2 public jobs.
+- `uv run pytest apps/api/tests/test_synthetic_testing_data.py -q`:2passed1.01s,
+  reproducibility, intended DQ failures,6 real parser round trips, pandas loader
+  and ZIP. Ruff check/format clean for both new source files.
+- `uv run python scripts/generate_synthetic_data.py`: exported5000 binary,4000
+  continuous and1010 intentionally invalid quality rows; CSV+Parquet+ZIP+manifest+
+  pandas loader at data/synthetic/platform-tests. All explicitly synthetic, seed
+  20261207; raw outputs Git-ignored. Guide: docs/datasets/synthetic-testing.md.
 
-### T2.21 live progress / memory correction
-Commit df559ad was published to the existing Free services. Actual seed ran twice:
-3 catalog entries/mappings and2 saved synthetic reports, no duplicate jobs. Public
-Chromium EN/pt-BR catalog/preview/report checks passed; private routes stayed401.
-However Render recorded a512MiB OOM (evt-dcbcu18jo6nc73dj96ig) during the second
-job, which succeeded on recovered attempt2. Publication imports numerical code in
-the parent, so deferred handler imports did not bound consecutive jobs. Fix under
-validation: public supervisor recycles worker with --max-jobs1 after each claim,
-keeping idle polling warm and all fenced parent validations intact. Full revised
-backend gate passed653/API488 at90.21%/fastMC9. New two-job512MiB/0.1CPU/no-swap
-probe in progress, requiring attempts[1,1] and zero OOM kills. Do not mark T2.21
-DONE until measured and the fix is published. Existing curated reports are valid
-historical df559ad snapshots; no result or failed attempt was overwritten.
-
-The user's3-frame generator is prepared outside runtime packages (so it cannot
-change engine/API source fingerprints). Two tests passed for reproducibility,
-intentional DQ failures and all6 actual upload conversions/loader/archive. Final
-CSV/Parquet artifact export is pending T2.21 closure; raw outputs stay Git-ignored.
+Operational credentials remain .local/deploy (ignored0700/0600), never in Git,
+frontend or reports. Render CLI config .local/deploy/render-cli; temporary CLI
+/tmp/experimentlab-render. Temporary cloud smoke fixtures cleaned separately from
+the permanent curated workspace; append-only audit retained. No paid resources,
+keep-awake tasks or automatic upgrades. Phase2 complete; await owner direction
+before Phase3. Owned disposable PG16 container stopped after verification. Publication/CI evidence follows below.
 
 ## Previous handoff — Phase 2 / T2.20 (completed 2026-12-07)
 
