@@ -22,6 +22,7 @@ from uuid import UUID, uuid4
 import numpy as np
 import pandas as pd
 import pytest
+import sqlalchemy as sa
 from test_analysis_jobs import auth as auth
 from test_analysis_jobs import auth_database as auth_database
 from test_analysis_jobs import scenario as scenario
@@ -29,6 +30,7 @@ from test_analysis_jobs import seed
 
 from experimentlab_api.datasets.models import UploadMetadata, UploadSettings
 from experimentlab_api.datasets.service import DatasetService
+from experimentlab_api.db import schema as s
 from experimentlab_api.repositories import Repositories
 
 
@@ -141,29 +143,48 @@ def test_combined_api_worker_with_512_mib(scenario: dict, monkeypatch: pytest.Mo
                 "Cookie": f"experimentlab_session={cookie}",
                 "Content-Type": "application/json",
             }
-            with urlopen(
-                Request(
-                    api_origin + f"/api/v1/experiments/{parent['experiment']}/runs",
-                    data=json.dumps(payload).encode(),
-                    headers=headers,
-                    method="POST",
-                ),
-                timeout=25,
-            ) as response:
-                assert response.status == 202
-                run_id = json.load(response)["id"]
-            deadline = time.monotonic() + 330
-            while time.monotonic() < deadline:
-                result = scenario["client"].get(f"/api/v1/runs/{run_id}").json()
-                if result["status"] in {"succeeded", "failed", "cancelled"}:
-                    break
-                state = json.loads(
-                    subprocess.check_output(
-                        ["docker", "inspect", "--format", "{{json .State}}", name], text=True
+            # Sequential jobs exercise publication imports retained by the parent.
+            for _ in range(2):
+                with urlopen(
+                    Request(
+                        api_origin + f"/api/v1/experiments/{parent['experiment']}/runs",
+                        data=json.dumps(payload).encode(),
+                        headers=headers,
+                        method="POST",
+                    ),
+                    timeout=25,
+                ) as response:
+                    assert response.status == 202
+                    run_id = json.load(response)["id"]
+                deadline = time.monotonic() + 330
+                while time.monotonic() < deadline:
+                    result = scenario["client"].get(f"/api/v1/runs/{run_id}").json()
+                    if result["status"] in {"succeeded", "failed", "cancelled"}:
+                        break
+                    state = json.loads(
+                        subprocess.check_output(
+                            ["docker", "inspect", "--format", "{{json .State}}", name], text=True
+                        )
                     )
+                    assert state["Running"], state
+                    time.sleep(2)
+                assert result["status"] == "succeeded", result
+            with scenario["engine"].connect() as db:
+                attempts = (
+                    db.execute(
+                        sa.select(s.jobs.c.attempts).where(
+                            s.jobs.c.owner_id == scenario["actor"].user_id
+                        )
+                    )
+                    .scalars()
+                    .all()
                 )
-                assert state["Running"], state
-                time.sleep(2)
+                assert attempts == [1, 1], "Sequential jobs must succeed without recovered crashes"
+            memory_events = subprocess.check_output(
+                ["docker", "exec", name, "cat", "/sys/fs/cgroup/memory.events"], text=True
+            )
+            events = dict(line.split() for line in memory_events.splitlines())
+            assert int(events["oom_kill"]) == 0
             state = json.loads(subprocess.check_output(["docker", "inspect", name], text=True))[0]
             assert state["State"]["Running"], state["State"]
             with urlopen(f"http://127.0.0.1:{port}/api/v1/health", timeout=10) as response:
@@ -179,6 +200,8 @@ def test_combined_api_worker_with_512_mib(scenario: dict, monkeypatch: pytest.Mo
                         "synthetic": True,
                         "rows": rows,
                         "limit_mib": 512,
+                        "sequential_jobs": 2,
+                        "oom_kills": int(events["oom_kill"]),
                         "cpus": 0.1,
                         "peak_bytes": peak,
                         "status": result["status"],

@@ -122,3 +122,11 @@ fencing responsibilities without a duplicate pandas/statsmodels runtime. This
 followed an observed512MiB combined-container OOM; formulas/results are unchanged.
 Demo-only transaction-locked global admission and workload caps, public process
 supervision and the repeatable resource probe are documented in deployment.md.
+
+The public supervisor additionally uses `--max-jobs 1`: publication revalidates
+results in the parent, so handler-only lazy imports do not bound consecutive jobs.
+The worker keeps polling while idle, exits after one completed claim and is
+replaced without restarting the API. Native CLI default is unchanged. Unexpected
+worker exits remain container failures; fencing/validation/retry limits remain
+active. The sequential512MiB/0.1CPU probe requires first-attempt success and zero
+OOM kills for both jobs. See the measured finding in curation.md/HANDOFF.md.

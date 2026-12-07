@@ -121,3 +121,26 @@ def test_publication_refuses_tampered_source_before_parquet_read(tmp_path: Path)
     (bronze / "marketing_AB.csv").write_text("synthetic corrupted checksum fixture\n")
     with pytest.raises(ValueError, match="checksum mismatch"):
         artifacts(tmp_path)
+
+
+def test_bounded_supervisor_finishes_one_claim_without_losing_the_next(scenario: dict) -> None:
+    from threading import Event
+
+    from experimentlab_api.jobs import PostgresJobQueue
+    from experimentlab_api.worker import system_ping
+
+    queue = PostgresJobQueue()
+    for _ in range(2):
+        with scenario["engine"].begin() as db:
+            queue.enqueue(db, actor=scenario["actor"], kind="system.ping", payload={})
+    worker = Worker(scenario["engine"], {"system.ping": system_ping})
+    worker.run_forever(Event(), max_jobs=1)
+    with scenario["engine"].connect() as db:
+        rows = Repositories(db, actor=scenario["actor"]).jobs.list_page()
+        assert sorted(row["status"] for row in rows) == ["queued", "succeeded"]
+    worker.run_forever(Event(), max_jobs=1)
+    with scenario["engine"].connect() as db:
+        assert all(
+            row["status"] == "succeeded"
+            for row in Repositories(db, actor=scenario["actor"]).jobs.list_page()
+        )

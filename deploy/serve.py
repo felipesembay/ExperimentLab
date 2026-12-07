@@ -84,13 +84,24 @@ def main() -> int:
                 start_new_session=True,
             )
         )
-        processes.append(
-            subprocess.Popen(
-                [sys.executable, "-m", "experimentlab_api.worker"],
+
+        def worker() -> subprocess.Popen:
+            # Publication revalidates results in the parent and can load numerical
+            # libraries there. Recycle after each claimed job to release that
+            # memory before spawning another calculation; idle polling stays warm.
+            return subprocess.Popen(
+                [sys.executable, "-m", "experimentlab_api.worker", "--max-jobs", "1"],
                 start_new_session=True,
             )
-        )
-        while not stopped and all(p.poll() is None for p in processes):
+
+        processes.append(worker())
+        while not stopped and processes[0].poll() is None:
+            result = processes[1].poll()
+            if result == 0:
+                if not stopped:
+                    processes[1] = worker()
+            elif result is not None:
+                return 1  # Unexpected failure remains visible to the container host.
             time.sleep(0.2)
         return 0 if stopped else 1
     finally:

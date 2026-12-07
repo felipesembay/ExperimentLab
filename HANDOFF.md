@@ -38,6 +38,25 @@ cloud fixture currently retained to complete T2.20 handover; clean only its owne
 user/data/object once the new public examples are verified. Curated owner is
 stable_id("owner"), separate from the temporary/personal identities.
 
+### T2.21 live progress / memory correction
+Commit df559ad was published to the existing Free services. Actual seed ran twice:
+3 catalog entries/mappings and2 saved synthetic reports, no duplicate jobs. Public
+Chromium EN/pt-BR catalog/preview/report checks passed; private routes stayed401.
+However Render recorded a512MiB OOM (evt-dcbcu18jo6nc73dj96ig) during the second
+job, which succeeded on recovered attempt2. Publication imports numerical code in
+the parent, so deferred handler imports did not bound consecutive jobs. Fix under
+validation: public supervisor recycles worker with --max-jobs1 after each claim,
+keeping idle polling warm and all fenced parent validations intact. Full revised
+backend gate passed653/API488 at90.21%/fastMC9. New two-job512MiB/0.1CPU/no-swap
+probe in progress, requiring attempts[1,1] and zero OOM kills. Do not mark T2.21
+DONE until measured and the fix is published. Existing curated reports are valid
+historical df559ad snapshots; no result or failed attempt was overwritten.
+
+The user's3-frame generator is prepared outside runtime packages (so it cannot
+change engine/API source fingerprints). Two tests passed for reproducibility,
+intentional DQ failures and all6 actual upload conversions/loader/archive. Final
+CSV/Parquet artifact export is pending T2.21 closure; raw outputs stay Git-ignored.
+
 ## Previous handoff — Phase 2 / T2.20 (completed 2026-12-07)
 
 **DONE: deployed; public reads verified on the replacement API instance.** Public frontend:

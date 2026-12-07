@@ -248,7 +248,10 @@ class Worker:
         logger.warning("job_failed", error_code=code.value)
         return True
 
-    def run_forever(self, stop: Event) -> None:
+    def run_forever(self, stop: Event, *, max_jobs: int | None = None) -> None:
+        if max_jobs is not None and max_jobs < 1:
+            raise ValueError("max_jobs must be positive")
+        completed = 0
         logger = structlog.get_logger()
         while not stop.is_set():
             try:
@@ -257,7 +260,11 @@ class Worker:
                 # The durable lease is recovered after DB availability returns.
                 logger.error("worker_database_error")
                 worked = False
-            if not worked:
+            if worked:
+                completed += 1
+                if max_jobs is not None and completed >= max_jobs:
+                    return
+            else:
                 stop.wait(self.settings.poll_seconds)
 
 
@@ -277,8 +284,12 @@ def deferred_simulation(claim: Claim) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="ExperimentLab PostgreSQL worker")
-    parser.add_argument("--once", action="store_true", help="Recover/claim/process at most one job")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--once", action="store_true", help="Recover/claim/process at most one job")
+    mode.add_argument("--max-jobs", type=int, help="Keep polling, then exit after this many claims")
     args = parser.parse_args()
+    if args.max_jobs is not None and args.max_jobs < 1:
+        parser.error("--max-jobs must be positive")
     configure_logging(Settings().log_level)
     settings = WorkerSettings()
     database = DatabaseSettings()
@@ -310,7 +321,7 @@ def main() -> None:
         if args.once:
             worker.run_once(stop)
         else:
-            worker.run_forever(stop)
+            worker.run_forever(stop, max_jobs=args.max_jobs)
     finally:
         engine.dispose()
 
