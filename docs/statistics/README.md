@@ -10,5 +10,6 @@ Each method gets a spec **before** implementation, with: theory, mathematical fo
 | [data-quality.md](data-quality.md) | Integrity checks, SRM, SMD balance, severity rules | 1 | Implemented |
 | [validation-protocol.md](validation-protocol.md) | Reference & Monte Carlo acceptance criteria (pre-registered tolerances) | 1 | Active (2 recorded failures) |
 | [interpretation-rules.md](interpretation-rules.md) | Allowed / forbidden phrasings for templates | 1 | Implemented |
+| [multi-arm.md](multi-arm.md) | Classical/Welch ANOVA and Kruskal–Wallis omnibus inference | 3 | Implemented and validated (T3.1) |
 | bayesian.md, sequential.md, variance-reduction.md | | 3 | Not started |
 | causal.md, uplift.md | | 4–5 | Not started |

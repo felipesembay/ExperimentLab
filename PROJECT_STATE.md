@@ -1,6 +1,6 @@
 # Project State
 
-Last update: 2026-12-07 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold/design/charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages complete (T2.12–T2.18); local Compose, container E2E/CI and public Free deployment and curated demonstration complete (T2.19–T2.21)**
+Last update: 2026-12-07 · Current phase: **3 — advanced experimentation. T3.0 planning and T3.1 omnibus engine completed locally; current focus: owner-requested UX comparison. Phase2 complete and deployed.**
 
 ## Summary
 Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system, chart components and Overview/data/designer/power pages implemented; quality/frequentist and basic synthetic simulation pages implemented; history/compare, method documentation and browser/session settings implemented; local Compose/container E2E/CI integration implemented; public Vercel/Render/Neon Free demonstration deployed and smoke-tested (T2.20); curated licensed catalog and saved synthetic examples published and verified (T2.21). Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
@@ -71,6 +71,26 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
   invalid quality rows), CSV+Parquet+ZIP+pandas loader, seed20261207;2 parser/
   reproducibility tests passed. Guide: docs/datasets/synthetic-testing.md.
 
+## Current UX work
+
+Owner requested clearer UI, pt-BR reports and a dedicated entry screen instead of
+showing all tools before login. Chosen style: light with restrained blue. UX.1
+comparison prototype DONE locally (http://127.0.0.1:13100), no production changes;
+5 Chromium desktop/mobile/axe states passed, exact validated synthetic numbers,
+no credential collection or API calls. Lovable found/suggested but not connected.
+See docs/architecture/ux-review.md; next UX.2/UX.3 after reviewing the comparison.
+
+## Phase 3 progress
+
+- T3.0 DONE:21-task/150-hour detailed backlog, dependencies, acceptance and M3
+  gate; owner authorized 2026-12-07. Final Phase2 CI 47857919627 all green.
+- T3.1 DONE locally: Welch/classical one-way ANOVA and Kruskal–Wallis engine
+  contracts, explicit hypotheses/assumptions and unavailable-degeneracy handling.
+  Spec written before code.80 new unit/reference cases;6 MC checks (4k/20k per
+  method) passed. Full gate735 non-MC/core99%, API49090.21%; no dependency/API/UI
+  changes or deployment. Evidence/report: HANDOFF.md; statistical multi-arm spec.
+- T3.2 TODO next: declared post-hoc families (Tukey–Kramer/Games–Howell/Dunn).
+
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
 - Cookie Cats: 1-day retention 44.82 % vs 44.23 % (p = 0.074, Holm 0.074); 7-day retention 19.02 % vs 18.20 %, −0.82 pp (95 % CI −1.33 to −0.31 pp), p = 0.0016 (Holm 0.0031); sum_gamerounds Welch difference −1.16 rounds (95 % CI −3.72 to +1.40), p = 0.38. Quality: insufficient_information.
@@ -98,7 +118,8 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-Phase2 is complete. Await owner direction before detailing/starting Phase3.
+Phase 3 authorized 2026-12-07. T3.0 planning DONE; T3.1 omnibus engine DONE locally.
+See TASKS.md and docs/planning/phase3.md; Next statistical task: T3.2 post-hoc families; current focus is the UX review.
 Retain current free-plan guards, immutable provenance and licensing/synthetic labels.
 
 ## Previous verification (T2.1, 2026-12-04)

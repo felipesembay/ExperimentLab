@@ -1,0 +1,103 @@
+{
+  "classification": "synthetic",
+  "date": "2026-12-07",
+  "base_commit": "e847222251b8c518827bb077d35ceb48c9616c8f",
+  "working_tree_implementation": true,
+  "source_sha256": {
+    "packages/core/src/experimentlab/stats/multi_arm.py": "444e62eb28fff246ee1d851366cc1b0019143027cc49ac4ba94bc3efc23c0d37",
+    "packages/core/src/experimentlab/stats/__init__.py": "2ff78fc88c25a269b2f1a3779a61412fa6c5f6a71ec67978a019684f97eebcdc",
+    "packages/core/tests/montecarlo/test_multi_arm_mc.py": "e553ee38d5781f0b6e646132928874b4d4597ad90fc9409813fb6eb2d7d95a19"
+  },
+  "python": "3.12.13",
+  "platform": "Linux-6.14.0-33-generic-x86_64-with-glibc2.39",
+  "logical_cpus": 16,
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0",
+    "pydantic": "2.14.4"
+  },
+  "criterion": "alpha 0.05 plus/minus 3*sqrt(0.05*0.95/R), predeclared in multi-arm.md",
+  "command": "uv run pytest packages/core/tests/montecarlo/test_multi_arm_mc.py -q --junitxml=/tmp/t31-mc.xml -o junit_family=legacy",
+  "elapsed_test_seconds": 70.68,
+  "scenarios": [
+    {
+      "scenario": "classical",
+      "seed": 301,
+      "replications": 4000,
+      "rejected": 225,
+      "rejection_rate": 0.05625,
+      "null_mc_standard_error": 0.0034460121880225555,
+      "lower_band": 0.03966196343593234,
+      "upper_band": 0.060338036564067665,
+      "classification": "synthetic",
+      "passed": true
+    },
+    {
+      "scenario": "welch",
+      "seed": 302,
+      "replications": 4000,
+      "rejected": 188,
+      "rejection_rate": 0.047,
+      "null_mc_standard_error": 0.0034460121880225555,
+      "lower_band": 0.03966196343593234,
+      "upper_band": 0.060338036564067665,
+      "classification": "synthetic",
+      "passed": true
+    },
+    {
+      "scenario": "rank",
+      "seed": 303,
+      "replications": 4000,
+      "rejected": 219,
+      "rejection_rate": 0.05475,
+      "null_mc_standard_error": 0.0034460121880225555,
+      "lower_band": 0.03966196343593234,
+      "upper_band": 0.060338036564067665,
+      "classification": "synthetic",
+      "passed": true
+    },
+    {
+      "scenario": "classical",
+      "seed": 301,
+      "replications": 20000,
+      "rejected": 1036,
+      "rejection_rate": 0.0518,
+      "null_mc_standard_error": 0.0015411035007422442,
+      "lower_band": 0.04537668949777327,
+      "upper_band": 0.054623310502226734,
+      "classification": "synthetic",
+      "passed": true
+    },
+    {
+      "scenario": "welch",
+      "seed": 302,
+      "replications": 20000,
+      "rejected": 961,
+      "rejection_rate": 0.04805,
+      "null_mc_standard_error": 0.0015411035007422442,
+      "lower_band": 0.04537668949777327,
+      "upper_band": 0.054623310502226734,
+      "classification": "synthetic",
+      "passed": true
+    },
+    {
+      "scenario": "rank",
+      "seed": 303,
+      "replications": 20000,
+      "rejected": 1081,
+      "rejection_rate": 0.05405,
+      "null_mc_standard_error": 0.0015411035007422442,
+      "lower_band": 0.04537668949777327,
+      "upper_band": 0.054623310502226734,
+      "classification": "synthetic",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Calibration only for declared independent null regimes; no pairwise, cluster or optional-stopping guarantees.",
+    "No omnibus treatment effect or CI is estimated.",
+    "Elapsed duration includes concurrent local regression work; not a capacity benchmark."
+  ]
+}

@@ -1,7 +1,7 @@
 # Tasks
 
 Status values: `TODO` · `IN_PROGRESS` · `BLOCKED` · `REVIEW` · `DONE`. Priority: P0 (critical path) · P1 (required for milestone) · P2 (nice to have).
-Phases 1–2 are detailed; Phases 3–9 are epic-level and get detailed at phase start. Effort in hours.
+Phases 1–3 are detailed; Phases 4–9 remain epic-level until their phase starts. Effort in hours.
 
 Each task: **ID · Title** — Priority · Effort · Depends · Status · Epic / User story · Acceptance · Files · Tests.
 
@@ -333,11 +333,69 @@ passed; see docs/datasets/synthetic-testing.md. Phase2 complete.
 
 ---
 
-## Phases 3–9 — epic-level (detailed at phase start)
+## UX comparison — owner request 2026-12-07
+
+Additional work outside the 150-hour statistical backlog. Owner selected light
+surfaces, restrained blue and a guided journey. Findings, comparison and Lovable
+brief: [ux-review.md](docs/architecture/ux-review.md).
+
+| ID | Title | Depends | Acceptance | Status |
+|---|---|---|---|---|
+| UX.1 | Interactive UI comparison prototype | T2.12–T2.21 DONE, owner request | Separate entry/demo/workspace, no guest sidebar, guided stages and pt-BR synthetic report; desktop/mobile/browser/axe checks | DONE |
+| UX.2 | Apply chosen entry/navigation/experiment UX in Next.js | UX.1, reviewed design | Session-aware shell and protected routes; contextual journey; EN/pt-BR, keyboard/mobile and real API/browser regression | TODO |
+| UX.3 | Localized presentation of saved results | UX.2, T2.9 DONE | pt-BR conclusions/diagnostics/method labels; retain immutable raw results/provenance; deterministic interpretation and numerical/locale regression | TODO |
+
+UX.1 is a standalone local comparison, not production authentication or analysis.
+Lovable integration found but not yet connected; no Lovable build claimed. Local
+prototype: docs/prototypes/ux-review; browser evidence: HANDOFF.md. Existing T3.1
+working-tree implementation preserved; no production deployment or engine changes.
+
+---
+
+## Phase 3 — Advanced experimentation (≈150 h)
+
+Owner authorized phase start2026-12-07. M2 is DONE: T2.1–T2.21 DONE and
+GitHub CI 47857919627 passed engine/web/12-case Compose E2E. Detailed scope and
+M3 exit criteria: [phase3.md](docs/planning/phase3.md). Prior phases remain
+backward compatible; each statistical spec and validation grid precedes its code.
+
+| ID | Title | Priority | h | Depends | Acceptance / tests | Status |
+|---|---|---|---:|---|---|---|
+| T3.0 | Phase scope, dependency order and M3 gate | P0 | 2 | M2, owner authorization | Complete backlog, explicit scientific/release gates; documentation links valid | DONE |
+| T3.1 | A/B/n omnibus engine | P0 | 6 | T3.0, T1.5, T1.7 | ANOVA/Welch/Kruskal–Wallis AnalysisResult; assumptions, degeneracy, reference and null MC validation; multi-arm spec | DONE |
+| T3.2 | A/B/n post-hoc families | P0 | 8 | T3.1 | Tukey–Kramer/Games–Howell/Dunn with declared families, adjusted p-values and simultaneous-vs-pointwise CI labels; reference/FWER MC | TODO |
+| T3.3 | Equivalence and non-inferiority | P1 | 7 | T3.0, T1.4, T1.5 | Predeclared scale/margins/direction; TOST and NI with compatible CIs; boundary-null/reference/MC tests | TODO |
+| T3.4 | Cluster-robust inference | P0 | 10 | T3.0, T1.5 | CR2 and wild cluster bootstrap spec; cluster-level assignment checks, few-cluster diagnostics, seeded reference/coverage/type-I validation | TODO |
+| T3.5 | Ratio metrics with delta method | P1 | 6 | T3.0, T1.5 | Per-unit numerator/denominator covariance, denominator guards, declared estimand; analytic/reference and MC coverage | TODO |
+| T3.6 | CUPED and regression adjustment | P0 | 8 | T3.0, T1.5 | Pretreatment-only covariates, explicit adjustment estimand/SE and singularity guards; reference, bias/coverage and variance MC | TODO |
+| T3.7 | Bayesian conjugate binary model | P0 | 6 | T3.0, T1.4 | Beta-Binomial priors/posteriors, credible intervals, superiority/ROPE/loss; analytic/quadrature/reference validation | TODO |
+| T3.8 | Bayesian conjugate continuous model | P1 | 6 | T3.7, T1.5 | Declared continuous likelihood/prior, posterior/credible intervals, superiority/loss; analytic and simulation validation | TODO |
+| T3.9 | Optional PyMC dependency spike | P1 | 3 | T3.0 | Python3.12/NumPy compatibility + import isolation matrix; no heavy dependency in core/default public image | TODO |
+| T3.10 | PyMC inference and diagnostics | P1 | 8 | T3.8, T3.9 | Lazy optional model, seed, chains, convergence/ESS/divergence gates, prior sensitivity and safe unavailable results; diagnostic/reference tests | TODO |
+| T3.11 | Group-sequential design | P0 | 10 | T3.0, T1.3 | Predeclared information fractions, OBF/Pocock-style Lan–DeMets spending, correlated-look boundaries; reference and crossing MC | TODO |
+| T3.12 | Always-valid sequential inference | P0 | 10 | T3.11 | Model-specific mSPRT and confidence sequences with explicit guarantees/support; optional-stopping MC and reference validation | TODO |
+| T3.13 | Advanced simulation scenarios | P1 | 8 | T3.4, T3.6, T3.12 | Seeded clusters, seasonality, confounding/HTE teaching scenarios, repeated-look comparisons; MC uncertainty/workload budgets | TODO |
+| T3.14 | Advanced run contracts/API/worker | P0 | 10 | T3.2–T3.8, T3.10–T3.12 | Versioned method-specific inputs/results, locked-plan compatibility, sequential state/audit, owner isolation, replay/export and bounded resources; real-PG/worker tests | TODO |
+| T3.15 | Advanced frequentist/designer UI | P1 | 8 | T3.14 | Existing pages expose explicit A/B/n, TOST/NI, cluster/ratio/CUPED; quality/plan safeguards, EN/pt-BR and accessibility E2E | TODO |
+| T3.16 | Bayesian and sequential UI | P1 | 10 | T3.14 | Functional Bayesian/Sequential pages, diagnostics/prior sensitivity and monitoring history; no p/posterior confusion; EN/pt-BR/E2E | TODO |
+| T3.17 | Advanced Simulation Lab UI | P1 | 6 | T3.13, T3.14 | Existing lab exposes verified scenarios/uncertainty, clear synthetic labels, limits and E2E | TODO |
+| T3.18 | Dataset license review and ingestion | P1 | 6 | T3.0 | Verify Fast Food/ab_data redistribution, manifests/checksums/mappings/notebooks; no redistribution if unknown, synthetic quality fallback | TODO |
+| T3.19 | Excel/JSON ingestion | P1 | 6 | T3.0, T2.7 | Justified parser dependency, bounded supported formats, explicit schemas, same immutable upload/storage/security contracts; adversarial parser tests | TODO |
+| T3.20 | M3 validation, documentation and release | P0 | 6 | T3.1–T3.19 | Full reference/MC report, compatible API/UI/replay/export, security/a11y/container gates and measured resource matrix; deploy only within owner authorization | TODO |
+
+T3.0–T3.1 completed locally 2026-12-07. Acceptance/spec precedes implementation;
+80 new unit/reference cases and6 fixed-seed fast/full null MC cases passed.
+Full regression735 non-MC (core99%), API490 (90.21%), lint/format/types/imports/
+OpenAPI green; final fast subset/evidence in HANDOFF.md. No new dependency,
+API/UI integration or deployment. Next T3.2. Numerical report:
+[Multi-arm validation](docs/reports/validation/multi-arm-2026-12-07.md).
+
+---
+
+## Phases 4–9 — epic-level (detailed at phase start)
 
 | ID | Epic | Content | Est. h |
 |---|---|---|---|
-| T3.x | E3/E11/E12/E13/E5 | A/B/n family + post-hoc; TOST/non-inferiority; cluster-robust (CR2, wild cluster bootstrap); delta method ratio metrics; Bayesian (conjugate + PyMC, diagnostics, ROPE, expected loss, prior sensitivity); sequential (OBF/Pocock via Lan–DeMets, mSPRT, confidence sequences, MC validation); CUPED/regression adjustment with pre-treatment guard; advanced simulation; Fast Food & ab_data (after license check); Excel/JSON ingestion | 150 |
 | T4.0 | E14 | Dependency spike EconML/DoWhy compatibility matrix | 4 |
 | T4.x | E14 | Estimands, PSM, IPW, AIPW, DML; overlap/balance/sensitivity diagnostics; synthetic confounded benchmarks; Causal Inference page | 91 |
 | T5.0 | E15 | Dependency spike (CausalML, scikit-uplift test-only, GBMs, MLflow, Optuna) | 4 |

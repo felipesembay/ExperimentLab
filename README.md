@@ -2,7 +2,7 @@
 
 **End-to-end A/B testing and causal inference platform** — design experiments, check whether they are valid, analyse them with frequentist, Bayesian and sequential methods, estimate causal and heterogeneous effects, and turn the results into business decisions you can defend.
 
-> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system, charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages, local Compose and container E2E/CI integration and public Free deployment and curated examples implemented (T2.1–T2.21).** See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system, charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages, local Compose and container E2E/CI integration and public Free deployment and curated examples implemented (T2.1–T2.21).** See [PROJECT_STATE.md](PROJECT_STATE.md). Phase 3 has started: [detailed plan](docs/planning/phase3.md), with omnibus ANOVA/Welch/Kruskal–Wallis implemented and validated in the core engine (T3.1); web integration follows later tasks.
 
 ## Public demo
 

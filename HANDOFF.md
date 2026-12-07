@@ -2,7 +2,90 @@
 
 Last update: 2026-12-07 · Agent: Codex
 
-## Current handoff — T2.20/T2.21 completed + synthetic testing data (2026-12-07)
+## Current handoff — UX comparison (2026-12-07)
+
+Owner disliked the frontend, specifically English results, confusing layout and
+product sidebar before login; requested a Lovable-style comparison. Explicit
+preference: light surfaces, restrained blue and a guided flow. This steers current
+work to UX; T3.0/T3.1 uncommitted code/docs remain preserved without numerical edits.
+Dependencies T2.12–T2.21 DONE. UX.1 DONE (comparison artifact); UX.2/UX.3 TODO.
+Findings/production follow-up/Lovable brief: docs/architecture/ux-review.md.
+
+Standalone source: docs/prototypes/ux-review/index.html + README. Local server
+http://127.0.0.1:13100, process session 2083. Entry has no product sidebar;
+explicit separate synthetic demo; workspace navigation Home/Experiments/Data;
+Plan→Data→Validate→Results, Portuguese report with expandable technical detail.
+No real login, credential collection, upload, analysis, persistence or outbound
+requests. Numbers exactly match existing validated synthetic binary fixture
+(control 20/100, treatment 30/100, difference 0.10, Wald 95% CI [-.01921995485894243,
+.21921995485894238], p=0.10247043485974941). Inconclusive/exploratory; no fabricated
+quality pass/business results or rollout recommendation. Raw provenance retained.
+
+Verification: `node /tmp/experimentlab-ux-check.cjs` passed 5 actual Chromium/axe
+states: entry-desktop, workspace-desktop, results-desktop, results-mobile,
+entry-mobile. WCAG2A/AA/2.1A/AA zero violations, no horizontal overflow,
+entry/logout hide navigation, explicit demo, four-stage form flow, exact fixture
+values, modal/Escape/mobile keyboard checks; 0 JS errors/external requests.
+Evidence/screenshots: .local/ux-review (Git-ignored), log /tmp/experimentlab-ux-check.log.
+No Python/Next runtime/engine edits or dependencies: full backend gate not repeated.
+Orca selected executable unavailable: `orca-ide: command not found`; used explicit
+Chromium fallback and xdg-open for local preview instead of another Orca executable.
+
+Plugin-management skill found/suggested Lovable, not connected at preparation;
+no project creation, credit consumption, external sync or publication performed.
+User can connect it to create a second visual proposal with the saved brief.
+Do not claim the local prototype came from Lovable. Existing public services and
+Phase3 numerical work unchanged. Next: owner compares visual direction; apply the
+chosen UX incrementally in existing Next.js, then localize report presentation
+without overwriting immutable saved results. Preserve auth/API ownership guards;
+hiding menu links alone is insufficient. No commit/push/deployment this turn.
+
+## Previous handoff — Phase 3 / T3.0–T3.1 completed (2026-12-07)
+
+Owner authorized starting the next phase. M2 DONE; final CI 47857919627 passed
+engine/web/12-case Compose E2E (confirmed this turn). T3.0 DONE: TASKS now has
+21 tasks T3.0–T3.20,150 estimated hours, dependencies and acceptance criteria;
+sequence and M3 scientific/software/release gate in docs/planning/phase3.md.
+Local Markdown links and task-count/effort consistency checked with Python.
+Phases 4–9 remain epic-level until their own starts.
+
+T3.1 DONE locally: engine `one_way_anova(groups, equal_variances=False)`
+(Welch default, classical explicitly selected) and `kruskal_wallis(groups)` return
+AnalysisResult. Named/ordered independent arms, counted excluded NaN, no flattening
+of multidimensional observations, finite-input guards, both F df and explicit
+mean/rank assumptions. Zero-variance/non-finite mean inference and all-tied ranks
+are unavailable with warnings, never silent method switching or fabricated p=1.
+No pairwise effect/lift/CI/practical verdict from an omnibus test. Spec and fixed
+MC seeds 301/302/303 were written before implementation/tests; protocol tolerances
+unchanged. R32–R34 verified official SciPy/statsmodels docs (docs/references.md).
+No new dependencies, schema/contracts, API/UI/decision integration or deployment.
+
+Actual verification:
+- `uv run pytest packages/core/tests/unit/test_multi_arm.py packages/core/tests/reference/test_multi_arm_reference.py -q`
+  →80 passed 1.93 s. Same-formula SciPy/reference/formula agreement rtol1e-10,
+  atol1e-12, F=t² two-arm reduction, ties, skewness, missing counts, invalid inputs,
+  degeneracy, JSON round trips, arm-order and Hypothesis scale/translation checks.
+- `uv run pytest packages/core/tests/montecarlo/test_multi_arm_mc.py -q --junitxml=/tmp/t31-mc.xml -o junit_family=legacy`
+  →6 passed 70.68 s, fast4k/full20k per3 predeclared independent-null scenarios.
+  Full rejection rates: classical 0.05180, Welch 0.04805, rank 0.05405, all within
+  [0.04537669,0.05462331]. Report: docs/reports/validation/multi-arm-2026-12-07.md
+  and JSON (seed/MCSE/versions/source SHA256/hardware). All observations synthetic;
+  fast/full share a prefix, not independent experiments; no new validity regime
+  claimed. Working-tree hashes honestly identify implementation on base e847222.
+- `TEST_DATABASE_URL=<owned disposable PG16 URL> UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`
+  →lint/format229files, strict mypy104,3 import contracts/OpenAPI drift clean;
+  735 non-MC passed 98.75 s (core99%, multi_arm97%); API490 passed 95.69 s,
+  coverage90.21% (unchanged gate80%). Fast MC 12 passed 31.44 s; complete make check exit 0.
+  Log /tmp/t31-check.log. Existing upstream Starlette TestClient warning retained.
+
+Owned disposable PostgreSQL16 container experimentlab-t31-validation
+(8b3092a46eff2fbc4366f0437638312ecb2232466fcd1a4394a4eaf659d85298),
+loopback32769, used only for validation and stopped after the passing gate. No public mutation,
+commit/push or deployment in this turn. Next: T3.2 post-hoc families; requires
+its own prior spec/verified references and FWER/reference validation. API/UI
+integration stays T3.14 onward; public service continues the Phase2 build.
+
+## Previous handoff — T2.20/T2.21 completed + synthetic testing data (2026-12-07)
 
 Both tasks DONE. T2.20 public-request instance handover k66s2 → rvjkn verified
 session/result/private-S3 persistence and exact source/lock/dependencies/p-value.
@@ -58,7 +141,7 @@ frontend or reports. Render CLI config .local/deploy/render-cli; temporary CLI
 /tmp/experimentlab-render. Temporary cloud smoke fixtures cleaned separately from
 the permanent curated workspace; append-only audit retained. No paid resources,
 keep-awake tasks or automatic upgrades. Phase2 complete; await owner direction
-before Phase3. Owned disposable PG16 container stopped after verification. Publication/CI evidence follows below.
+before Phase 3. Owned disposable PG16 container stopped after verification. Final CI 47857919627 passed all three jobs (confirmed at Phase 3 start).
 
 ## Previous handoff — Phase 2 / T2.20 (completed 2026-12-07)
 
@@ -413,7 +496,7 @@ No new remote publication or deployment inferred from this task request.
   T2.19 Compose/CI and T2.20 deployment remain pending; no public deployment.
 - API/worker require identical explicit build/lock/source, as for analysis jobs.
   Basic simulations are educational/synthetic; no valid sequential stopping rule,
-  full Phase3 simulation suite or unsupported coverage statistic is implied.
+  full Phase 3 simulation suite or unsupported coverage statistic is implied.
 - Existing T2.15/T2.16 changes remain local and preserved. No commit/push performed.
 
 ---

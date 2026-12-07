@@ -4,9 +4,11 @@ Last update: 2026-12-03 · Effort in focused engineering hours (estimates, ±30 
 
 Rule: a phase starts only after its predecessor's **exit criteria** are met and the owner approves.
 
-Progress (2026-12-04): M1 complete; owner authorized Phase 2. T2.1 API skeleton, T2.2 PostgreSQL schema/migrations and T2.3 actor-scoped
-repositories, T2.4 queue/worker, T2.5 object storage, T2.6 authentication, T2.7 upload/mapping, T2.8 power, T2.9 analysis runs, T2.10 experiment/plan/decisions, T2.11 history/replay/exports and T2.12 web scaffold, T2.13 design system and T2.14 charts and T2.15/T2.16 data/designer/power pages and T2.17 quality/analysis/basic simulation pages are DONE; T2.18 history/compare/docs/settings pages are also DONE; T2.19 Compose/E2E/CI is DONE; T2.20 deployment awaits explicit owner authorization and provider verification. Public deployment remains gated by
-explicit authorization at T2.20.
+Progress (2026-12-07): M1/M2 complete, T2.1–T2.21 DONE. Public Free deployment,
+curated examples and final CI47857919627 (engine/web/Compose E2E) verified. Owner
+authorized Phase3. Detailed T3.0–T3.20 tasks and M3 gate are in TASKS.md and
+[Phase3 plan](docs/planning/phase3.md). T3.1 omnibus engine starts first; later
+phases remain epic-level until authorized.
 
 ## Overview
 
@@ -47,6 +49,7 @@ Off-critical-path in Phase 1: dataset ingestion (T1.12–T1.13) and notebooks (T
 ## Phase exit criteria
 - **M1**: all MVP methods implemented; reference + fast MC tests green; full MC run report committed; coverage ≥ 95 % on core stats; notebooks for Marketing A/B and Cookie Cats run end-to-end from manifests; CI green.
 - **M2**: PROJECT_SPEC §7 acceptance criteria met.
+- **M3**: [Phase3 exit criteria](docs/planning/phase3.md#m3-exit-criteria), including scientific, API/UI, replay, resource and full validation evidence.
 - Later milestones: defined in detail at phase start (TASKS updated then), to avoid speculative planning.
 
 ## Epics (backlog structure)

@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ExperimentLab · Proposta de experiência</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #192a43;
+        --muted: #52637a;
+        --blue: #205fc5;
+        --blue-dark: #184ba0;
+        --wash: #eef4ff;
+        --line: #dce4ee;
+        --bg: #f5f7fb;
+        --purple: #6a42a2;
+        --amber: #805713;
+        --green: #21684d;
+        font-family: Inter, "Segoe UI", system-ui, sans-serif;
+        font-size: 14px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        outline-offset: 4px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #3378d9;
+      }
+      button {
+        border: 0;
+      }
+      a {
+        color: var(--blue);
+      }
+      button svg {
+        pointer-events: none;
+      }
+      .icon {
+        width: 19px;
+        height: 19px;
+        vertical-align: middle;
+        flex: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.23;
+        letter-spacing: -1px;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.3px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 12px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.3px;
+        font-weight: 750;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .wrap {
+        flex-wrap: wrap;
+      }
+      .stack {
+        display: grid;
+        gap: 20px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border-radius: 8px;
+        background: var(--blue);
+        color: white;
+        font-weight: 650;
+        font-size: 13px;
+        text-decoration: none;
+        white-space: normal;
+        min-height: 42px;
+      }
+      .button:hover {
+        background: var(--blue-dark);
+      }
+      .button.secondary {
+        background: white;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .button.secondary:hover {
+        background: #f4f7fc;
+      }
+      .button.text {
+        background: transparent;
+        color: var(--blue);
+        padding-left: 0;
+      }
+      .button:disabled {
+        opacity: 0.55;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 750;
+        letter-spacing: -0.4px;
+        font-size: 19px;
+      }
+      .brandmark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        background: var(--blue);
+        color: white;
+        border-radius: 10px;
+      }
+      .brand small {
+        font-size: 11px;
+        display: block;
+        letter-spacing: 0.1px;
+        color: var(--muted);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 9px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 650;
+        line-height: 1.3;
+        background: #f0eafa;
+        color: var(--purple);
+      }
+      .pill.neutral {
+        background: #edf1f7;
+        color: #4a5c74;
+      }
+      .pill.amber {
+        background: #fff2d9;
+        color: var(--amber);
+      }
+      .pill.green {
+        background: #e8f4ed;
+        color: var(--green);
+      }
+      .prototype {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        align-items: center;
+        background: #e9f0fb;
+        color: #385474;
+        font-size: 11px;
+        min-height: 30px;
+        padding: 6px 14px;
+        text-align: center;
+      }
+      .prototype strong {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .public-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1240px;
+        margin: auto;
+        padding: 28px 40px;
+      }
+      .entry {
+        min-height: calc(100vh - 126px);
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 110px;
+        max-width: 1140px;
+        padding: 64px 40px 70px;
+        margin: auto;
+        align-items: center;
+      }
+      .intro h1 {
+        font-size: 48px;
+        max-width: 500px;
+        line-height: 1.14;
+        letter-spacing: -1.9px;
+        margin: 20px 0;
+      }
+      .intro > p {
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 440px;
+      }
+      .intro-flow {
+        display: grid;
+        gap: 24px;
+        margin-top: 38px;
+      }
+      .intro-step {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .intro-step > span {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #c6d8f4;
+        color: var(--blue);
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .intro-step p {
+        font-size: 13px;
+        line-height: 1.65;
+        margin-top: 3px;
+      }
+      .login-panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 34px;
+        box-shadow: 0 12px 45px #172b4c07;
+      }
+      .login-panel h2 {
+        font-size: 24px;
+        margin-bottom: 9px;
+      }
+      .login-panel > p {
+        line-height: 1.6;
+      }
+      .login-panel label {
+        display: grid;
+        gap: 8px;
+        margin-top: 22px;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      input,
+      select,
+      textarea {
+        padding: 11px 12px;
+        border: 1px solid #cbd6e4;
+        border-radius: 7px;
+        background: white;
+        color: var(--ink);
+        width: 100%;
+        min-width: 0;
+      }
+      input:disabled {
+        background: #f6f8fb;
+        color: #758297;
+      }
+      .login-panel .button {
+        width: 100%;
+        margin-top: 24px;
+      }
+      .divider {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 26px;
+      }
+      .divider:before,
+      .divider:after {
+        content: "";
+        height: 1px;
+        background: var(--line);
+        flex: 1;
+      }
+      .login-panel .demo-button {
+        margin-top: 18px;
+      }
+      .entry-note {
+        margin-top: 24px;
+        font-size: 11px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 222px minmax(0, 1fr);
+        min-height: calc(100vh - 30px);
+      }
+      .sidebar {
+        background: white;
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        padding: 26px 16px 16px;
+        gap: 32px;
+      }
+      .sidebar .brand {
+        margin-left: 6px;
+        font-size: 17px;
+      }
+      .workspace-label {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 11px;
+        margin-bottom: 22px;
+      }
+      .workspace-label strong {
+        font-size: 12px;
+        display: block;
+      }
+      .workspace-label span {
+        font-size: 11px;
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+      }
+      .nav-heading {
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 1px;
+        font-weight: 650;
+        margin: 0 12px 10px;
+      }
+      .nav-button {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+        border-radius: 7px;
+        margin: 3px 0;
+      }
+      .nav-button.active {
+        background: var(--wash);
+        color: var(--blue);
+        font-weight: 650;
+      }
+      .nav-button:hover {
+        background: #f2f5fa;
+      }
+      .sidebar details {
+        margin-top: 20px;
+      }
+      .sidebar summary {
+        list-style: none;
+        cursor: pointer;
+      }
+      .sidebar summary::-webkit-details-marker {
+        display: none;
+      }
+      .sidebar details .nav-button {
+        font-size: 12px;
+      }
+      .sidebar-footer {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .main-shell {
+        min-width: 0;
+      }
+      .topbar {
+        height: 76px;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        gap: 12px;
+      }
+      .breadcrumb {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .breadcrumb span {
+        margin: 0 8px;
+        color: #a2adbc;
+      }
+      .avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #eef3fb;
+        display: grid;
+        place-items: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .topbar .exit {
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px;
+      }
+      .main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 36px 40px 50px;
+      }
+      .heading {
+        margin-bottom: 28px;
+      }
+      .heading > p {
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+      .heading h1 {
+        font-size: 29px;
+      }
+      .mobile-menu {
+        display: none;
+        background: transparent;
+        padding: 8px;
+        color: var(--ink);
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+      }
+      .card-pad {
+        padding: 24px;
+      }
+      .start-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+        padding: 27px 30px;
+        border: 1px solid #c9daf4;
+        background: linear-gradient(110deg, #edf4ff, #f9fbff);
+        border-radius: 12px;
+      }
+      .start-card h2 {
+        font-size: 21px;
+        margin: 8px 0;
+      }
+      .start-card p {
+        max-width: 550px;
+        line-height: 1.6;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 30px 0 16px;
+      }
+      .help-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .help-card {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        text-align: left;
+        color: var(--ink);
+      }
+      .help-card:hover {
+        border-color: #9bb9e5;
+      }
+      .help-icon {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--wash);
+        color: var(--blue);
+      }
+      .help-card p {
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .help-card .arrow {
+        margin-top: auto;
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--blue);
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 12px;
+      }
+      .table th {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 11px;
+        background: #fafbfd;
+        padding: 14px 20px;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--line);
+      }
+      .table td {
+        padding: 20px;
+        border-bottom: 1px solid #edf1f6;
+      }
+      .table tr:last-child td {
+        border-bottom: 0;
+      }
+      .table td:first-child {
+        min-width: 230px;
+      }
+      .table td strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+      .table td small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .table button {
+        background: transparent;
+        color: var(--blue);
+        text-align: left;
+        padding: 0;
+      }
+      .table .row-action {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .context-note {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted);
+        margin-top: 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+      }
+      .back {
+        background: transparent;
+        color: var(--muted);
+        padding: 0;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        font-size: 12px;
+        margin-bottom: 20px;
+      }
+      .stepper {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: white;
+        margin: 24px 0;
+        overflow: hidden;
+      }
+      .stepper button {
+        background: transparent;
+        color: var(--muted);
+        padding: 17px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font-size: 12px;
+        border-right: 1px solid var(--line);
+        border-bottom: 3px solid transparent;
+      }
+      .stepper button:last-child {
+        border-right: 0;
+      }
+      .stepper .active {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+        background: #f8fbff;
+        font-weight: 650;
+      }
+      .stepper .num {
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid #cbd6e4;
+        font-size: 10px;
+      }
+      .stepper .active .num {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      .results-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 276px;
+        gap: 22px;
+        align-items: start;
+      }
+      .notice {
+        background: #fff8e9;
+        border: 1px solid #ecdbb6;
+        border-radius: 9px;
+        padding: 22px;
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+      }
+      .notice > .icon {
+        color: var(--amber);
+        margin-top: 1px;
+      }
+      .notice h2 {
+        color: #62471a;
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+      .notice p {
+        font-size: 13px;
+        line-height: 1.75;
+        color: #715c39;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .metric {
+        padding: 20px;
+      }
+      .metric > span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .metric strong {
+        display: block;
+        font-size: 27px;
+        font-weight: 600;
+        letter-spacing: -0.6px;
+        margin: 10px 0 7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .chart-header span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .ci-chart {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .chart-caption {
+        line-height: 1.6;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .legend-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--blue);
+        margin-right: 6px;
+      }
+      .aside-panel {
+        padding: 23px;
+      }
+      .aside-panel h3 {
+        font-size: 13px;
+      }
+      .aside-panel dl {
+        margin: 16px 0 0;
+      }
+      .aside-panel dt {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 17px;
+      }
+      .aside-panel dd {
+        font-size: 12px;
+        margin: 6px 0 0;
+        line-height: 1.6;
+      }
+      .aside-panel .rule {
+        margin: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+      .aside-panel p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .next-step {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 21px 23px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .next-step p {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .technical summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .technical .inner {
+        padding: 0 22px 22px;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .technical dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .technical dt {
+        color: var(--muted);
+      }
+      .technical dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .field {
+        display: grid;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .field.full {
+        grid-column: 1/-1;
+      }
+      .field small {
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .form-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        margin-top: 24px;
+      }
+      .upload {
+        border: 1px dashed #9fb8db;
+        border-radius: 9px;
+        padding: 30px;
+        text-align: center;
+        background: #f8fbff;
+      }
+      .upload .icon {
+        color: var(--blue);
+        width: 27px;
+        height: 27px;
+        margin-bottom: 13px;
+      }
+      .upload p {
+        line-height: 1.7;
+        margin-top: 9px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .file-example {
+        padding: 20px;
+        border: 1px solid #a8bee1;
+        background: #f8fbff;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .check-list {
+        display: grid;
+        gap: 0;
+      }
+      .check-item {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        padding: 19px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .check-item:last-child {
+        border: 0;
+      }
+      .check-item > .icon {
+        color: var(--blue);
+        margin-top: 1px;
+      }
+      .check-item strong {
+        font-size: 13px;
+      }
+      .check-item p {
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 5px;
+        color: var(--muted);
+      }
+      .demo-banner {
+        background: #f1ecfa;
+        border: 1px solid #ded2ee;
+        color: #63408e;
+        font-size: 12px;
+        padding: 13px 18px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        line-height: 1.6;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        max-width: 360px;
+        padding: 16px 21px;
+        background: var(--ink);
+        color: white;
+        border-radius: 9px;
+        font-size: 12px;
+        line-height: 1.6;
+        z-index: 20;
+        box-shadow: 0 10px 25px #182a4020;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #14253f55;
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      .dialog {
+        background: white;
+        border-radius: 13px;
+        padding: 28px;
+        width: min(550px, 100%);
+        max-height: 85vh;
+        overflow: auto;
+      }
+      .dialog p,
+      .dialog li {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+      .dialog h2 {
+        margin-bottom: 16px;
+      }
+      .dialog .button {
+        margin-top: 20px;
+      }
+      footer.entry-footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 20px;
+      }
+      .skip {
+        position: fixed;
+        left: -10000px;
+        top: 8px;
+      }
+      .skip:focus {
+        left: 8px;
+        background: white;
+        padding: 10px;
+        z-index: 50;
+      }
+      .mono {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (min-width: 1600px) {
+        .main {
+          padding-top: 45px;
+        }
+        .entry {
+          max-width: 1200px;
+          gap: 140px;
+        }
+      }
+      @media (max-width: 1100px) {
+        .app {
+          grid-template-columns: 190px minmax(0, 1fr);
+        }
+        .main {
+          padding: 28px 24px;
+        }
+        .topbar {
+          padding: 0 24px;
+        }
+        .results-grid {
+          grid-template-columns: 1fr;
+        }
+        .result-aside {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .entry {
+          gap: 50px;
+          padding-top: 40px;
+        }
+        .intro h1 {
+          font-size: 40px;
+        }
+        .sidebar .brand {
+          font-size: 15px;
+        }
+        .metric-grid {
+          gap: 10px;
+        }
+        .metric {
+          padding: 17px;
+        }
+        .start-card {
+          padding: 24px;
+        }
+      }
+      @media (max-width: 760px) {
+        .entry {
+          grid-template-columns: 1fr;
+          max-width: 600px;
+          gap: 32px;
+          padding: 25px 24px;
+        }
+        .intro h1 {
+          font-size: 37px;
+          max-width: 400px;
+        }
+        .intro > p {
+          font-size: 14px;
+        }
+        .intro-flow {
+          display: none;
+        }
+        .public-header {
+          padding: 20px 24px;
+        }
+        .public-header .button {
+          font-size: 11px;
+        }
+        .login-panel {
+          padding: 25px;
+        }
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+          position: fixed;
+          left: 0;
+          top: 30px;
+          bottom: 0;
+          width: 240px;
+          z-index: 15;
+          box-shadow: 15px 0 25px #13223915;
+        }
+        .app.nav-open .sidebar {
+          display: flex;
+        }
+        .mobile-menu {
+          display: block;
+        }
+        .topbar {
+          height: 65px;
+          padding: 0 15px;
+        }
+        .topbar .session-label {
+          display: none;
+        }
+        .main {
+          padding: 25px 18px;
+        }
+        .heading h1 {
+          font-size: 25px;
+        }
+        .start-card {
+          grid-template-columns: 1fr;
+          gap: 17px;
+          padding: 23px;
+        }
+        .start-card .button {
+          justify-self: start;
+        }
+        .help-grid {
+          grid-template-columns: 1fr;
+        }
+        .help-card {
+          display: grid;
+          grid-template-columns: 36px 1fr;
+          column-gap: 15px;
+          row-gap: 7px;
+        }
+        .help-icon {
+          grid-row: 1/4;
+        }
+        .help-card .arrow {
+          margin: 0;
+        }
+        .section-heading h2 {
+          font-size: 17px;
+        }
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+        .metric {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          column-gap: 15px;
+        }
+        .metric strong {
+          grid-column: 2;
+          grid-row: 1/3;
+          font-size: 25px;
+        }
+        .metric p {
+          grid-column: 1;
+        }
+        .result-aside {
+          grid-template-columns: 1fr;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .stepper button {
+          font-size: 10px;
+          gap: 5px;
+          padding: 13px 5px;
+          flex-direction: column;
+        }
+        .row.heading-row {
+          align-items: flex-start;
+        }
+        .chart-header {
+          display: block;
+        }
+        .chart-header span {
+          display: block;
+          margin-top: 8px;
+        }
+        .notice {
+          padding: 18px;
+        }
+        .notice h2 {
+          font-size: 16px;
+        }
+        .next-step {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .form-footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .prototype > span {
+          display: none;
+        }
+        .card-pad {
+          padding: 20px;
+        }
+        .heading-row .button {
+          font-size: 11px;
+          padding: 9px;
+        }
+        .technical dl {
+          grid-template-columns: 1fr;
+        }
+        .technical dd {
+          margin-bottom: 9px;
+        }
+        .file-example {
+          flex-wrap: wrap;
+        }
+        .table td,
+        .table th {
+          padding: 16px;
+        }
+        .toast {
+          left: 18px;
+          right: 18px;
+          bottom: 18px;
+          max-width: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main-content">Ir para o conteúdo</a>
+    <div class="prototype">
+      <strong>PROPOSTA DE UX</strong
+      ><span
+        >Prévia interativa · nenhuma conexão com sua conta ou seus dados</span
+      >
+    </div>
+    <div id="root"></div>
+    <div id="announcements" role="status" aria-live="polite"></div>
+    <script>
+      const icons = {
+        flask:
+          "M9 3h6M10 3v7l-6 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M8 15h8",
+        home: "m3 10 9-7 9 7v11h-6v-7H9v7H3z",
+        layers: "m12 3 10 6-10 6L2 9zM2 13l10 6 10-6M2 17l10 6 10-6",
+        data: "M3 6c0-4 18-4 18 0s-18 4-18 0v12c0 4 18 4 18 0V6M3 12c0 4 18 4 18 0",
+        arrow: "M5 12h14m-5-5 5 5-5 5",
+        back: "M19 12H5m5-5-5 5 5 5",
+        check: "m5 12 4 4L19 6",
+        info: "M12 8v.1M12 11v6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+        chart: "M4 4v16h17M8 15V9M13 15V5M18 15v-6",
+        book: "M12 5C8 2 4 2 2 3v16c3-1 6-1 10 2 4-3 7-3 10-2V3c-2-1-6-1-10 2v16",
+        settings:
+          "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",
+        out: "M9 3H4v18h5M9 12h12m-4-4 4 4-4 4",
+        plus: "M12 5v14M5 12h14",
+        menu: "M3 5h18M3 12h18M3 19h18",
+        upload: "M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6",
+        chevron: "m9 5 7 7-7 7",
+        clock: "M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+        shield: "m12 2 9 4v6c0 6-9 10-9 10S3 18 3 12V6zM7 12l3 3 7-7",
+      };
+      function icon(name) {
+        return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.info}"/></svg>`;
+      }
+      const root = document.getElementById("root");
+      let state = {
+        session: false,
+        demo: false,
+        page: "home",
+        stage: 3,
+        nav: false,
+      };
+      const report = {
+        control: { n: 100, successes: 20, rate: 0.2 },
+        treatment: { n: 100, successes: 30, rate: 0.3 },
+        effect: 0.09999999999999998,
+        lower: -0.01921995485894243,
+        upper: 0.21921995485894238,
+        p: 0.10247043485974941,
+      };
+      const fmt = (n, d = 2) =>
+        new Intl.NumberFormat("pt-BR", {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d,
+        }).format(n);
+      const pill = (text, kind = "") =>
+        `<span class="pill ${kind}">${text}</span>`;
+      const brand = () =>
+        `<div class="brand"><span class="brandmark">${icon("flask")}</span><span>ExperimentLab<small>Decisões com evidência</small></span></div>`;
+      function notify(text) {
+        const el = document.getElementById("announcements");
+        el.innerHTML = "";
+        const item = document.createElement("div");
+        item.className = "toast";
+        item.textContent = text;
+        el.append(item);
+        setTimeout(() => item.remove(), 6500);
+      }
+      function showDialog(title, body) {
+        const layer = document.createElement("div");
+        layer.className = "modal";
+        layer.innerHTML = `<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">${title}</h2>${body}<button class="button" data-close>Entendi</button></section>`;
+        document.body.append(layer);
+        const previous = document.activeElement;
+        const close = () => {
+          layer.remove();
+          document.removeEventListener("keydown", keys);
+          previous?.focus();
+        };
+        const keys = (e) => {
+          if (e.key === "Escape") {
+            close();
+            return;
+          }
+          if (e.key === "Tab") {
+            const items = [...layer.querySelectorAll("button,a,input")].filter(
+              (x) => !x.disabled,
+            );
+            const first = items[0],
+              last = items.at(-1);
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        };
+        layer.querySelector("[data-close]").onclick = close;
+        layer.onclick = (e) => {
+          if (e.target === layer) close();
+        };
+        document.addEventListener("keydown", keys);
+        layer.querySelector("button").focus();
+      }
+      function entry() {
+        return `<header class="public-header">${brand()}<button class="button text" data-action="help">Como funciona ${icon("arrow")}</button></header><main class="entry" id="main-content" tabindex="-1"><section class="intro"><div class="eyebrow">Experimentação, sem perder o contexto</div><h1>Da hipótese à decisão,<br>com clareza.</h1><p class="muted">Planeje seu teste, confira os dados e entenda o resultado. Tudo em uma jornada, do começo ao fim.</p><div class="intro-flow">${[
+          [
+            "1",
+            "Planeje antes de medir",
+            "Defina a pergunta e o que vale a pena detectar.",
+          ],
+          [
+            "2",
+            "Confira a qualidade dos dados",
+            "Encontre problemas antes de interpretar diferenças.",
+          ],
+          [
+            "3",
+            "Leia o resultado com contexto",
+            "Veja o efeito, a incerteza e as limitações.",
+          ],
+        ]
+          .map(
+            ([n, t, p]) =>
+              `<div class="intro-step"><span>${n}</span><div><h3>${t}</h3><p class="muted">${p}</p></div></div>`,
+          )
+          .join(
+            "",
+          )}</div></section><section class="login-panel" aria-labelledby="login-title"><h2 id="login-title">Sua área de trabalho</h2><p class="muted">Entre para acompanhar seus experimentos.</p><label>E-mail<input type="email" value="voce@exemplo.com" disabled aria-describedby="preview-note"></label><label>Senha<input type="password" placeholder="Sua senha" disabled aria-describedby="preview-note"></label><p class="entry-note" id="preview-note">Esta é uma prévia de navegação. O formulário não recebe credenciais nem acessa sua conta.</p><button class="button" data-action="enter">Entrar na prévia ${icon("arrow")}</button><div class="divider">Quer conhecer primeiro?</div><button class="button secondary demo-button" data-action="demo">Explorar exemplo sintético ${icon("chart")}</button><p class="entry-note">A demonstração é separada da sua área de trabalho e não permite alterações.</p></section></main><footer class="entry-footer">Protótipo para comparação de interface · português do Brasil</footer>`;
+      }
+      function navButton(key, label, name) {
+        return `<button class="nav-button ${state.page === key ? "active" : ""}" data-page="${key}" ${state.page === key ? 'aria-current="page"' : ""}>${icon(name)}${label}</button>`;
+      }
+      function sidebar() {
+        return `<aside class="sidebar">${brand()}<nav aria-label="Navegação da área de trabalho"><div class="workspace-label"><strong>${state.demo ? "Demonstração" : "Área de trabalho · prévia"}</strong><span>${state.demo ? "Somente leitura" : "Sessão simulada"}</span></div><div class="nav-heading">ÁREA DE TRABALHO</div>${navButton("home", "Início", "home")}${navButton("experiments", "Experimentos", "flask")}${navButton("datasets", "Dados", "data")}<details><summary class="nav-button">${icon("layers")}Ferramentas <span style="margin-left:auto">+</span></summary><button class="nav-button" data-action="power">Planejar tamanho da amostra</button><button class="nav-button" data-action="simulation">Simular um cenário</button></details></nav><div class="sidebar-footer"><button class="nav-button" data-action="help">${icon("book")}Guia de experimentação</button><button class="nav-button" data-action="settings">${icon("settings")}Preferências</button></div></aside>`;
+      }
+      function shell() {
+        let label = {
+          home: "Início",
+          experiments: "Experimentos",
+          datasets: "Dados",
+          experiment: "Experimentos",
+          new: "Novo experimento",
+        }[state.page];
+        return `<div class="app ${state.nav ? "nav-open" : ""}">${sidebar()}<div class="main-shell"><header class="topbar"><div class="row"><button class="mobile-menu" data-action="menu" aria-label="Abrir navegação" aria-expanded="${state.nav}">${icon("menu")}</button><div class="breadcrumb">Área de trabalho<span>/</span><strong>${label}</strong></div></div><div class="row"><span class="session-label small muted">${state.demo ? "Exemplo · somente leitura" : "Prévia sem conta real"}</span><span class="avatar" aria-label="Sessão de prévia">EL</span><button class="exit" data-action="logout">${icon("out")}Sair</button></div></header><main class="main" id="main-content" tabindex="-1">${state.demo ? '<div class="demo-banner"><strong>Você está na demonstração.</strong> Os dados são sintéticos. Nenhuma análise ou alteração é enviada à plataforma.</div>' : ""}${({ home: home, experiments: experiments, datasets: datasets, experiment: experiment, new: newExperiment }[state.page] || home)()}</main></div></div>`;
+      }
+      function experimentTable() {
+        return `<div class="card table-wrap"><table class="table"><thead><tr><th scope="col">Experimento</th><th scope="col">Etapa</th><th scope="col">Resultado</th><th scope="col"><span class="muted">Próximo passo</span></th></tr></thead><tbody><tr><td><button data-page="experiment"><strong>Teste de conversão</strong><small>Controle × Variante B · 200 participantes sintéticos</small></button></td><td>${pill("Exemplo sintético")}</td><td>${pill("Inconclusivo", "amber")}</td><td><button class="row-action" data-page="experiment">Ver resultado ${icon("arrow")}</button></td></tr></tbody></table></div>`;
+      }
+      function home() {
+        return `<div class="heading"><div class="eyebrow">Sua área de trabalho</div><h1 style="margin-top:10px">O que vamos aprender hoje?</h1><p class="muted">Comece um experimento ou explore um resultado com contexto.</p></div><section class="start-card"><div><div class="eyebrow">Uma pergunta. Um plano. Um teste.</div><h2>Transforme sua hipótese em um experimento.</h2><p>Defina a métrica, compare as variantes e acompanhe cada etapa no mesmo lugar.</p></div><button class="button" ${state.demo ? 'data-action="demo-readonly"' : 'data-page="new"'}>${icon("plus")}Novo experimento</button></section><div class="section-heading"><h2>Experimentos</h2><button class="button text small" data-page="experiments">Ver todos ${icon("arrow")}</button></div>${experimentTable()}<p class="context-note">${icon("info")}Este exemplo usa dados sintéticos para mostrar como ler uma análise. Não representa um experimento real.</p><div class="section-heading"><h2>Do planejamento à interpretação</h2></div><section class="help-grid" aria-label="Jornada do experimento">${[
+          [
+            "flask",
+            "Comece pela pergunta",
+            "Antes de olhar os dados, registre a hipótese e o efeito relevante.",
+            "Planejar um teste",
+            "new",
+          ],
+          [
+            "data",
+            "Conheça seus dados",
+            "Entenda quais colunas representam participantes, grupos e resultados.",
+            "Explorar dados",
+            "datasets",
+          ],
+          [
+            "chart",
+            "Entenda a incerteza",
+            "Um resultado inclui efeito, intervalo de confiança e limitações.",
+            "Ler o exemplo",
+            "experiment",
+          ],
+        ]
+          .map(
+            ([i, t, p, a, page]) =>
+              `<button class="help-card" data-page="${page}"><span class="help-icon">${icon(i)}</span><h3>${t}</h3><p>${p}</p><span class="arrow">${a} →</span></button>`,
+          )
+          .join("")}</section>`;
+      }
+      function experiments() {
+        return `<div class="heading row between heading-row"><div><h1>Experimentos</h1><p class="muted" style="margin-top:10px">Uma jornada completa para cada pergunta.</p></div><button class="button" ${state.demo ? 'data-action="demo-readonly"' : 'data-page="new"'}>${icon("plus")}Novo experimento</button></div>${experimentTable()}<p class="context-note">${icon("info")}Um único exemplo sintético nesta prévia. Seus experimentos reais aparecem após autenticação na plataforma.</p>`;
+      }
+      function stepper() {
+        return `<nav class="stepper" aria-label="Etapas do experimento">${["Planejar", "Dados", "Validar", "Resultados"].map((t, i) => `<button data-stage="${i}" ${i === state.stage ? 'class="active" aria-current="step"' : ""}><span class="num">${i + 1}</span>${t}</button>`).join("")}</nav>`;
+      }
+      function experiment() {
+        return `<button class="back" data-page="experiments">${icon("back")}Todos os experimentos</button><div class="heading"><div class="row wrap" style="margin-bottom:12px">${pill("Dados sintéticos")}${pill("Análise exploratória", "neutral")}</div><h1>Teste de conversão</h1><p class="muted">Controle × Variante B · uma observação por participante sintético</p></div>${stepper()}${[planStage, dataStage, qualityStage, resultStage][state.stage]()}`;
+      }
+      function resultStage() {
+        const x = (v) => 55 + ((v + 10) / 40) * 580;
+        return `<div class="results-grid"><div class="stack"><section class="notice" aria-labelledby="conclusion">${icon("info")}<div><h2 id="conclusion">Ainda não há evidência suficiente.</h2><p>A diferença estimada foi de <strong>+${fmt(report.effect * 100)} pontos percentuais</strong>, mas o intervalo de confiança inclui efeitos negativos e positivos. Esta amostra sintética não permite concluir que a variante é melhor.</p></div></section><div class="metric-grid"><section class="card metric"><span>Controle</span><strong>${fmt(report.control.rate * 100, 1)}%</strong><p>${report.control.successes} conversões em ${report.control.n} participantes sintéticos</p></section><section class="card metric"><span>Variante B</span><strong>${fmt(report.treatment.rate * 100, 1)}%</strong><p>${report.treatment.successes} conversões em ${report.treatment.n} participantes sintéticos</p></section><section class="card metric"><span>Diferença estimada</span><strong>+${fmt(report.effect * 100, 1)} pp</strong><p>IC de 95%: ${fmt(report.lower * 100)} a +${fmt(report.upper * 100)} pp</p></section></div><section class="card card-pad"><div class="chart-header"><h2>O efeito e sua incerteza</h2><span>Variante B − Controle</span></div><svg class="ci-chart" viewBox="0 0 690 188" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Diferença na conversão e intervalo de confiança de 95%</title><desc id="chart-desc">Estimativa de mais 10 pontos percentuais; intervalo de menos 1,92 a mais 21,92. O intervalo inclui zero. Dados sintéticos.</desc><rect x="55" y="38" width="580" height="75" rx="7" fill="#f5f8fd"/><line x1="${x(0)}" x2="${x(0)}" y1="24" y2="127" stroke="#8394ac" stroke-dasharray="4 4"/><text x="${x(0)}" y="16" text-anchor="middle" fill="#52637a" font-size="10">Sem diferença</text><line x1="${x(report.lower * 100)}" x2="${x(report.upper * 100)}" y1="76" y2="76" stroke="#205fc5" stroke-width="5" stroke-linecap="round"/><line x1="${x(report.lower * 100)}" x2="${x(report.lower * 100)}" y1="65" y2="87" stroke="#205fc5" stroke-width="2"/><line x1="${x(report.upper * 100)}" x2="${x(report.upper * 100)}" y1="65" y2="87" stroke="#205fc5" stroke-width="2"/><circle cx="${x(report.effect * 100)}" cy="76" r="7" fill="#205fc5" stroke="white" stroke-width="2"/>${[-10, 0, 10, 20, 30].map((n) => `<text x="${x(n)}" y="143" text-anchor="middle" font-size="11" fill="#52637a">${n > 0 ? "+" : ""}${n} pp</text>`).join("")}<text x="345" y="177" text-anchor="middle" fill="#52637a" font-size="11">Diferença na taxa de conversão · dados sintéticos</text></svg><p class="chart-caption"><span class="legend-dot"></span>A linha mostra o intervalo de confiança de 95%. Como ela cruza o zero, os dados são compatíveis tanto com redução quanto com aumento da conversão.</p></section><details class="card technical"><summary>Ver detalhes estatísticos ${icon("chevron")}</summary><div class="inner"><dl><dt>Método</dt><dd>Teste z para duas proporções</dd><dt>Valor-p, sem ajuste</dt><dd>${fmt(report.p, 4)}</dd><dt>Nível de significância</dt><dd>5%</dd><dt>Intervalo</dt><dd>Wald não combinado · 95%</dd><dt>Unidade de análise</dt><dd>Participante sintético</dd><dt>Efeito mínimo relevante</dt><dd>Não definido neste exemplo</dd></dl><p>Se não houvesse diferença real e as suposições do modelo fossem atendidas, resultados pelo menos tão extremos ocorreriam em cerca de ${fmt(report.p * 100)}% das repetições. O valor-p não é a probabilidade de a hipótese nula ser verdadeira.</p><p style="margin-top:10px">Exemplo de análise fixa, com observações independentes e somente esta comparação. Consultar resultados repetidamente não torna o teste sequencial. Não há recomendação de implantação.</p></div></details><section class="next-step"><div><h3>Qual é o próximo passo?</h3><p>Revise o planejamento e a incerteza antes de tomar uma decisão.</p></div><button class="button secondary" data-stage="0">Revisar o plano ${icon("arrow")}</button></section></div><aside class="result-aside"><section class="card aside-panel"><h3>Sobre esta análise</h3><dl><dt>Origem dos dados</dt><dd>${pill("100% sintéticos")}</dd><dt>Comparação</dt><dd>Variante B − Controle</dd><dt>Métrica principal</dt><dd>Taxa de conversão</dd><dt>Participantes sintéticos</dt><dd>200 · 100 por grupo</dd><dt>Tipo de análise</dt><dd>Exploratória</dd></dl><div class="rule"></div><p>Os números vêm de um exemplo validado do motor estatístico. Não representam desempenho real de um produto.</p></section></aside></div>`;
+      }
+      function planStage() {
+        return `<section class="card card-pad stack"><div><h2>Primeiro, a pergunta</h2><p class="muted small" style="line-height:1.7;margin-top:9px">Este plano é ilustrativo e não foi pré-registrado. O resultado continua exploratório.</p></div><div class="form-grid"><label class="field full">O que você quer aprender?<input value="A variante B altera a taxa de conversão?" readonly></label><label class="field">Métrica principal<input value="Taxa de conversão" readonly></label><label class="field">Grupos comparados<input value="Controle e Variante B · 50/50" readonly></label><label class="field">Efeito mínimo relevante<input placeholder="Não definido neste exemplo" disabled><small>Deve ser definido antes de analisar um experimento real.</small></label><label class="field">Método escolhido<input value="Teste z para duas proporções" readonly></label></div><div class="form-footer"><span class="small muted">Dados sintéticos · plano ilustrativo</span><button class="button" data-stage="1">Conhecer os dados ${icon("arrow")}</button></div></section>`;
+      }
+      function dataStage() {
+        return `<section class="card card-pad stack"><div><h2>Um participante sintético por linha</h2><p class="muted small" style="margin-top:10px;line-height:1.7">No exemplo, cada grupo tem 100 participantes e o resultado é binário: converteu ou não converteu.</p></div><div class="file-example"><div class="row">${icon("data")}<div><strong>Exemplo de conversão</strong><p class="small muted" style="margin-top:7px">200 participantes sintéticos · 2 grupos</p></div></div>${pill("Dados sintéticos")}</div><div class="table-wrap"><table class="table"><caption style="text-align:left;padding:12px 0;font-weight:600">Resumo dos dados sintéticos do exemplo</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Participantes</th><th scope="col">Conversões</th><th scope="col">Taxa</th></tr></thead><tbody><tr><td>Controle</td><td>100</td><td>20</td><td>20%</td></tr><tr><td>Variante B</td><td>100</td><td>30</td><td>30%</td></tr></tbody></table></div><div class="form-footer"><span class="small muted">Nenhum arquivo é enviado nesta prévia.</span><button class="button" data-stage="2">Conferir a qualidade ${icon("arrow")}</button></div></section>`;
+      }
+      function qualityStage() {
+        return `<section class="card card-pad stack"><div><h2>Antes da interpretação, confira os dados.</h2><p class="muted small" style="line-height:1.7;margin-top:10px">Esta tela explica as verificações necessárias. O protótipo não executa uma avaliação de qualidade.</p></div><div class="check-list">${[
+          [
+            "Participantes e grupos",
+            "Confirme IDs únicos, ausência de múltipla atribuição e uma observação por unidade.",
+          ],
+          [
+            "Resultados e valores ausentes",
+            "Verifique se as conversões são 0 ou 1 e quais observações precisaram ser excluídas.",
+          ],
+          [
+            "Divisão esperada entre grupos",
+            "Registre a alocação esperada antes de testar um desvio na proporção das amostras.",
+          ],
+        ]
+          .map(
+            ([t, p]) =>
+              `<div class="check-item">${icon("info")}<div><strong>${t}</strong><p>${p}</p></div></div>`,
+          )
+          .join(
+            "",
+          )}</div><p class="context-note">${icon("shield")}Em produção, a conclusão deve apresentar primeiro o status real da qualidade. Uma falha crítica impede uma recomendação confirmatória.</p><div class="form-footer"><span class="small muted">Exemplo sintético · nenhuma validação executada aqui</span><button class="button" data-stage="3">Ler o resultado do exemplo ${icon("arrow")}</button></div></section>`;
+      }
+      function datasets() {
+        return `<div class="heading"><h1>Dados</h1><p class="muted">Saiba o que entra na análise e de onde veio cada conjunto.</p></div><div class="card card-pad stack"><div class="row between wrap"><h2>Conjunto de exemplo</h2>${pill("Dados sintéticos")}</div><p class="muted" style="line-height:1.8">Explore o resumo de 200 participantes sintéticos: 100 no controle e 100 na variante B. São os mesmos números usados no relatório da prévia.</p><button class="button secondary" style="align-self:start;justify-self:start" data-action="data-example">Ver resumo e mapeamento ${icon("arrow")}</button></div><p class="context-note">${icon("info")}Na aplicação, seus arquivos ficam separados do catálogo público. Este protótipo não recebe nem envia arquivos.</p>`;
+      }
+      function newExperiment() {
+        return `<div class="heading"><button class="back" data-page="experiments">${icon("back")}Voltar aos experimentos</button><div class="eyebrow">Etapa 1 de 4 · Planejamento</div><h1 style="margin-top:10px">Qual pergunta você quer responder?</h1><p class="muted">Comece com a hipótese. Os detalhes estatísticos vêm no contexto certo.</p></div><form class="card card-pad" id="plan-form"><div class="form-grid"><label class="field full">Nome do experimento<input name="name" placeholder="Ex.: Uma nova experiência de cadastro" required maxlength="120" autocomplete="off"></label><label class="field full">Sua hipótese<textarea name="hypothesis" rows="3" placeholder="Acreditamos que mudar… pode melhorar…" required maxlength="500"></textarea><small>Descreva a mudança e o resultado que você espera medir.</small></label><label class="field">Qual métrica é mais importante?<select><option>Taxa de conversão</option><option>Receita por participante</option></select></label><label class="field">Quantos grupos serão comparados?<select><option>Controle e uma variante</option></select></label></div><div class="form-footer"><p class="small muted">Prévia visual: nenhum plano será salvo.</p><button class="button" type="submit">Continuar com o exemplo ${icon("arrow")}</button></div></form>`;
+      }
+      function render(focus = false) {
+        root.innerHTML = state.session ? shell() : entry();
+        document.title =
+          "ExperimentLab · " +
+          (state.session
+            ? "Área de trabalho · prévia"
+            : "Proposta de experiência");
+        if (focus) {
+          document.getElementById("main-content").focus();
+          window.scrollTo(0, 0);
+        }
+      }
+      root.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const page = button.dataset.page;
+        if (page) {
+          if (state.demo && page === "new") {
+            notify(
+              "A demonstração é somente leitura. Saia para conhecer a prévia do planejamento.",
+            );
+            return;
+          }
+          state.page = page;
+          state.nav = false;
+          if (page === "experiment") state.stage = 3;
+          render(true);
+          return;
+        }
+        if (button.dataset.stage !== undefined) {
+          state.stage = Number(button.dataset.stage);
+          render(true);
+          return;
+        }
+        switch (button.dataset.action) {
+          case "enter":
+            state = {
+              session: true,
+              demo: false,
+              page: "home",
+              stage: 3,
+              nav: false,
+            };
+            render(true);
+            break;
+          case "demo":
+            state = {
+              session: true,
+              demo: true,
+              page: "experiment",
+              stage: 3,
+              nav: false,
+            };
+            render(true);
+            break;
+          case "logout":
+            state.session = false;
+            render(true);
+            break;
+          case "menu":
+            state.nav = !state.nav;
+            render();
+            break;
+          case "data-example":
+            state.page = "experiment";
+            state.stage = 1;
+            render(true);
+            break;
+          case "demo-readonly":
+            notify(
+              "A demonstração é somente leitura. Nenhum experimento pode ser criado neste modo.",
+            );
+            break;
+          case "help":
+            showDialog(
+              "Um experimento, uma jornada",
+              "<ol><li><strong>Planejar:</strong> registrar a hipótese, as métricas e o método antes dos resultados.</li><li><strong>Dados:</strong> selecionar a versão e mapear participantes, grupos e métricas.</li><li><strong>Validar:</strong> conferir a qualidade e as limitações dos dados.</li><li><strong>Resultados:</strong> interpretar o efeito e a incerteza, sem confundir ausência de evidência com ausência de efeito.</li></ol><p>O menu acompanha sua área de trabalho. A demonstração é uma escolha explícita e separada do login.</p>",
+            );
+            break;
+          case "settings":
+            showDialog(
+              "Preferências da prévia",
+              "<p><strong>Idioma:</strong> português do Brasil.<br><strong>Aparência:</strong> clara, com azul discreto.<br><strong>Conta:</strong> sessão simulada, sem conexão com a plataforma.</p><p>Essas escolhas servem para comparar a proposta. Não alteram as preferências da sua conta.</p>",
+            );
+            break;
+          case "power":
+            showDialog(
+              "Planejar o tamanho da amostra",
+              "<p>Na proposta, a calculadora fica disponível dentro do planejamento do experimento e como ferramenta de apoio.</p><p>Ela usa o efeito mínimo relevante, a taxa esperada, a significância e o poder desejado. O cálculo é prospectivo e precisa ser feito antes dos resultados.</p><p>Esta prévia não calcula números. A implementação usará o motor já validado.</p>",
+            );
+            break;
+          case "simulation":
+            showDialog(
+              "Simular antes de decidir",
+              "<p>O laboratório de simulação entra como ferramenta de apoio. Todos os seus dados e resultados devem ser identificados como sintéticos.</p><p>Esta proposta visual não executa simulações.</p>",
+            );
+            break;
+        }
+      });
+      root.addEventListener("submit", (event) => {
+        if (event.target.id === "plan-form") {
+          event.preventDefault();
+          state.page = "experiment";
+          state.stage = 1;
+          render(true);
+          notify(
+            "Continuando com o exemplo sintético. Suas respostas não foram salvas.",
+          );
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && state.nav) {
+          state.nav = false;
+          render();
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>

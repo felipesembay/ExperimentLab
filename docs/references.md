@@ -47,3 +47,11 @@ Verification sources (2026-12-04): Crossref REST API (`api.crossref.org`, DOI me
 | R29 | Mann, H. B., Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. *The Annals of Mathematical Statistics*, 18(1), 50–60. doi:10.1214/aoms/1177730491 | Mann–Whitney U | Verified 2026-12-04 (Crossref) |
 | R30 | Hodges, J. L., Lehmann, E. L. (1963). Estimates of location based on rank tests. *The Annals of Mathematical Statistics*, 34(2), 598–611. doi:10.1214/aoms/1177704172 | Hodges–Lehmann shift | Verified 2026-12-04 (Crossref) |
 | R31 | DiCiccio, T. J., Efron, B. (1996). Bootstrap confidence intervals. *Statistical Science*, 11(3), 189–228. doi:10.1214/ss/1032280214 | Bootstrap CI review | Verified 2026-12-04 (Crossref) |
+
+## Multi-arm implementation references (Phase 3)
+
+| # | Reference | Used for | Status |
+|---|---|---|---|
+| R32 | SciPy, `scipy.stats.f_oneway`, official API documentation. https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html | Classical/Welch ANOVA hypotheses, assumptions, reference implementation | Verified2026-12-07 (official documentation fetched; equal_var option and degeneracy policy inspected) |
+| R33 | statsmodels, `statsmodels.stats.oneway.anova_oneway`, official API documentation and linked source. https://www.statsmodels.org/stable/generated/statsmodels.stats.oneway.anova_oneway.html | Welch correction, weights and denominator df | Verified2026-12-07 (official documentation/source inspected) |
+| R34 | SciPy, `scipy.stats.kruskal`, official API documentation. https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kruskal.html | Tie-corrected H and chi-square approximation limitations | Verified2026-12-07 (official documentation fetched) |
