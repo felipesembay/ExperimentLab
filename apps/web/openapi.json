@@ -1268,6 +1268,93 @@
         "title": "DecisionView",
         "type": "object"
       },
+      "DemoDataset": {
+        "properties": {
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "classification",
+          "license"
+        ],
+        "title": "DemoDataset",
+        "type": "object"
+      },
+      "DemoExample": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "run": {
+            "$ref": "#/components/schemas/RunView"
+          }
+        },
+        "required": [
+          "name",
+          "run"
+        ],
+        "title": "DemoExample",
+        "type": "object"
+      },
+      "DemoWorkspace": {
+        "properties": {
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/DemoDataset"
+            },
+            "title": "Datasets",
+            "type": "array"
+          },
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/DemoExample"
+            },
+            "title": "Examples",
+            "type": "array"
+          },
+          "mode": {
+            "default": "demo",
+            "title": "Mode",
+            "type": "string"
+          },
+          "read_only": {
+            "default": true,
+            "title": "Read Only",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "datasets",
+          "examples"
+        ],
+        "title": "DemoWorkspace",
+        "type": "object"
+      },
       "DeploymentCapabilities": {
         "properties": {
           "environment": {
@@ -4866,9 +4953,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "title": "Response Demo Api V1 Auth Demo Get",
-                  "type": "object"
+                  "$ref": "#/components/schemas/DemoWorkspace"
                 }
               }
             },

@@ -632,6 +632,10 @@
     }
   },
   "Demo": {
+    "catalogNote": "Marketing A/B é uma fonte CC0. A amostra de 100.000 linhas usa a semente 20261207; a alocação planejada dos grupos não está documentada. As colunas de exposição são pós-tratamento. Os exemplos sintéticos salvos são educacionais. As linhas do Cookie Cats não são redistribuídas.",
+    "exampleSummary": "{name} — {type}",
+    "examplesTitle": "Exemplos de demonstração somente para leitura",
+    "examplesDescription": "Estes relatórios salvos usam dados sintéticos identificados. São exemplos educacionais, não evidências experimentais reais. A consulta não enfileira jobs nem altera o workspace compartilhado.",
     "title": "Demonstração pública",
     "description": "O cadastro público e os uploads estão fechados. Os cálculos prospectivos e a documentação dos métodos continuam disponíveis. Resultados sintéticos são educacionais; não são evidências experimentais reais.",
     "limits": "Limite compartilhado: {jobs} análises enfileiradas por janela móvel de 24 horas; até {pending} jobs pendentes. Análises da demo aceitam até 100.000 linhas e 2.000 reamostragens; simulações, até 1.000 repetições e 1.000.000 de observações geradas. A hospedagem gratuita pode suspender durante a inatividade.",

@@ -1,5 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.11.7 AS uv
-FROM python:3.12-slim-bookworm AS build
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS build
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
@@ -7,7 +7,7 @@ COPY packages/core/ packages/core/
 COPY apps/api/ apps/api/
 RUN uv sync --frozen --no-dev --no-editable --package experimentlab-api --extra s3 --no-cache
 
-FROM python:3.12-slim-bookworm
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 ARG EXPERIMENTLAB_GIT_SHA
 RUN python -c 'import re,sys; assert re.fullmatch("[0-9a-f]{7,40}",sys.argv[1])' "$EXPERIMENTLAB_GIT_SHA"
 ENV EXPERIMENTLAB_ENV=demo SESSION_COOKIE_SECURE=true \

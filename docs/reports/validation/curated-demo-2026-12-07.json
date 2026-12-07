@@ -1,0 +1,287 @@
+[
+  {
+    "dataset": "marketing-full",
+    "classification": "experimental",
+    "exploratory": true,
+    "license": "CC0-1.0",
+    "rows": 588101,
+    "counts": {
+      "psa": {
+        "n": 23524,
+        "successes": 420
+      },
+      "ad": {
+        "n": 564577,
+        "successes": 14423
+      }
+    },
+    "quality_status": "insufficient_information",
+    "srm_status": "skipped",
+    "expected_allocation": null,
+    "source_sha256": "de6ce8def1a6559e9e5ab364fce07cfe2e84f02dd407c3586eea55743c7e17f2",
+    "sampling": null,
+    "result": {
+      "schema_version": "1.0",
+      "method": {
+        "id": "two_proportion_ztest",
+        "name": "Two-proportion z-test",
+        "version": "1.0",
+        "reference_implementation": "statsmodels.stats.proportion.proportions_ztest"
+      },
+      "estimand": "Difference in proportions p_T − p_C (intention-to-treat)",
+      "hypotheses": {
+        "null": "p_T − p_C = 0",
+        "alternative": "p_T − p_C ≠ 0",
+        "sidedness": "two-sided"
+      },
+      "assumptions": [
+        {
+          "id": "independence",
+          "description": "Units are independent and randomized at the unit of analysis.",
+          "status": "assumed",
+          "evidence": null
+        },
+        {
+          "id": "large_sample",
+          "description": "At least 10 successes and failures per arm for the normal approximation.",
+          "status": "satisfied",
+          "evidence": "minimum cell count = 420"
+        }
+      ],
+      "arms": [
+        {
+          "key": "psa",
+          "n": 23524,
+          "mean": 0.01785410644448223,
+          "sd": null,
+          "successes": 420,
+          "median": null
+        },
+        {
+          "key": "ad",
+          "n": 564577,
+          "mean": 0.025546559636683747,
+          "sd": null,
+          "successes": 14423,
+          "median": null
+        }
+      ],
+      "statistic": {
+        "name": "z",
+        "value": 7.3700781265454145,
+        "df": null
+      },
+      "p_value": 1.7052807161559727e-13,
+      "confidence_interval": {
+        "level": 0.95,
+        "lower": 0.005873422353060636,
+        "upper": 0.009360028811460754,
+        "method": "newcombe_hybrid_score"
+      },
+      "effect_size": {
+        "name": "cohens_h",
+        "value": 0.053002578606030915,
+        "ci": null,
+        "description": "2·asin√p_T − 2·asin√p_C"
+      },
+      "lift": {
+        "absolute": {
+          "estimate": 0.007692453192201517,
+          "ci": {
+            "level": 0.95,
+            "lower": 0.005873422353060636,
+            "upper": 0.009360028811460754,
+            "method": "newcombe_hybrid_score"
+          }
+        },
+        "relative": {
+          "estimate": 0.4308506402222583,
+          "ci": {
+            "level": 0.95,
+            "lower": 0.2996965810628216,
+            "upper": 0.5752396247362963,
+            "method": "log_ratio_delta"
+          }
+        }
+      },
+      "practical_significance": "not_assessed",
+      "diagnostics": [],
+      "warnings": [],
+      "limitations": [
+        "Normal approximation; inaccurate for small counts or proportions near 0 or 1.",
+        "Valid only if the unit of randomization equals the unit of analysis."
+      ],
+      "interpretation": null,
+      "extra": {
+        "risk_difference": 0.007692453192201517,
+        "relative_risk": 1.4308506402222583,
+        "relative_risk_ci": [
+          1.2996965810628216,
+          1.5752396247362963
+        ],
+        "odds_ratio": 1.4421459480522942,
+        "odds_ratio_ci": [
+          1.3076406923589352,
+          1.5904865515708262
+        ],
+        "odds_ratio_ci_method": "woolf_log"
+      },
+      "provenance": {
+        "engine_version": "0.1.0",
+        "seed": null,
+        "computed_at": "2026-12-07T15:10:28.724927Z",
+        "params": {
+          "alpha": 0.05,
+          "sidedness": "two-sided",
+          "ci_method": "newcombe",
+          "practical_threshold": null
+        }
+      }
+    }
+  },
+  {
+    "dataset": "marketing-sample",
+    "classification": "experimental",
+    "exploratory": true,
+    "license": "CC0-1.0",
+    "rows": 100000,
+    "counts": {
+      "psa": {
+        "n": 4037,
+        "successes": 70
+      },
+      "ad": {
+        "n": 95963,
+        "successes": 2464
+      }
+    },
+    "quality_status": "insufficient_information",
+    "srm_status": "skipped",
+    "expected_allocation": null,
+    "source_sha256": "de6ce8def1a6559e9e5ab364fce07cfe2e84f02dd407c3586eea55743c7e17f2",
+    "sampling": {
+      "seed": 20261207,
+      "rows": 100000,
+      "method": "PCG64 choice without replacement; sorted source row positions",
+      "numpy_version": "2.5.5"
+    },
+    "result": {
+      "schema_version": "1.0",
+      "method": {
+        "id": "two_proportion_ztest",
+        "name": "Two-proportion z-test",
+        "version": "1.0",
+        "reference_implementation": "statsmodels.stats.proportion.proportions_ztest"
+      },
+      "estimand": "Difference in proportions p_T − p_C (intention-to-treat)",
+      "hypotheses": {
+        "null": "p_T − p_C = 0",
+        "alternative": "p_T − p_C ≠ 0",
+        "sidedness": "two-sided"
+      },
+      "assumptions": [
+        {
+          "id": "independence",
+          "description": "Units are independent and randomized at the unit of analysis.",
+          "status": "assumed",
+          "evidence": null
+        },
+        {
+          "id": "large_sample",
+          "description": "At least 10 successes and failures per arm for the normal approximation.",
+          "status": "satisfied",
+          "evidence": "minimum cell count = 70"
+        }
+      ],
+      "arms": [
+        {
+          "key": "psa",
+          "n": 4037,
+          "mean": 0.01733960862026257,
+          "sd": null,
+          "successes": 70,
+          "median": null
+        },
+        {
+          "key": "ad",
+          "n": 95963,
+          "mean": 0.02567656284192866,
+          "sd": null,
+          "successes": 2464,
+          "median": null
+        }
+      ],
+      "statistic": {
+        "name": "z",
+        "value": 3.3018612761712194,
+        "df": null
+      },
+      "p_value": 0.0009604555881700313,
+      "confidence_interval": {
+        "level": 0.95,
+        "lower": 0.003721677983820379,
+        "upper": 0.012070864109614882,
+        "method": "newcombe_hybrid_score"
+      },
+      "effect_size": {
+        "name": "cohens_h",
+        "value": 0.05773872749109987,
+        "ci": null,
+        "description": "2·asin√p_T − 2·asin√p_C"
+      },
+      "lift": {
+        "absolute": {
+          "estimate": 0.008336954221666089,
+          "ci": {
+            "level": 0.95,
+            "lower": 0.003721677983820379,
+            "upper": 0.012070864109614882,
+            "method": "newcombe_hybrid_score"
+          }
+        },
+        "relative": {
+          "estimate": 0.48080405989808583,
+          "ci": {
+            "level": 0.95,
+            "lower": 0.17013216628935668,
+            "upper": 0.8739598200810514,
+            "method": "log_ratio_delta"
+          }
+        }
+      },
+      "practical_significance": "not_assessed",
+      "diagnostics": [],
+      "warnings": [],
+      "limitations": [
+        "Normal approximation; inaccurate for small counts or proportions near 0 or 1.",
+        "Valid only if the unit of randomization equals the unit of analysis."
+      ],
+      "interpretation": null,
+      "extra": {
+        "risk_difference": 0.008336954221666089,
+        "relative_risk": 1.4808040598980858,
+        "relative_risk_ci": [
+          1.1701321662893567,
+          1.8739598200810514
+        ],
+        "odds_ratio": 1.493474796521888,
+        "odds_ratio_ci": [
+          1.175184997624655,
+          1.8979709342396562
+        ],
+        "odds_ratio_ci_method": "woolf_log"
+      },
+      "provenance": {
+        "engine_version": "0.1.0",
+        "seed": null,
+        "computed_at": "2026-12-07T15:10:28.774872Z",
+        "params": {
+          "alpha": 0.05,
+          "sidedness": "two-sided",
+          "ci_method": "newcombe",
+          "practical_threshold": null
+        }
+      }
+    }
+  }
+]

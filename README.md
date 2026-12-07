@@ -9,8 +9,8 @@
 [Open ExperimentLab](https://experimentlab-six.vercel.app) — English and pt-BR.
 Vercel Hobby + Render Free + Neon Free; free services can sleep or pause at quotas.
 Public sign-up/uploads are closed; prospective power calculations and authored
-method documentation are available. Curated public dataset seeding is the next
-task (T2.21). Deployment/security/budget details: [deployment runbook](docs/architecture/deployment.md).
+method documentation are available. The catalog includes licensed Marketing A/B data and saved synthetic teaching
+examples (T2.21). Deployment/security/budget details: [deployment runbook](docs/architecture/deployment.md).
 
 ## Why
 Most A/B testing tools stop at a p-value. ExperimentLab is built around **statistical correctness first**:
@@ -54,6 +54,32 @@ API/worker/web run from locked images; PostgreSQL and uploaded objects persist i
 named volumes. `docker compose down` stops the workspace and preserves data.
 Secrets are generated locally outside Git. No cloud account or public deployment.
 Container tests and details: [Compose operation](docs/architecture/compose.md).
+
+## Curated demonstration results (exploratory)
+
+The CC0 Marketing A/B source and a reproducible100,000-row sample are available in
+the public catalog, with immutable mappings/checksums. The sample uses PCG64 seed
+20261207 without replacement, retaining source row order. It contains real source
+observations; it is not synthetic. Full-source analyses exceed the public demo's
+100k-row computation cap, so the full artifact is available for catalog/preview.
+
+| Artifact | Rows | PSA conversion | Ad conversion | Ad − PSA | 95% Newcombe CI | Pooled z-test p-value |
+|---|---|---|---|---|---|---|
+| marketing-full | 588,101 | 1.785% | 2.555% | 5.3003 pp | [0.5873, 0.9360] pp | 1.7053e-13 |
+| marketing-sample | 100,000 | 1.734% | 2.568% | 5.7739 pp | [0.3722, 1.2071] pp | 0.00096046 |
+
+The intended allocation/randomization evidence is undocumented: SRM and overall
+quality are `insufficient_information`, not a validated randomization claim. No
+observed split is substituted for the designed allocation. Exposure fields are
+post-treatment and excluded from covariate adjustment. These retrospective
+comparisons do not establish a causal release decision or financial impact.
+Reproduce with `uv run python scripts/curated_results.py`; complete result
+contracts: [verified aggregate report](docs/reports/validation/curated-demo-2026-12-07.json).
+
+The read-only Overview also offers saved, explicitly **synthetic** worker reports
+from a dedicated non-login workspace. They are educational examples, not real
+experimental evidence. Cookie Cats/ab_data raw data are not redistributed because
+their license permission remains unconfirmed. See [curation operation](docs/architecture/curation.md).
 
 ## Datasets
 Marketing A/B, Cookie Cats, landing page (`ab_data.csv`), Fast Food campaign, Hillstrom e-mail, Criteo Uplift v2.1. Sources, licenses and limitations: [docs/datasets/catalog.md](docs/datasets/catalog.md). Raw data is never committed.

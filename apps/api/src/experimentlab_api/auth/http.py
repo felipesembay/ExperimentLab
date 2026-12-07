@@ -13,6 +13,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from experimentlab_api.auth.service import AuthError, AuthService, Session
 from experimentlab_api.auth.settings import AuthSettings
+from experimentlab_api.curation.public import DemoDataset, DemoWorkspace, examples
 from experimentlab_api.db.config import DatabaseSettings
 from experimentlab_api.power.policy import POWER_PATHS
 from experimentlab_api.repositories import Actor, Repositories
@@ -188,19 +189,17 @@ def me(request: Request) -> dict[str, Any]:
     return session_state(request)
 
 
-@router.get("/auth/demo")
-def demo(request: Request) -> dict[str, Any]:
+@router.get("/auth/demo", response_model=DemoWorkspace)
+def demo(request: Request) -> DemoWorkspace:
     auth = service(request)
     with auth.engine.connect() as db:
         datasets = Repositories(db, actor=demo_actor(request)).datasets.list_page()
-    return {
-        "mode": "demo",
-        "read_only": True,
-        "datasets": [
-            {key: row[key] for key in ("id", "name", "classification", "license")}
-            for row in datasets
-        ],
-    }
+    return DemoWorkspace(
+        datasets=[DemoDataset.model_validate(row) for row in datasets],
+        examples=examples(
+            auth.engine, auth.settings.demo_owner_id, environment=auth.settings.environment
+        ),
+    )
 
 
 class AuthBodyLimitMiddleware:

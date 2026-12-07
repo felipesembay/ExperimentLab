@@ -1176,6 +1176,43 @@ export interface components {
              */
             run_id: string;
         };
+        /** DemoDataset */
+        DemoDataset: {
+            /** Classification */
+            classification: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** License */
+            license: string | null;
+            /** Name */
+            name: string;
+        };
+        /** DemoExample */
+        DemoExample: {
+            /** Name */
+            name: string;
+            run: components["schemas"]["RunView"];
+        };
+        /** DemoWorkspace */
+        DemoWorkspace: {
+            /** Datasets */
+            datasets: components["schemas"]["DemoDataset"][];
+            /** Examples */
+            examples: components["schemas"]["DemoExample"][];
+            /**
+             * Mode
+             * @default demo
+             */
+            mode: string;
+            /**
+             * Read Only
+             * @default true
+             */
+            read_only: boolean;
+        };
         /** DeploymentCapabilities */
         DeploymentCapabilities: {
             /**
@@ -2727,9 +2764,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["DemoWorkspace"];
                 };
             };
             /** @description Unauthorized */

@@ -49,6 +49,9 @@ export function DataCatalog() {
   return (
     <div className="space-y-6">
       <PageHeading title={t("catalog")} description={t("catalogDescription")} />
+      {capabilities.data?.environment === "demo" && (
+        <p className="text-sm text-muted-foreground">{demo("catalogNote")}</p>
+      )}
       {session.data?.authenticated &&
       !session.data.read_only &&
       capabilities.data?.uploads_enabled ? (

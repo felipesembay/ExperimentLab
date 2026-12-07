@@ -632,6 +632,10 @@
     }
   },
   "Demo": {
+    "catalogNote": "Marketing A/B is a CC0 source. The 100,000-row sample uses seed 20261207; the intended treatment allocation is undocumented. Exposure columns are post-treatment. Saved synthetic examples are educational. Cookie Cats rows are not redistributed.",
+    "exampleSummary": "{name} — {type}",
+    "examplesTitle": "Read-only curated examples",
+    "examplesDescription": "These saved worker reports use clearly labeled synthetic data. They are educational examples, not real experimental evidence. Browsing does not enqueue jobs or modify the shared workspace.",
     "title": "Public demonstration",
     "description": "Public sign-up and uploads are closed. Prospective calculations and method documentation remain available. Synthetic outputs are educational; they are not real experimental evidence.",
     "limits": "Shared limit: {jobs} queued analyses per rolling 24 hours; at most {pending} pending jobs. Demo analyses accept up to 100,000 rows and 2,000 resamples; simulations up to 1,000 replications and 1,000,000 generated observations. Free hosting can sleep while idle.",

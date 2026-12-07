@@ -2,7 +2,43 @@
 
 Last update: 2026-12-07 · Agent: Codex
 
-## Current handoff — Phase 2 / T2.20 (completed 2026-12-07)
+## Current handoff — T2.21 / synthetic testing data (2026-12-07)
+
+T2.20 final public-request handover is DONE (k66s2 → rvjkn, exact session/result/S3/
+source/lock/dependency/p-value verification); evidence below. Owner now explicitly
+requested finishing T2.21 and then3 synthetic dataframes for platform testing.
+Dependencies checked DONE; acceptance in docs/architecture/curation.md.
+
+T2.21 IN_PROGRESS: operator-only idempotent curated registration, approved CC0
+Marketing full + deterministic100k sample (seed20261207), immutable mappings and
+source/license/checksum refusal. Cookie Cats/ab_data rows not redistributed. A
+fixed synthetic reference uses a dedicated disabled-login account; bounded typed
+GET/auth/demo exposes only that curated account's saved examples, never personal
+runs/profile or write access. Overview reuses existing RunReport in EN/pt-BR;
+public catalog explains unknown allocation and post-treatment covariates. Existing
+private API routes remain authenticated. PostgreSQL constraints preserved; no new
+migration/dependency/method/tolerance change. Public Docker Python base pinned to
+the exact previously verified digest so operator/API/worker provenance matches.
+
+Local full gates passed: backend652 non-MC/API487 (coverage recorded in final log),
+fastMC9, strict mypy103/import contracts/OpenAPI/lint/format; frontend302/22files +
+production build. Source preflight validated actual bronze/silver fingerprints;
+aggregate full/sample engine results generated in docs/reports/validation/
+curated-demo-2026-12-07.json and README, exploratory with unknown SRM allocation.
+No generated/raw observations or secrets staged. Next: publish frozen image, run
+explicit seed twice, configure dedicated demo owner, public read-only browser smoke,
+then mark DONE and generate3 requested synthetic dataframes/CSV/Parquet artifacts.
+
+Operational private credentials remain under .local/deploy (ignored0700/0600).
+Render CLI auth now .local/deploy/render-cli; current temporary binary
+/tmp/experimentlab-render. New owned PG16 validation container
+experimentlab-t221-validation (d01b4546837766c5ed68acae1d77c3a9af7a35784c10d91c3395d759c87feb0e),
+loopback port32768; stop only this owned container after checks. Previous synthetic
+cloud fixture currently retained to complete T2.20 handover; clean only its owned
+user/data/object once the new public examples are verified. Curated owner is
+stable_id("owner"), separate from the temporary/personal identities.
+
+## Previous handoff — Phase 2 / T2.20 (completed 2026-12-07)
 
 **DONE: deployed; public reads verified on the replacement API instance.** Public frontend:
 https://experimentlab-six.vercel.app (EN and pt-BR). Backend process health:

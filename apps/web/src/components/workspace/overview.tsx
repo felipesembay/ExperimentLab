@@ -9,6 +9,7 @@ import { ErrorState } from "@/components/feedback/error-state";
 import { LoadingState } from "@/components/feedback/loading-state";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { Account } from "./account";
+import { CuratedExamples } from "./curated-examples";
 import { PageHeading, Panel, Pagination } from "./fields";
 export function Overview() {
   const t = useTranslations("Workspace");
@@ -24,6 +25,7 @@ export function Overview() {
     <div className="space-y-6">
       <PageHeading title={t("overview")} description={t("overviewDescription")} />
       <Account />
+      <CuratedExamples />
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           ["/datasets", "catalog"],
