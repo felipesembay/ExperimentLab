@@ -1,9 +1,9 @@
 # Project State
 
-Last update: 2026-12-04 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold/design/charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages complete (T2.12–T2.18); local Compose, container E2E and CI integration complete (T2.19)**
+Last update: 2026-12-07 · Current phase: **2 — API, persistence, queue/worker, storage, authentication, upload/mapping, power, analysis jobs, experiment lifecycle and history/replay/exports complete (T2.1–T2.11); web scaffold/design/charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages complete (T2.12–T2.18); local Compose, container E2E/CI and public Free deployment complete (T2.19–T2.20)**
 
 ## Summary
-Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system, chart components and Overview/data/designer/power pages implemented; quality/frequentist and basic synthetic simulation pages implemented; history/compare, method documentation and browser/session settings implemented; local Compose/container E2E/CI integration implemented; public deployment preparation is in progress (T2.20); curated seeds remain pending. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
+Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `experimentlab` core library is implemented and validated: contracts, power analysis, binary and continuous tests, resampling, multiplicity, data quality/SRM, simulation/Monte Carlo, deterministic EN/pt-BR interpretations, dataset catalog/ingestion. Two public datasets ingested and analysed in notebooks. Phase 2 authorized by the owner on 2026-12-04; FastAPI skeleton, PostgreSQL/Alembic schema, actor-scoped repositories, durable queue/worker and local/S3 Parquet storage, authentication/sessions, upload/mapping, power endpoints and quality/frequentist jobs implemented; experiment/plan/decisions, history/compare/replay and result exports implemented; web scaffold (Next.js, i18n, theme, layout, typed API client) implemented; design system, chart components and Overview/data/designer/power pages implemented; quality/frequentist and basic synthetic simulation pages implemented; history/compare, method documentation and browser/session settings implemented; local Compose/container E2E/CI integration implemented; public Vercel/Render/Neon Free demonstration deployed and smoke-tested (T2.20); curated seed remains T2.21. Code license MIT (owner decision 2026-12-04). Public GitHub repo: https://github.com/felipesembay/ExperimentLab. Owner time budget: at least 4 h/week.
 
 ## Completed (Phase 1)
 | Task | Deliverable |
@@ -52,14 +52,13 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 
 - T2.19 DONE: local Compose with restricted credentials, migrations, persistent volumes and trusted gateway; standalone web packaging;12 container E2E in Chrome/Chromium and CI job configured. Full gates passed; remote CI/deployment not run.
 
-- T2.20 IN_PROGRESS: authenticated runtime frontend proxy, closed-growth demo
-  capabilities, global job/workload caps, public combined-process image and
-  Render Free blueprint implemented locally. Vercel Hobby account verified;
-  Render CLI authorized (Hobby/no card confirmed), Neon Free OAuth connected. Initial512MiB
-  probe OOM-killed the eager worker layout; deferred imports implemented and
-  resource probe passed with484,929,536-byte peak and100k synthetic rows; full
-  regression passed649/API484/fastMC9. Provider provisioning in progress. No public URL/deployed
-  smoke yet. Detailed evidence and remaining access boundary: HANDOFF.md.
+- T2.20 DONE (final instance-handover verified 2026-12-07): https://experimentlab-six.vercel.app — Vercel Hobby + Render Free
+  combined API/worker + Neon free_v3 DB/private S3. Verified HTTPS proxy, Secure
+  sessions/CSRF, demo capabilities and global job/workload caps. Public synthetic
+  worker job, source/lock/commit/p-value agreement and restart persistence passed.
+  Full649/API484 (91.33%)/fastMC9, web299,11 browser flows and remote CI including
+  12 Compose E2E green. Image probe100k synthetic rows,512MiB/0.1CPU: peak484,929,536
+  bytes. Actual provider versions/credentials/limits: HANDOFF.md. No paid resources.
 
 ## Results obtained (real data, exploratory — no pre-registered plans)
 - Marketing A/B: conversion psa 1.79 % (n = 23,524) vs ad 2.55 % (n = 564,577); difference +0.77 pp (95 % Newcombe CI +0.59 to +0.94 pp), p < 0.0001; relative lift +43 % (CI +30 % to +58 %). Quality: insufficient_information (allocation undocumented).
@@ -88,9 +87,8 @@ Phase 0 plan approved by the owner on 2026-12-03 (all ADRs Accepted). The `exper
 - Local disk ~86 % full; project data currently 52 MB.
 
 ## Next recommended task
-1. Finish owner-authorized T2.20: provision verified Free resources, validate managed DB/storage and publish actual API/frontend, then deployed smoke.
-2. T2.21 depends on deployed T2.20; do not seed until it is DONE.
-3. Local client-IP routing is resolved by the T2.19 gateway; verify Internet-facing proxy/TLS and shared rate limits for T2.20.
+1. T2.21: curated public dataset seed and README results, following completed deployed T2.20.
+2. Retain license/synthetic labels and current free-plan guards; no Cookie Cats raw-data publication.
 
 ## Previous verification (T2.1, 2026-12-04)
 - `UV_CACHE_DIR=/tmp/experimentlab-uv-cache make check`: lint/format clean, strict mypy

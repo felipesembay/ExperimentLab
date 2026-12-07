@@ -43,8 +43,8 @@ activate it automatically. Sources:
 
 Render Free is an ADR-listed fallback:512MiB/0.1CPU, idle sleep after15min,750h
 per month and ephemeral disk. Without a payment method, documented excess usage
-suspends service/builds rather than charging. A combined API/worker image needs a
-measured memory/concurrency check before selecting it; no performance/RAM promise.
+suspends service/builds rather than charging. The combined API/worker image passed
+the measured resource probe below; no general performance/RAM guarantee.
 Do not use its expiring30-day database for durable demo state. Sources:
 [Render free](https://render.com/docs/free),
 [Render free resources](https://render.com/articles/from-side-project-to-production-scaling-your-first-app).
@@ -83,7 +83,7 @@ at4MiB by the Node proxy; native bodies allow21MiB including upload framing.
 1. Verify the Render workspace has no payment method and the service is Free.
    Use exactly one web service from `deploy/render.yaml`; no paid worker, disk or
    Render database. Autodeploy is explicitly off. The owner authorized this
-   Render Free + Neon Free substitution on2026-12-04; actual provisioning is pending.
+   Render Free + Neon Free substitution on2026-12-04; actual deployment and smoke are complete (evidence below).
 2. Create/verify a Neon **Free** project, preferably PostgreSQL16. Use a direct TLS
    connection for migrations, run `apps/api/sql/bootstrap_roles.sql` and
    `uv run alembic upgrade head` as a separately held migration owner, following
@@ -158,14 +158,14 @@ label, exact commit/source/lock fingerprints and restart persistence in PostgreS
 and object storage. Verify public sign-up/uploads403 and metadata limits, inspect
 sleep/recovery without keep-alive traffic, and check no paid resources were created.
 Remove only owned synthetic smoke data afterward. Record command/results and real
-URLs in HANDOFF.md; no public URL/deployed smoke has been obtained yet.
+URLs in HANDOFF.md. The actual deployed smoke has now passed; see below.
 
 ## Actual provisioning progress (2026-12-04)
 
 Owner confirmed Render Hobby/no card and authorized its CLI. Blueprint validates
 against the actual workspace. Vercel project experimentlab is configured for
-Node22/Next/monorepo; assigned domain experimentlab-six.vercel.app is not yet a
-deployed application. Neon is already Vercel-managed; direct project creation is
+Node22/Next/monorepo; https://experimentlab-six.vercel.app is the deployed
+production application. Neon is already Vercel-managed; direct project creation is
 restricted, so the Marketplace free_v3 plan was explicitly selected, with no
 frontend connection/env pull and Auth/Realtime disabled. Existing projects preserved.
 The new database project is in Oregon (managed default PostgreSQL18.7); all six
@@ -187,3 +187,26 @@ read-only credential reads successfully and receives403 on writes. Operator
 credentials explicitly include both read/write scopes. Synthetic probe objects
 were removed after verification. Migration owner and storage writer secrets are
 kept locally outside Git/build contexts; neither is sent to application runtime.
+
+## Deployed verification completed (2026-12-04)
+
+Application commit2f73f54 is live on Vercel Hobby and one Render Free service
+(https://experimentlab-api-df71.onrender.com), with autodeploy off and no card
+confirmed by the owner. Vercel's actual build used pnpm11.10.0 and frozen install.
+Production demo smoke in Chromium passed EN/pt-BR UI, authored method docs,
+anonymous prospective power, closed registration/uploads, HTTPS/capabilities,
+forged forwarding handling, Secure/HttpOnly/SameSite cookies and CSRF/Origin403.
+A temporary200-row synthetic experiment completed through the public API/queue/
+worker/private S3 path. After an actual Render restart and confirmed new worker
+instance, its prior session/result and S3 preview persisted. Source/lock/commit/
+dependency fingerprints match; the synthetic p-value agrees with the validated
+engine under unchanged protocol rtol1e-10/atol1e-12. Owned temporary user/inputs/
+job/unreferenced Parquet were cleaned; append-only audit preserved.
+
+Application CI47467007287 passed engine, web and12-case Compose E2E. Public checks
+did not use two distinct Internet egress IPs; independent-client quota behavior
+is covered by real-PG and T2.19 gateway tests, and public forged-header checks
+passed. Idle/free quota suspension remains expected; there is no keep-awake task.
+Curated public data seeding is the separate next task T2.21. Detailed commands,
+resource identities, actual managed PG18.7/native PG16 distinction and evidence:
+HANDOFF.md. No paid resource/automatic upgrade was activated.

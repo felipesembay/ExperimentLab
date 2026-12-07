@@ -24,9 +24,11 @@ Cold starts documented in README; demo runs in "demo mode" (curated datasets, li
 
 Owner authorized Render Free + Neon Free without adding a payment method, after
 reviewing the current Hugging Face subscription requirement for new Docker Spaces.
-Vercel Hobby authentication/account has been verified; Render/Neon accounts and
-durable object-storage access remain unconfirmed. The proposed combined process
-container still requires measured512MiB validation and deployed smoke. This is a
+Vercel Hobby, Render Hobby/no card and Neon free_v3 were confirmed. Combined API/
+worker resource probe passed512MiB/0.1CPU with100k synthetic rows; actual deployed
+analysis and restart/session/result/private-S3 persistence smoke passed. Neon
+Oregon holds PostgreSQL; a separate Free Ohio project supplies supported S3.
+No paid resources activated. The public URL is https://experimentlab-six.vercel.app. This is a
 provider substitution, with no change to the single engine/job architecture.
 Current terms, sources and operational checks: [deployment.md](../architecture/deployment.md).
 No paid HF subscription, Cloud Run billing or R2 subscription is authorized.

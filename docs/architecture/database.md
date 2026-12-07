@@ -158,3 +158,13 @@ Sources: [Alembic tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.ht
 Alembic 0006 adds versioned decision policy/evidence and strengthens the ship
 guard with primary MDE, guardrail clearance and latest locked-plan checks.
 See [experiments.md](experiments.md) for lifecycle semantics and migration defaults.
+
+## Public managed database (T2.20)
+
+Local/CI verification remains PostgreSQL16. The Vercel-managed Neon Free resource
+uses its current default PostgreSQL18.7; all six Alembic migrations and verified
+TLS/runtime-role restriction checks passed on the actual fresh project. The
+runtime LOGIN was created with SQL, not the administrative-role API. Its only
+membership is experimentlab_app; schema CREATE and audit UPDATE/DELETE are denied.
+Owner connection credentials are isolated from API/worker. See deployment.md and
+HANDOFF.md for actual resources, deployed smoke evidence and limitations.

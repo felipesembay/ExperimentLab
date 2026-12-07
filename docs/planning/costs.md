@@ -26,5 +26,9 @@ Baseline: **US$ 0/month**. Optional: LLM API usage with owner-defined cap (sugge
 
 T2.20 owner-approved target: Vercel Hobby + Render Free + Neon Free, no payment
 method/paid resources. Provider terms and exact operational boundaries are recorded
-in [deployment.md](../architecture/deployment.md). Accounts/runtime compatibility
-and deployed smoke remain pending; no US$0 deployed service is claimed yet.
+in [deployment.md](../architecture/deployment.md). Public deployment is live at https://experimentlab-six.vercel.app; actual managed
+DB/S3/runtime smoke and restart persistence passed. Database and object storage
+use separate free_v3 Neon projects (Oregon/Ohio); the object project's default DB
+is unused/not polled. Render autodeploy is off; Hobby/no card confirmed by owner.
+These plans enforce the zero-paid-service baseline; idle/quota suspension is
+expected. No claim of unlimited usage or availability.

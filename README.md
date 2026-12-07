@@ -2,7 +2,15 @@
 
 **End-to-end A/B testing and causal inference platform** — design experiments, check whether they are valid, analyse them with frequentist, Bayesian and sequential methods, estimate causal and heterogeneous effects, and turn the results into business decisions you can defend.
 
-> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system, charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages, local Compose and container E2E/CI integration implemented (T2.1–T2.19).** See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status: Phase 1 validated; Phase 2 API, persistence, queue/worker, local/S3 storage, authentication, upload/mapping, power endpoints, analysis jobs, experiment/decision lifecycle and history/replay/exports, web scaffold, design system, charts and data/designer/power/quality/analysis/simulation/history/documentation/settings pages, local Compose and container E2E/CI integration and public Free deployment implemented (T2.1–T2.20).** See [PROJECT_STATE.md](PROJECT_STATE.md).
+
+## Public demo
+
+[Open ExperimentLab](https://experimentlab-six.vercel.app) — English and pt-BR.
+Vercel Hobby + Render Free + Neon Free; free services can sleep or pause at quotas.
+Public sign-up/uploads are closed; prospective power calculations and authored
+method documentation are available. Curated public dataset seeding is the next
+task (T2.21). Deployment/security/budget details: [deployment runbook](docs/architecture/deployment.md).
 
 ## Why
 Most A/B testing tools stop at a p-value. ExperimentLab is built around **statistical correctness first**:

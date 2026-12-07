@@ -135,7 +135,7 @@ P1 · 3 h · Depends: — · DONE 2026-12-04 (R01–R22 verified via Crossref/ar
 | T2.17 | Pages: Data Quality, Frequentist Analysis, Simulation Lab (basic) | P0 | 12 | T2.9, T2.14 | | E2E | DONE |
 | T2.18 | Pages: History/compare, Documentation (method docs rendered), Settings | P1 | 6 | T2.11 | | E2E | DONE |
 | T2.19 | Docker Compose (db, api, worker, web), Playwright E2E smoke, CI extension | P0 | 8 | T2.15–T2.18 | `docker compose up` works | E2E in CI | DONE |
-| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | IN_PROGRESS |
+| T2.20 | Demo deployment (Vercel + host per ADR-0007), demo mode, budget guards | P0 | 8 | T2.19, ADR-0007, **owner authorization** | public URL, US$ 0 | smoke on deployed | DONE |
 | T2.21 | Seed public datasets into demo, README results section | P1 | 3 | T2.20 | | | TODO |
 
 Phase 2 start authorized by the owner on 2026-12-04, following the completed M1.
@@ -309,7 +309,19 @@ container E2E and redacted failure artifacts; actionlint1.7.12 clean. Full backe
 640 non-MC/API475 (91.19%)/fastMC9; web290/20files + standalone build; all12 E2E
 passed with Chrome and managed Chromium. Evidence: HANDOFF.md; local commands and
 boundaries: docs/architecture/compose.md. No remote CI execution/push/deployment.
-Next: T2.20 (explicit deployment authorization/provider verification), then T2.21.
+Next task after T2.19 was T2.20 (completed below).
+
+T2.20 completion (2026-12-07; initial deployment 2026-12-04): owner-authorized public demonstration deployed at
+https://experimentlab-six.vercel.app with Vercel Hobby, one Render Free API/worker
+and Neon free_v3 PostgreSQL/private object storage. HTTPS authenticated proxy,
+Secure sessions/CSRF, closed public registration/uploads, atomic global job quotas
+and explicit workload caps. Actual-image100k synthetic-row resource probe passed
+within512MiB/0.1CPU; real deployed synthetic job and restart/session/result/S3
+persistence smoke passed, with matching source/lock/commit and engine p-value.
+Backend649/API484 (91.33%)/fastMC9; frontend299 + build;11 native browser E2E;
+remote CI47467007287 engine/web/12-case Compose E2E all green. No paid resources.
+Detailed evidence/versions/limits: HANDOFF.md; docs/architecture/deployment.md.
+Next: T2.21 (curated public dataset seed; not started).
 
 ---
 

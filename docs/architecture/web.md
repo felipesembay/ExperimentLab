@@ -130,3 +130,8 @@ T2.19 resolves the local rewrite/IP concern with an isolated same-origin gateway
 gateway peer is trusted. Standalone Next packaging includes fonts/static/method
 sources; container E2E runs in CI. See [compose.md](compose.md). Public proxy/TLS
 configuration remains part of T2.20.
+
+T2.20 public transport is now deployed: Vercel uses the authenticated Node proxy
+to Render Free, with Secure cookies and actual client-IP forwarding. Public
+HTTPS/CSRF/forged-header and real worker/restart persistence smoke passed. The
+canonical URL, resource limits and evidence are in deployment.md and HANDOFF.md.
